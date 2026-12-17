@@ -64,7 +64,8 @@ def isolated(binary):
 
 def engine(exe,game,env):
     for name,cmd in [("import",["--import"]),("A01",["--script","res://tests/a01.gd"]),
-                     ("A02",["--script","res://tests/a02.gd"])]:
+                     ("A02",["--script","res://tests/a02.gd"]),
+                     ("A03",["--fixed-fps","60","--script","res://tests/a03.gd"])]:
         result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,
                     capture_output=True,timeout=100,text=True,encoding="utf8",errors="replace")
         output = result.stdout+result.stderr

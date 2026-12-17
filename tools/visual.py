@@ -1,4 +1,4 @@
-"""Capture the two existing LOWBORN loops in an imported, isolated project."""
+"""Capture the A01/A02 loops and A03 lighting and depth samples in an imported, isolated project."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -68,8 +68,7 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
             _run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", DECODE],
                  game, dict(env, QA_GIF=str(reference.with_suffix(".gif")), QA_FPS=str(fps),
                             QA_PREFIX=str(tmp / f"{phase}-ref-"), QA_COUNT=str(count)))
-            # Start the configured main scene for A02. Do not force a style.
-            scene = ["res://scenes/a01.tscn"] if phase == "A01" else []
+            scene = [f"res://scenes/{phase.lower()}.tscn"]
             _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
                   "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
                   "--fixed-fps", str(fps), "--write-movie", tmp / f"{phase}.png",
@@ -81,3 +80,10 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         for line in output.splitlines():
             if line.startswith("VISUAL "):
                 print(line, flush=True)
+        shots = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                      "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                      "--fixed-fps", "30", "--script", "res://tests/capture_a03.gd",
+                      "--", out], game, env, render=True)
+        if "VISUAL A03 OK" not in shots or not (out / "A03.png").is_file():
+            raise RuntimeError("Visual A03 incomplete: " + shots[-800:])
+        print("VISUAL A03 OK", flush=True)

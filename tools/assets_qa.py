@@ -138,9 +138,12 @@ def studies():
             original(local(f"art/a02/{stem}.openpixel"),rows)
             if subject == "figuren":
                 animation(rows,dict(cell=[32,40],anchor=[16,36],ms=100,counts=[2,6,6,6,6]),stem)
-    for scene in ("a01","a02"):
+    for stem,size in (("markt",(256,256)),("pflaster",(200,136)),("schmiede",(248,168))):
+        rows,_ = png(local(f"res://assets/a03/{stem}.png"),size,stem=="markt")
+        original(local(f"art/a03/{stem}.openpixel"),rows)
+    for scene in ("a01","a02","a03"):
         for path in re.findall(r'res://assets/[^"\n]+\.png',local(f"res://scenes/{scene}.tscn").read_text("utf8")
-                               + (local("res://scenes/a02.gd").read_text("utf8") if scene=="a02" else "")):
+                               + (local(f"res://scenes/{scene}.gd").read_text("utf8") if scene!="a01" else "")):
             local(path)
     courtyard,_ = png(local("res://assets/a01/courtyard_test.png"),[248,168])
     original(local("art/a01/courtyard_test.openpixel"),courtyard)
@@ -179,7 +182,7 @@ def report(catalog, progress, detailed=False, check_pixels=False, output=True):
         if done:
             target = local(state["export"])
             require(target.is_relative_to(ROOT/"lowborn") and target not in paths
-                    and not any(p in {"a01","a02","local-backup",".godot"}
+                    and not any(p in {"a01","a02","a03","local-backup",".godot"}
                     for p in target.relative_to(ROOT).parts), f"Studie/Doppelzählung {name}")
             paths.add(target)
             require(state.get("origin",group.get("origin")) and state.get("license",catalog["production"]["license"]),name)
@@ -187,7 +190,7 @@ def report(catalog, progress, detailed=False, check_pixels=False, output=True):
             if group["category"] not in ("Audio","Montage") and not parent:
                 source = local(state["source"])
                 require(source.is_relative_to(ROOT/"art") and source.suffix==".openpixel"
-                        and not {"a01","a02"}.intersection(source.relative_to(ROOT).parts),name)
+                        and not {"a01","a02","a03"}.intersection(source.relative_to(ROOT).parts),name)
             if group["category"] not in ("Audio","Montage"):
                 require(target.suffix.lower()==".png" and len(state["size"])==2 and
                         all(type(d) is int and d>0 for d in state["size"]),name)
@@ -228,4 +231,4 @@ def check(pixels=False, detailed=False):
             rows,_ = png(local(entry["path"]),[entry["width"]*entry["frames"],entry["height"]],True)
             original(local(entry["source"]),rows,140 if entry["id"]=="a01_walk" else None)
         studies()
-        print("A01 / A02 Studien separat geprüft")
+        print("A01 / A02 / A03 Studien separat geprüft")

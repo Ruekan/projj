@@ -1,5 +1,5 @@
 # Reihenfolge und Abnahme
-A00 bis A02 und Q00 freigegeben. Stilrichtung A mit Licht aus C gewählt. Die kombinierte Referenz Schieferlicht ist geprüft. Persönliche Sichtung der Kombination und Freigabe für A03 stehen aus.
+A00 bis A03 und Q00 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Persönliche Sichtung und Entscheidung über A04 stehen aus.
 - A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
 - A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
 - A04 Katalog nach Priorität abarbeiten, Varianten automatisch testen und in Godot prüfen. A05 Vollständigkeit, Lizenzen, Übergänge, Bewegung, Import und Gesamtübersicht abnehmen.

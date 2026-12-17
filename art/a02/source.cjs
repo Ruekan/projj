@@ -30,7 +30,7 @@ tones.push(['100f1c','19192b 282837 3d4153 545a68 727d8a a8aeb0',
  '152736 193c4b 2c5b66 52868b 82b6bb b0d5ce','612b2c 93422f ba643a e38a50 f6b271 ffdda0','ece4ce d83429'])
 function palette(i){let colors=tones[i].join(' ').split(' ');if(colors.length!=keys.length)throw Error([colors.length,keys.length]);return Object.fromEntries([...keys].map((k,j)=>[k,'#'+colors[j]]))}
 
-function yard(kind){
+function yard(kind, parts=false){
  const dusk=kind===3,A=kind==0||dusk,B=kind==1,C=kind==2
  const {r,pick,round,a,p,b,l,e,poly,stamp,rows}=paper(248,168,746+(dusk?0:kind)),layers=[]
  function commit(name){layers.push([name,rows()]);a.forEach(row=>row.fill('.'))}
@@ -229,6 +229,7 @@ function yard(kind){
    if(C)for(let j=0;j<4;j++)b(x+8+j*16,27,6,2,'5')
  }
  if(B){for(let i=0;i<98;i++){let y=39+round(8*Math.sin(i/98*Math.PI));p(150+i,y,'a');if(i%12<8){let d=i%12;b(150+i,y+1,1,8-Math.abs(4-d)*2,['K','Q','D','Y'][Math.floor(i/12)%4])}}}
+ if(parts)a.forEach(row=>row.fill('.'))
  // Shadow and foundation
  b(55,68,110,51,'!');stone(56,76,108,42)
  if(!C){b(59,76,102,31,A?'w':'x')
@@ -311,9 +312,14 @@ function yard(kind){
     let i=x+r(49)-24,j=y-97+r(45)
     if('hijk'.includes(a[j]?.[i])){b(i,j,3,3,'I');b(i,j,2,2,'J');p(i,j,'L');p(i+2,j-1,'g')}}
  }
+ if(parts){
+   tree(100,122,26,false)
+   commit("Baum")
+ }else{
  tree(235,90,25,true);tree(25,109,26,false)
  bush(8,108,14,7,false);bush(242,101,12,10,true);bush(42,112,8,6,false)
  for(let i=0;i<30;i++){let x=r(57),y=100+r(21);if(r(3)==0)flower(x,y);else leaf(x,y,pick('ijk'))}
+ }
  // Extras: cask, log pile, trunk
  function barrel(x,y){e(x,y,8,3,'!');b(x-7,y-14,15,14,'!')
   for(let i=-6;i<=6;i++){b(x+i,y-13,1,14,(i<1?'dedc':'cbac')[(i+8)%4])}
@@ -327,6 +333,7 @@ function yard(kind){
  b(cx,cy+6,23,2,'!')
  for(let i of [2,18]){b(cx+i,cy,3,14,'1');b(cx+i,cy,1,13,'3');p(cx+i,cy+2,'5');p(cx+i,cy+10,'5')}
  box(cx+10,cy+6,3,4,'C');b(cx+10,cy+6,3,1,'E');p(cx+11,cy+8,'b')
+ if(parts)commit("Fass und Truhe")
  // Stone well
  let x=207,y=104
  e(x,y+9,17,7,'!');b(x-17,y,35,12,'!')
@@ -347,6 +354,7 @@ function yard(kind){
  stamp(x-4,96,'!dddddde!/!4344433!/!cdeedcb!/.cddedca./.bccddca./.2333331./.aaaaaaa.')
  roof(x-12,65,25,15,8)
  if(C||dusk)lamp(x+10,85)
+ if(parts){commit("Brunnen");return layers}
  // Path litter and foreground borders
  for(let i=0;i<82;i++){let X=r(249),Y=123+r(44)
    if(X<64||X>165||Y>156)leaf(X,Y,pick(A?'ijked':B?'ikw4Y':'Copdn'))}
@@ -490,4 +498,4 @@ function instructions(name, subject) {
  return calls
 }
 if(require.main===module) process.stdout.write(JSON.stringify(instructions(process.argv[2],process.argv[3])))
-module.exports = {instructions}
+module.exports = {instructions, paper, palette, yard, person}

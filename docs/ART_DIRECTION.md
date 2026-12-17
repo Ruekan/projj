@@ -1,5 +1,9 @@
 # LOWBORN · Grafik
 
+## A03 · Markt und Schmiede
+
+Die [begehbare Studie](A03.md) prüft Schieferlicht in Bewegung. Das Tageslicht mischt warme und kühle Umgebungsfarben. Fenster, Feuer und Laternen setzen örtliche Akzente. Bei Verdeckung werden große Vordergrundobjekte durchsichtig. Der Figurenanker bleibt zwischen den Füßen. Die begehbare Schmiede trägt das Ambossschild.
+
 ## A02 · Schieferlicht
 
 Gewählt wurde die Schiefergasse mit der Lichtstimmung der Abendwacht. Die Umsetzung trägt den Arbeitsnamen Schieferlicht. Referenz in art/a02/LOWBORN_A02_Schieferlicht.gif und .png, OpenPixel-Originale schieferlicht_hof und schieferlicht_figuren. Die Ansicht zeigt die Dämmerung mit fest gezeichnetem Licht. Ein dynamischer Tagesverlauf gehört zu A03.

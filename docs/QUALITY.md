@@ -7,10 +7,10 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 | Option | Umfang |
 | --- | --- |
 | --quick | Struktur und Syntax, Dateifilter, A00 und Katalogreferenzen |
-| --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Ebenen, Palette und Zellen |
+| --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen gegen PNG |
 | --progress | Zusätzlich Stückzahlen pro Kategorie |
-| --godot | Frischer Import und vorhandene A01-/A02-Tests in temporärer Kopie |
-| --visual | Einschließlich --godot, feste Zeitpunkte, Abgleich und Kontaktbogen |
+| --godot | Frischer Import und vorhandene A01- bis A03-Tests in temporärer Kopie |
+| --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit und Kontaktbogen |
 | --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
 | --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel |
 | --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |
@@ -20,7 +20,7 @@ Godot-Pfad über GODOT_BIN oder --godot-bin. Der normale Import prüft das Spiel
 
 ## Produktion
 
-assets/catalog.json definiert den Bedarf. assets/production.json ist eine dünne Zuordnung von ID zu Ist-Daten. Kein Eintrag bedeutet geplant. Varianten heißen Ausgangs-ID~1 bis ~N gemäß variantsPerSource und hängen automatisch von ihrem Ursprung ab. Typ, Herkunft, Default-Lizenz und Gruppenabhängigkeiten werden geerbt. Die IDs der Studien bleiben getrennt. Für zeilenweise OpenPixel-Animationen den Bogen horizontal pro Frame exportieren. Mehrzeilige handgezeichnete Bögen sind ein einzelner OpenPixel-Frame. Nichts aus A01 oder A02 automatisch übernehmen.
+assets/catalog.json definiert den Bedarf. assets/production.json ist eine dünne Zuordnung von ID zu Ist-Daten. Kein Eintrag bedeutet geplant. Varianten heißen Ausgangs-ID~1 bis ~N gemäß variantsPerSource und hängen automatisch von ihrem Ursprung ab. Typ, Herkunft, Default-Lizenz und Gruppenabhängigkeiten werden geerbt. Die IDs der Studien bleiben getrennt. Für zeilenweise OpenPixel-Animationen den Bogen horizontal pro Frame exportieren. Mehrzeilige handgezeichnete Bögen sind ein einzelner OpenPixel-Frame. Nichts aus A01 bis A03 automatisch übernehmen.
 
 Pro Eintrag status (geplant, in_arbeit, erstellt), bei Fertigstellung export und für eigene Bildmotive source (.openpixel), size [Breite,Höhe] des PNG-Bogens, optional alpha (mindestens ein klarer Pixel), palette (Hex-Liste), depends (IDs), origin und license. technical und visual sind unabhängige Prüfnachweise als boolesche Werte. accepted erfordert beide und explizite Abnahme ohne offene issues (Liste). Bei Änderung Nachweise zurücksetzen. Fehlend umfasst alles noch nicht Erstellte. Qualitätsmerkmale sind überlappend.
 
