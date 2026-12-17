@@ -1,0 +1,181 @@
+"""LOWBORN entry point. Exit 0 passed, 1 failed, 2 blocked/usage."""
+import argparse
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import traceback
+import time
+
+import assets_qa
+import git_qa
+from check_a01 import require, ROOT, GAME
+
+OUT = ROOT / "local-backup/qa"
+NAMES = ("quick","assets","godot","visual","mcp","selftest")
+
+
+def structure():
+    skills = ("game-design","godot","pixelart","playtesting","qa","economy")
+    for folder in [ROOT/"tools/codex/skills", ROOT/".agents/skills"]:
+        if folder != ROOT/"tools/codex/skills" and not folder.exists():
+            continue
+        for role in skills:
+            name = "lowborn-"+role
+            data = (folder/name/"SKILL.md").read_text("utf8")
+            require(re.fullmatch(r"---\nname: "+name+r"\ndescription: [^\n:#]+\n---\n[\s\S]+",data), name)
+    for name in ("qa_reviewer","art_reviewer","economy_analyst"):
+        agent = tomllib.loads((ROOT/"tools/codex/agents"/(name+".toml")).read_text("utf8"))
+        require(agent["name"]==name and agent["description"] and agent["developer_instructions"],name)
+    for path in (ROOT/"tools").glob("*.py"):
+        compile(path.read_text("utf8"),str(path),"exec")
+    for path in (ROOT/"tools").glob("*.cjs"):
+        proc = subprocess.run(["node","--check",path],capture_output=True,timeout=10)
+        require(not proc.returncode,proc.stderr.decode("utf8","replace")[:200])
+    git_qa.workspace()
+    print("6 SKILL.md, 3 Rollendefinitionen, Syntax, JSON und Dateifilter OK")
+
+
+@contextlib.contextmanager
+def isolated(binary):
+    if not binary.is_file():
+        raise FileNotFoundError(f"Godot fehlt: {binary}")
+    with tempfile.TemporaryDirectory(prefix="lowborn-validation-") as directory:
+        tmp = Path(directory)
+        exe = Path(shutil.copy2(binary,tmp))
+        (tmp/"_sc_").touch()
+        env = dict(os.environ,APPDATA=directory,LOCALAPPDATA=directory,
+                   GODOT_MCP_TOKEN_PATH=str(tmp/"test-token"))
+        game = shutil.copytree(GAME,tmp/"lowborn",ignore=shutil.ignore_patterns(
+            ".godot",".mcp.json","export_credentials.cfg","*.log","build"))
+        config = game/"project.godot"
+        text = config.read_text("utf8")
+        text = re.sub(r"(?m)^(MCPRuntimeServer=|enabled=PackedStringArray\([^\n]*godot_mcp_toolkit).*$","",text)
+        config.write_text(text,encoding="utf8")
+        yield exe,game,env
+
+
+def engine(exe,game,env):
+    for name,cmd in [("import",["--import"]),("A01",["--script","res://tests/a01.gd"]),
+                     ("A02",["--script","res://tests/a02.gd"])]:
+        result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,
+                    capture_output=True,timeout=100,text=True,encoding="utf8",errors="replace")
+        output = result.stdout+result.stderr
+        print(output)
+        errors = [l for l in output.splitlines() if "ERROR:" in l or "Fehler " in l]
+        require(result.returncode == 0 and "ERROR:" not in output and
+                ("Godot Engine v4.8" in output if name=="import" else name+" Fehler 0" in output),
+                name+" "+" ".join(errors[:4] or output.splitlines()[-4:]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for flag in (*NAMES,"changed","all","progress","verbose"):
+        parser.add_argument("--"+flag,action="store_true")
+    parser.add_argument("--godot-bin",type=Path,default=Path(os.environ.get("GODOT_BIN")
+                        or shutil.which("godot") or Path.home()/"Desktop/Godot_v4.8-stable_win64.exe"))
+    args = parser.parse_args()
+    checks = {name for name in NAMES if args.all or getattr(args,name)}
+    if args.changed:
+        try:
+            checks.update(git_qa.areas(git_qa.changed()))
+        except Exception as exc:
+            print("BLOCKIERT Git:",exc)
+            return 2
+    if args.progress:
+        checks.add("assets")
+    if not checks:
+        checks.add("quick")
+    if "visual" in checks:
+        checks.add("godot")
+    OUT.mkdir(exist_ok=True,parents=True)
+    results = {}
+    def run(name,fn):
+        buf = io.StringIO()
+        status,detail = "OK",""
+        start = time.monotonic()
+        try:
+            with contextlib.redirect_stdout(buf):
+                fn()
+        except Exception as exc:
+            status = "BLOCKIERT" if isinstance(exc,Blocked) or (
+                isinstance(exc,FileNotFoundError) and exc.filename in ("node","git","powershell.exe")) else "FEHLER"
+            detail = " ".join(str(exc).split())[:380]
+            traceback.print_exc(file=buf)
+        (OUT/(name+".log")).write_text(buf.getvalue(),encoding="utf8")
+        results[name] = status
+        print(f"{status} {name} {time.monotonic()-start:.1f}s",detail,flush=True)
+        if args.verbose or (name=="assets" and args.progress):
+            print(buf.getvalue().strip())
+        else:
+            for line in buf.getvalue().splitlines():
+                if line.startswith(("HINWEIS ","WARNUNG ","VISUAL ")):
+                    print(line)
+        return status=="OK"
+
+    if "quick" in checks:
+        run("quick",structure)
+    if checks & {"assets","quick"}:
+        run("assets" if "assets" in checks else "catalog",
+            lambda: assets_qa.check("assets" in checks,args.progress))
+    if "selftest" in checks:
+        def controls():
+            env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+            result = subprocess.run([sys.executable,ROOT/"tools/test_quality.py"],cwd=ROOT,
+                    env=dict(env,PYTHONUTF8="1"),timeout=120,capture_output=True,
+                    text=True,encoding="utf8",errors="replace")
+            print(result.stdout+result.stderr)
+            require(not result.returncode,(result.stdout+result.stderr)[-380:])
+        run("selftest",controls)
+    if "godot" in checks:
+        with contextlib.ExitStack() as stack:
+            def test():
+                nonlocal context
+                if not args.godot_bin.is_file():
+                    raise Blocked("Godot fehlt, --godot-bin setzen")
+                context = stack.enter_context(isolated(args.godot_bin.resolve()))
+                engine(*context)
+            context = None
+            if run("godot",test) and "visual" in checks:
+                def render():
+                    import visual
+                    try:
+                        visual.run(*context,OUT/"visual")
+                    except FileNotFoundError as e:
+                        raise Blocked(str(e)) from e
+                run("visual",render)
+            elif "visual" in checks:
+                results["visual"] = "BLOCKIERT"
+                print("BLOCKIERT visual: Godot-Test fehlgeschlagen")
+    if "mcp" in checks:
+        def probe():
+            if not args.godot_bin.is_file() or not (GAME/".mcp.json").is_file():
+                raise Blocked("Godot oder lokale lowborn/.mcp.json fehlt")
+            proc = subprocess.run([sys.executable,ROOT/"tools/mcp_probe.py","--godot",args.godot_bin.resolve()],
+                cwd=ROOT,timeout=200,capture_output=True,text=True,encoding="utf8",errors="replace")
+            log = proc.stdout+proc.stderr
+            print(log)
+            if proc.returncode==2:
+                raise Blocked(log[-350:])
+            require(not proc.returncode,log[-350:])
+        run("mcp",probe)
+    skipped = [n for n in NAMES if n not in results]
+    if skipped:
+        print("ÜBERSPRUNGEN (nicht gewählt)",", ".join(skipped))
+    (OUT/"result.json").write_text(json.dumps(results,indent=2),encoding="utf8")
+    return 1 if "FEHLER" in results.values() else 2 if "BLOCKIERT" in results.values() else 0
+
+
+class Blocked(RuntimeError):
+    pass
+
+
+if __name__=="__main__":
+    sys.exit(main())

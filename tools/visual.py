@@ -1,0 +1,83 @@
+"""Capture the two existing LOWBORN loops in an imported, isolated project."""
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+TOOLS = Path(__file__).resolve().parent
+ART = TOOLS.parent / "art"
+LOOPS = (("A01", "LOWBORN_A01", 25, 105),
+         ("A02", "LOWBORN_A02_Schieferlicht", 20, 90))
+
+# Windows ships a GIF decoder. Keep the 4x images unscaled for Godot and
+# index them by the first native tick of each GIF frame (long initial hold).
+DECODE = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Drawing
+$gif = [Drawing.Image]::FromFile($env:QA_GIF)
+try {
+    $time = [Drawing.Imaging.FrameDimension]::Time
+    $delays = $gif.GetPropertyItem(0x5100).Value
+    $tick = 0
+    for ($i = 0; $i -lt $gif.GetFrameCount($time); $i++) {
+        $duration = [BitConverter]::ToInt32($delays, 4 * $i) * [int]$env:QA_FPS
+        if ($duration -le 0 -or $duration % 100) { throw "Invalid GIF timing at $i" }
+        $null = $gif.SelectActiveFrame($time, $i)
+        $gif.Save("$env:QA_PREFIX$tick.png", [Drawing.Imaging.ImageFormat]::Png)
+        $tick += [int]($duration / 100)
+    }
+    if ($tick -ne [int]$env:QA_COUNT) { throw "Invalid GIF length: $tick" }
+} finally { $gif.Dispose() }
+"""
+
+
+def _run(args, game, env, render=False):
+    startup = None
+    if hasattr(subprocess, "STARTUPINFO"):
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = subprocess.SW_HIDE
+    try:
+        result = subprocess.run(args, cwd=game, env=env, capture_output=True,
+                                text=True, encoding="utf8", errors="replace", timeout=60,
+                                startupinfo=startup, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"Visual timeout: {Path(args[0]).name}") from exc
+    output = result.stdout + result.stderr
+    if render and "Using Device:" not in output and any(s in output.lower() for s in (
+            "display server", "display driver", "opengl", "d3d11")):
+        raise FileNotFoundError("Godot OpenGL ANGLE unavailable: " + output[-500:])
+    if result.returncode or "ERROR:" in output:
+        raise RuntimeError(f"Visual {Path(args[0]).name} ({result.returncode}): {output[-1200:]}")
+    return output
+
+
+def run(exe: Path, game: Path, env: dict, out: Path) -> None:
+    out = out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("contact.png", "A01-diff.png", "A02-diff.png"):
+        (out / name).unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(prefix="lowborn-visual-") as work:
+        tmp = Path(work)
+        for phase, name, fps, count in LOOPS:
+            reference = ART / phase.lower() / name
+            for ext in (".png", ".gif"):
+                if not reference.with_suffix(ext).is_file():
+                    raise RuntimeError(f"Missing visual reference: {reference.name}{ext}")
+            shutil.copyfile(reference.with_suffix(".png"), tmp / f"{phase}-still.png")
+            _run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", DECODE],
+                 game, dict(env, QA_GIF=str(reference.with_suffix(".gif")), QA_FPS=str(fps),
+                            QA_PREFIX=str(tmp / f"{phase}-ref-"), QA_COUNT=str(count)))
+            # Start the configured main scene for A02. Do not force a style.
+            scene = ["res://scenes/a01.tscn"] if phase == "A01" else []
+            _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                  "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                  "--fixed-fps", str(fps), "--write-movie", tmp / f"{phase}.png",
+                  "--quit-after", str(count), *scene], game, env, render=True)
+        output = _run([exe, "--headless", "--path", game, "--script", TOOLS / "q00_visual.gd",
+                       "--", tmp, out], game, env)
+        if "VISUAL OK" not in output or not (out / "contact.png").is_file():
+            raise RuntimeError("Visual check incomplete: " + output[-800:])
+        for line in output.splitlines():
+            if line.startswith("VISUAL "):
+                print(line, flush=True)

@@ -1,0 +1,40 @@
+# LOWBORN · Qualität
+
+## Ablauf
+
+Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.py` mit kombinierbaren Optionen starten. Standard ist --quick. Exit 0 bestanden, 1 Fehler, 2 blockiert oder Aufruffehler. Nicht gewählte Bereiche werden übersprungen. Einzelprotokolle und result.json in local-backup/qa/, letzter Lauf je Bereich. --verbose zeigt Details.
+
+| Option | Umfang |
+| --- | --- |
+| --quick | Struktur und Syntax, Dateifilter, A00 und Katalogreferenzen |
+| --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Ebenen, Palette und Zellen |
+| --progress | Zusätzlich Stückzahlen pro Kategorie |
+| --godot | Frischer Import und vorhandene A01-/A02-Tests in temporärer Kopie |
+| --visual | Einschließlich --godot, feste Zeitpunkte, Abgleich und Kontaktbogen |
+| --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
+| --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |
+| --all | Alle implementierten Bereiche einmal |
+
+Godot-Pfad über GODOT_BIN oder --godot-bin. Der normale Import prüft das Spiel ohne aktive MCP-Verbindung. Der separate MCP-Test aktiviert das Add-on in einer Wegwerfkopie. Persönliche Saves und Referenzen bleiben unangetastet. Bildabweichungen zuerst mit demselben Backend reproduzieren. Erstbild, erster Fehler und Kontaktbogen ansehen. Abweichung erklären, beheben und betroffenen Lauf wiederholen. Neue Referenz nur nach begründeter Entscheidung separat speichern. Interaktionen und Spielregeln erfordern zusätzlich echte Eingaben und Zustandsvergleiche.
+
+## Produktion
+
+assets/catalog.json definiert den Bedarf. assets/production.json ist eine dünne Zuordnung von ID zu Ist-Daten. Kein Eintrag bedeutet geplant. Varianten heißen Ausgangs-ID~1 bis ~N gemäß variantsPerSource und hängen automatisch von ihrem Ursprung ab. Typ, Herkunft, Default-Lizenz und Gruppenabhängigkeiten werden geerbt. Die IDs der Studien bleiben getrennt. Nichts aus A01 oder A02 automatisch übernehmen.
+
+Pro Eintrag status (geplant, in_arbeit, erstellt), bei Fertigstellung export und für eigene Bildmotive source (.openpixel), size [Breite,Höhe] des PNG-Bogens, optional alpha (mindestens ein klarer Pixel), palette (Hex-Liste), depends (IDs), origin und license. technical und visual sind unabhängige Prüfnachweise als boolesche Werte. accepted erfordert beide und explizite Abnahme ohne offene issues (Liste). Bei Änderung Nachweise zurücksetzen. Fehlend umfasst alles noch nicht Erstellte. Qualitätsmerkmale sind überlappend.
+
+Optional animation mit cell [Breite,Höhe], anchor [x,y], counts (belegte Zellen je Zeile), ms pro Bild. Abweichungen gezielt über footTolerance, edgeAllowed oder repeatAllowed als Liste von [Zeile,Spalte] ab Null begründen. Transparenz, Palette und Kontur im Kontext überprüfen. OpenPixel Snapshot vor der Änderung sichern, Varianten als atomare Batch-Operation mit festen Parametern erzeugen, compare_snapshot und analyze_model verwenden. Eingriff auf das vereinbarte Motiv begrenzen. Modell mit review_model und mehrere Entwürfe mit review_set vergleichen, PNG und Spritesheet exportieren. Bei Schieferlicht Quelle und Export pixelgenau prüfen.
+
+## Git und Desktop
+
+Im normalen beschreibbaren Checkout einmal `git config --local core.hooksPath .githooks` nach Prüfung vorhandener lokaler Hooks. Git-Hooks arbeiten mit dem vorgemerkten Baum bzw. der übertragenen Revision. pre-commit prüft schnell einschließlich Dateifilter und Katalog. pre-push prüft Änderungen gegenüber dem Remote-Stand, bei neuer Referenz vollständig. Bei fehlendem Vergleichsobjekt zuerst fetch. Keine globalen Hooks. Getrennte, frische Prüfläufe schützen vor veralteten Ergebnissen. Ein Pattern-Filter ersetzt keine Diff- und Lizenzprüfung.
+
+Projektbezogene Vorlagen unter tools/codex. Standardorte laut [Skills](https://developers.openai.com/codex/skills/) und [Subagents](https://developers.openai.com/codex/subagents/) sind .agents/skills und .codex/agents. Benutzerrechte werden vererbt. Lesender Auftrag ist eine Arbeitsanweisung. In geschützten Arbeitsbereichen keine Rechte verändern. Bei ausbleibender Erkennung in einem regulären Checkout Client neu öffnen und Verfügbarkeit erneut prüfen.
+
+[Codex Hooks](https://developers.openai.com/codex/hooks/) kennt SessionStart, PostToolUse, Stop und SubagentStop sowie .codex/hooks.json oder [hooks] in .codex/config.toml. Lokale Projekthooks benötigen Projektvertrauen und Freigabe der genauen Definition. Kein zusätzlicher Lifecycle-Hook ohne nachgewiesenen Desktop-Support und Nutzen. Stattdessen Einstieg über STATE, betroffene Bereiche über --changed, Abschluss über Tests und Review. Keine automatischen Modellaufrufe.
+
+## Spätere Testbereiche
+
+In P00 zuerst GUT unter 4.8 in einer Kopie bewerten, alternativ GdUnit4. Höchstens ein zusätzliches Framework bei belegtem Nutzen. Spätere Szenarien nutzen GDScript mit denselben produktiven Regeln für Unit-, Integrations-, Savegame-, NPC- und Langzeittests. Python startet Läufe und aggregiert Ergebnisse. Vergleichsdatensatz je Lauf mit Revision, Regelversion, Profil, Startzustand, Seed, Dauer, Tagesdaten und erstem Fehler. Bei Save-Tests Zustand nach Laden und identischer Eingabefolge vergleichen.
+
+Wirtschaft über 7/30/100/365 Spieltage, mehrere feste Seeds je Profil. Tagelöhner, Karriere, Handel, Diebstahl, Mischweg, Sparer, Verschwender, Exploit-Suche, passiver Spieler und vollständige Armut. Messe Tage bis Unterkunft und Hauskauf, Nettoeinkommen, Vermögen, Lebenshaltungskosten, Verfügbarkeit, Preise, Karriere, illegale Gewinne, Verhaftungen und Softlocks. Nicht erreichte Meilensteine separat zählen. Buchungsfehler und Vervielfältigung sind Fehler, Zielwerte für Balancing getrennt bewerten. Keine zweite Wirtschaftssimulation.

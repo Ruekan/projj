@@ -4,8 +4,14 @@ const path = require('node:path')
 const { createRequire } = require('node:module')
 const project = path.resolve(__dirname, '../lowborn')
 
-async function withGodot(run, readOnly = true) {
-  const config = JSON.parse(fs.readFileSync(path.join(project, '.mcp.json'), 'utf8'))
+function parseEnvelope(value) {
+  const body = /^<untrusted-([0-9a-f]+) [^>]+>\n(.*)\n<\/untrusted-\1>$/.exec(value)
+  if (!body) throw new Error('Unexpected MCP envelope')
+  return JSON.parse(body[2])
+}
+
+async function withGodot(run, readOnly = true, expectedName = 'Lowborn') {
+  const config = JSON.parse(fs.readFileSync(path.join(project, '.mcp.json'), 'utf8').replace(/^\uFEFF/, ''))
   const server = config.mcpServers['godot-mcp-toolkit']
   const bridge = server.args[0]
   if (!fs.existsSync(path.join(project, 'project.godot')) || !fs.existsSync(bridge)) {
@@ -23,22 +29,35 @@ async function withGodot(run, readOnly = true) {
   try {
     await client.connect(transport)
     const call = async (name, args = {}) => {
-      const response = await client.callTool({ name, arguments: args }, undefined, {timeout: 10000})
-      const data = JSON.parse(response.content[0].text)
-      if (response.isError || data.success === false) {
-        throw new Error(name + ': ' + (data.error || data.code || 'MCP error'))
+      try {
+        const timeout = name === 'game_start' ? 20000 : 10000
+        const response = await client.callTool({ name, arguments: args }, undefined, { timeout })
+        const message = response.content.find(c => c.type === 'text')
+        const image = response.content.find(c => c.type === 'image' && c.mimeType === 'image/png')
+        const data = message ? JSON.parse(message.text) : {}
+        if (response.isError || data.success === false || (!message && !image)) {
+          const error = new Error(name + ': ' + (data.error || data.code || 'MCP error'))
+          error.code = data.code
+          throw error
+        }
+        if (image) data.image = image.data
+        return data
+      } catch (error) {
+        error.tool = name
+        throw error
       }
-      return data
     }
     const info = await call('project_get_settings', { prefix: 'application/config/name' })
-    if (!JSON.stringify(info).includes('Lowborn')) throw new Error('Unexpected Godot project')
+    if (parseEnvelope(info.settings)['application/config/name'] !== expectedName) {
+      throw new Error('Unexpected Godot project')
+    }
     return await run(call)
   } finally {
     await client.close()
   }
 }
 
-module.exports = { withGodot }
+module.exports = { withGodot, parseEnvelope }
 
 if (require.main === module) {
   const [name = 'scene_get_tree', input, mode] = process.argv.slice(2)

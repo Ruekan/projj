@@ -1,5 +1,9 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "production": {
+    "records": "assets/production.json",
+    "license": "LOWBORN Eigenproduktion, alle Rechte vorbehalten"
+  },
   "scope": "MVP • Stilreferenz A02 Schieferlicht. Pro Ausgangsmotiv ein Eintrag einschließlich seiner Frames. Keine Multiplikation mit Richtung, Kleidung oder Position. Varianten zusätzlich. Montage zählt nur Rezepte. Keine Instanzen oder A01-Tests doppelt gezählt.",
   "counts": {
     "source": 428,

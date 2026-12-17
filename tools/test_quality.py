@@ -1,0 +1,126 @@
+"""Negative controls. No writes in the real checkout or remote."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import assets_qa as assets
+import git_qa
+from check_a01 import ROOT
+
+
+class Checks(unittest.TestCase):
+    def test_bad_pixels(self):
+        src = ROOT/"lowborn/assets/a02/schieferlicht_figuren.png"
+        rows,_ = assets.png(src,(192,200),True)
+        with tempfile.TemporaryDirectory() as d:
+            bad = Path(d)/"bad.png"
+            data = bytearray(src.read_bytes())
+            data[60] ^= 1
+            bad.write_bytes(data)
+            with self.assertRaisesRegex(RuntimeError,"CRC"):
+                assets.png(bad,(192,200))
+        with self.assertRaises(RuntimeError):
+            assets.png(src,(192,201))
+        spec = dict(cell=[32,40],anchor=[16,36],ms=100,counts=[2,6,6,6,6])
+        for row in rows[40:80]:
+            row[32:64] = row[:32]
+        with self.assertRaisesRegex(RuntimeError,"Doppelbild"):
+            assets.animation(rows,spec,"probe")
+        for row in rows[40:80]:
+            row[32:64] = [bytes(4)]*32
+        with self.assertRaisesRegex(RuntimeError,"Leeres Bild"):
+            assets.animation(rows,spec,"probe")
+
+    def test_progress(self):
+        c = json.loads((ROOT/"assets/catalog.json").read_text("utf8"))
+        record = {"terrain_01":{"status":"in_arbeit","issues":["Test"]}}
+        stats = assets.report(c,record,output=False)["Gesamt"]
+        self.assertEqual((stats["laufend"],stats["erstellt"],stats["fehlerhaft"]),(1,0,1))
+        record["terrain_01"]["accepted"] = True
+        with self.assertRaises(RuntimeError):
+            assets.report(c,record,output=False)
+        with self.assertRaises(RuntimeError):
+            assets.report(c,{"a01_walk":{}},output=False)
+        with self.assertRaises(RuntimeError):
+            assets.report(c,{"terrain_01":{"status":"erstellt","export":"res://assets/a02/schieferlicht_hof.png"}},output=False)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(assets, "ROOT", Path(tmp).resolve()):
+            source = assets.ROOT/"art/example.openpixel"
+            target = assets.ROOT/"lowborn/example.png"
+            source.parent.mkdir()
+            target.parent.mkdir()
+            shutil.copyfile(ROOT/"art/a01/bread.openpixel",source)
+            shutil.copyfile(ROOT/"lowborn/assets/a01/bread.png",target)
+            item = dict(status="erstellt",export="res://example.png",source="art/example.openpixel",
+                        size=[16,16],technical=True,visual=True,accepted=True)
+            stats = assets.report(c,{"terrain_01":item},check_pixels=True,output=False)["Gesamt"]
+            self.assertEqual((stats["erstellt"],stats["abgenommen"],stats["fehlend"]),(1,1,1119))
+            with self.assertRaises(RuntimeError):
+                assets.report(c,{"terrain_01~1":item},output=False)
+
+    def test_selection_and_filters(self):
+        self.assertEqual(git_qa.areas(["docs/STATE.md"]),{"quick"})
+        self.assertTrue({"visual","assets","godot"} <= git_qa.areas(["lowborn/assets/example.png"]))
+        for path in ["lowborn/.mcp.json","lowborn/.godot/x","local-backup/test.json",".env"]:
+            with self.assertRaises(ValueError):
+                git_qa.scan(path,b"{}")
+        with self.assertRaises(RuntimeError):
+            json.loads('{"a":1,"a":2}',object_pairs_hook=assets.unique)
+
+    def test_hooks(self):
+        with tempfile.TemporaryDirectory(prefix="lowborn-test-git-") as tmp:
+            d = Path(tmp)/"work"
+            d.mkdir()
+            remote = Path(tmp)/"remote.git"
+            def git(*args,fail=None):
+                proc = subprocess.run(["git",*args],cwd=d,capture_output=True,timeout=40)
+                logs = (proc.stdout+proc.stderr).decode("utf8","replace")
+                if fail:
+                    self.assertNotEqual(proc.returncode,0,logs[-400:])
+                    self.assertIn(fail,logs)
+                else:
+                    self.assertEqual(proc.returncode,0,logs[-600:])
+                return proc.stdout.strip()
+            git("init","-q","-b","main")
+            git("init","-q","--bare",str(remote))
+            git("config","user.name","QA")
+            git("config","user.email","qa@example.invalid")
+            git("config","core.hooksPath",".githooks")
+            for sub in ("tools","assets",".githooks","art/a01","lowborn/assets/a01"):
+                shutil.copytree(ROOT/sub,d/sub,ignore=shutil.ignore_patterns("__pycache__"))
+            git("add","--","tools","assets/catalog.json","assets/production.json",".githooks",
+                "art/a01","lowborn/assets/a01")
+            git("update-index","--chmod=+x",".githooks/pre-commit",".githooks/pre-push")
+            probe = d/"probe.json"
+            def stage(data):
+                probe.write_text(data,encoding="utf8")
+                git("add","--","probe.json")
+            stage("{")
+            probe.write_text("{}",encoding="utf8")
+            git("commit","-qm","invalid",fail="Git-")
+            stage(json.dumps({"api_key":"dummy" * 7}))
+            git("commit","-qm","credential",fail="Geheimnis")
+            stage("{}")
+            probe.write_text("{",encoding="utf8")
+            git("commit","-qm","valid snapshot")
+            self.assertEqual(git("show","HEAD:probe.json"),b"{}")
+            # Establish a local receiver at the first commit, then exercise the actual push hook.
+            git("--git-dir="+str(remote),"fetch","-q",str(d),"main:refs/heads/main")
+            probe.write_text("{}",encoding="utf8")
+            (d/"readme.md").write_text("ok",encoding="utf8")
+            git("add","--","readme.md")
+            git("commit","-qm","docs")
+            git("push","-q",str(remote),"main")
+            before = git("rev-parse","HEAD")
+            # Build a deliberately bad commit via plumbing in this disposable repo only.
+            stage("{")
+            bad = git("commit-tree",git("write-tree").decode(),"-p","HEAD","-m","bad").decode()
+            git("push",str(remote),bad+":refs/heads/main",fail="Git-")
+            self.assertEqual(git("--git-dir="+str(remote),"rev-parse","main"),before)
+
+
+if __name__=="__main__":
+    unittest.main()
