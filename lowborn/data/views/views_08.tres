@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/screen/screen_03.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_15.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+code = "views_08"
+title = "Karte"
+size = Vector2i(248, 168)
+details = {"min_size":[248,168],"align":"center","label":"Karte"}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+parts = [[0,21,20,206,128,0],[1,44,28,160,112,0],[2,85,68,16,12,0],[2,118,85,16,12,0],[2,152,56,16,12,0]]

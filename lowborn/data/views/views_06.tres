@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/screen/screen_05.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/body/body_01.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_01.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hair/hair_03.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_18.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_05_v1.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_11.png" id="9"]
+
+[resource]
+script = ExtResource("1")
+code = "views_06"
+title = "Dialog"
+size = Vector2i(248, 168)
+details = {"min_size":[248,168],"align":"bottom","label":"Dialog"}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9")])
+parts = [[0,21,104,206,58,0],[1,32,109,48,48,0],[2,40,113,32,40,0],[3,40,113,32,40,0],[4,40,113,32,40,0],[5,40,113,32,40,0],[6,83,121,115,6,0],[7,191,130,16,16,0]]

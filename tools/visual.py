@@ -87,3 +87,10 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         if "VISUAL A03 OK" not in shots or not (out / "A03.png").is_file():
             raise RuntimeError("Visual A03 incomplete: " + shots[-800:])
         print("VISUAL A03 OK", flush=True)
+        gallery = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                        "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                        "--fixed-fps", "30", "--script", TOOLS / "capture_a04.gd",
+                        "--", out], game, env, render=True)
+        if "VISUAL A04 OK" not in gallery or not (out / "A04.png").is_file():
+            raise RuntimeError("Visual A04 incomplete: " + gallery[-800:])
+        print("VISUAL A04 OK", flush=True)

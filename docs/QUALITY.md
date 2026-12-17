@@ -7,10 +7,10 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 | Option | Umfang |
 | --- | --- |
 | --quick | Struktur und Syntax, Dateifilter, A00 und Katalogreferenzen |
-| --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen gegen PNG |
+| --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen, A04-Modelle und Varianten gegen Pixelpläne, Abhängigkeiten und Galerie |
 | --progress | Zusätzlich Stückzahlen pro Kategorie |
-| --godot | Frischer Import und vorhandene A01- bis A03-Tests in temporärer Kopie |
-| --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit und Kontaktbogen |
+| --godot | Frischer Import und A01 bis A04 in temporärer Kopie, einschließlich der Galerie, Animationen und Audio-Importe |
+| --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit, A04-Galerie mit neun Rendervergleichen und Kontaktbögen |
 | --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
 | --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel |
 | --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |

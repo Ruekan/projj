@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7dbdzoMgDAbgnjXQU9Qj7\/82v2qpAy1Ytixblu9N9uf2IBWEAfxGcDRQ8\/XI\/u1qpP4Cm54C2T7E2PJFAz5\/4pUvT1N6+vfY4EUD\/LPG9Sf6tCefb9Y\/4PGUyl\/5owH1hJFDe1COHB278dtprvfHoLf67\/Ny\/yFN8zIHfsxTPuD1Uf28BH5cvMVtz+fnBtRTz2sDeprsuft6\/qDzx+3r+r2eGvWHOOyr+nX9s\/nVhyN6\/anncwPt+r2+Pf4+36qf+vXbvhh\/7Rjc+db8d\/qonhO2J6eXBgxPKONPTi8\/40J2T8JH\/baCyOKVd\/1RL008\/jLowgh+X8Xvw5Me8Dt8r\/4e\/7g\/bVNf6PtcPDV9eJ8vtumul0CDuwMXTzH\/X+Fn3jLyO43uJPLW9NzxbauhGuZ2yoMYLQ8DsfxYwGwgOWJzaWOBhTOnZc+Ujs\/H8Sn11q9ZkiZJ0s\/F8Xd6uLsGgLfjhHvdWv\/p9Z4Dbn3U\/p9fHbOk7+E+272XjKzr6pujXKSMdzH+\/ED\/FEftbzF+ya1f95d5gDh2f8I+D3TeT2kUg8zloXE75VUPxyUYrz0HZfCf1Ho7f87nRRV+OX8=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7daxEcAgDANADcAA2X\/S1MlRAJWB\/87udGqUAFTTPgIAcJw2IVU96d\/\/\/6bM0EGH9b7s9vwU9wI=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "landmark_03 Windmühlenkörper",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    64,
+    80,
+    1
+  ],
+  "version" : 1
+}

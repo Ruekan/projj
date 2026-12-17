@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZrNkqNIDITlk4z7ARyxFL7Cntu8\/6tt\/WJmWynVoHbETAc6zExMUvlRCLtJ1ERndRenorfp\/E8qfp\/OIQQ+9Z+rP2K9TedWpB9Auk66jI+wdOJLCJcLkPPKoF1AFz8LYwhjLHwGR\/nMt1TRYLzfGfof5Rf3TBjvvCyyQfE\/wk\/+H6luaXuG\/wF+9P\/I\/\/jA\/lt\/jvDj9Y9nH\/+epgdD+1q6P+CXpRPw3\/ofP6K84Ouv8+d55uiv9n\/S\/A3+nEqi7\/ov8vMx9Qoo\/v\/mmkX\/1v8Z7H53fdXt5aKvWu2\/zH\/1Z5pw9z8\/n891XZ9Phv0H\/F1\/ZH46JjmvqXgYRADm\/\/r5BF9wtD5Z81f4u\/6g\/afze0ZGXM7DTfLX+Ft\/tP3XGgbZX+eXtdr+r9eh1e37+ba\/kx8NopBK3J6bnw\/It9kAbmAfP+2wHCHbe\/n5EPjpKKqL31Eu\/jeUzj\/rR1fpPb4DnHoNrzDCuvUSnmCEOvW\/XM\/Ztf5Jb9B3RVJ16Rd0wGvxyAf5l3G85AgMlodcb+KnhbFiwJGP8PKTcr+PYXvSpi965ceEJa83+PHB\/T7unrTpf3rhK\/4GP\/pHqT5nC\/6Zr\/kb\/CUaBK7P2bK\/dX46P\/mHKJWcQF\/XZ127vqPhv3ArEnVG3X\/xsX+KpnMp6I+6\/9p\/8ZcAe3\/6Kicddt\/ef\/Sv8Vf2z3zY\/bb\/7C3uf\/8JlNTCR93P+vx6S0GCztvjOwBYfKU7UR72JTbA5OPu2P4dfKU7Ub69Vt8O+HP539IdSbf8u\/i5OzLf69+vX9\/hnzaY763oz3p\/DvETIN9cw\/Uq334+PrUWXeW728vPh8APZ5Fd\/I7y8f1l8M\/68WXdAE79HACfukuH6fVbdG5F+gEEq2s5PMDSYwRG8bfIrARAcvP1AEw7Psll+asBeM8nuXS+EYAbH\/sb\/JLf8EP2FkD1\/Vv+8CF7C6DgCtv8hR\/TxCgC8S6+SRY7PolV\/Ce0Puv5Csr9b3yt\/4+JQXykytf6X\/nYvwZgla9E4MxXCC0Ca3wtZLFxfV9FYpkReFmSPeoP1\/Hr5yf6ejDOIPHxC6qYyvJ4MlHk7XXx4Quq5s\/PlaTN9\/HxC6qYapIB8VM8v14+6k8OUMrl7efLBvuAdpX9ffwefwf\/lwBIguzk0+8EUBJk0\/8bAzDJBa9dlV38jvLx\/WXwz\/rJVXqP7wCnfs5\/T92l\/+Xz3+2n85vmv+s6hBBg\/PXymdZBnf86+RyfrNX578YH8z+dn35zk9X5b+VDf51f\/PH8t\/Gxv85Pv9nKyvy38fXzU\/xjMluU+W\/jB3CHmPzsj+eflY\/DVeOHcUTr5xZPHxPyR91\/7T9tUPyCYHX+W\/jKy4\/9\/oXzI+f8t+4\/20+iv\/X95Z\/\/9sdfkmRz\/tviJ4P5q8k35r+88koxfjKYv1p8a\/7LKf\/F+Mc35G\/w2Zr\/1ssL5pcd\/FLD0fmsh98\/fz3Et+afXj7ROf894++fV\/8B",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7drRDcMgDEBBD9DMkC3a\/TerMkAAyXFCxN0C\/ngSApkIAHixzyFK7VswK\/2LfSNlqM8vzvXn5\/u05t\/h6fkAALxO9Tto24NpqT8zdQAA4GIu2WvTv1xqFdzpM7ICbc5P9rECBgAYs\/q9aZZ7m+fPytSvlfsEPVCnc4y0519QxzEK6\/gD",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 180
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "motion_09 Essen",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    96,
+    160,
+    1
+  ],
+  "version" : 1
+}

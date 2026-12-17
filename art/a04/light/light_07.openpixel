@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZVLbsMwDAXfkteQ73\/IIqhci59H0WYXCZBZKpgRjdgS8L7ICW4jHtSRGNQQDvZIDm7Y40StoqQPSyXAbVXARh+MPLCzlwJq+vHLqASsfmh2AaMfnjyg9CNGBXBbzwKxPn+MAyDbG1knyABeh8UHoHVJdR0wA7jtEUEHcNsjhg1gtweDDFDc3g8wl40PTujLY18uvzI+eYD69vEDfP238p\/9\/433r\/v+\/+P31\/j+G+dP9\/xrn7\/d8799\/6wDPLn\/1ABP7t9SINGnfwYGt6dufRsYxGa6D1yNdYnqYcCR6H8B2dlEvwKS2lRfAsLtRF8Da0OtIkdysEda9gtp2S+kZU8a6sfwAw==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dXLFYAgDETR6SUWkf4r8yh+coRFwshu7v5loRAAEZEFrMEUi1BlXyixHgpsBGlPsh3KA2K8xRHI6fJ7AFIGeWnAKL8GICP27l7tQ+5NbcDbu8cB6qv93Pdn\/\/8\/5484\/+z9o+8\/u3\/o\/UfvX3r\/g31\/TlQsIrLWDg==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "light_07 Hinweisglanz",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    64,
+    64,
+    1
+  ],
+  "version" : 1
+}

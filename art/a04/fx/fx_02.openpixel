@@ -1,0 +1,176 @@
+{
+  "cels" : [
+    {
+      "data" : "5cyxDcAwDAPBL7iFtP+cCWILaSQ5MNKZ7T0Iv87M6LkLzN27wP0JaP0eC98P+HjAJkvqXBoB2TRXuF4n5dlU77MSVD7uqYIYFUdE7pG1Xm\/lZ+4C",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7c45CsAwEENRFbrF6P7nDMRLkSAZEpdW+z7DALtXVcicgpKUAukO8M+RWYguRXS+ZJIK18kW4JuzzXNvYLxXS7fFfMEVnD\/Q+MiiYzzzDnD22AU=",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 0
+    },
+    {
+      "data" : "5c4xDoAgEETRX+wtdu5\/ToMRtHBHQ+iY9v3AwuplJp5dkJJcIJ0BRmtXd2a4O541yxHWo+3L23hf\/AiujCLgzkp3PzyOoGLcEzFOKBzvo\/O80Q4=",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 0
+    },
+    {
+      "data" : "5c25EYAwEENRBepi1X+dGB9ESGYYMhQ4eX+8wKerKmROQUlKgdQDJPau6XjFy7FxG2gfkAzByT3Axon7TW8PbNB+ZwhWBuccg3FGH+ADXvfdgaeO6PjPDg==",
+      "encoding" : "zlib-base64",
+      "frame" : 3,
+      "layer" : 0
+    },
+    {
+      "data" : "5c0xDsAgDENRD75FfP9ztiq0LImpBBse+U8E2LiIgM8OhCQHpAdgqQuTrtVeCv0AJB0gG4Dr91CMc9AVit5V3t\/3vI\/DVUY7kP8+\/i6Ow\/fP+XzYLg==",
+      "encoding" : "zlib-base64",
+      "frame" : 4,
+      "layer" : 0
+    },
+    {
+      "data" : "3c4xDoAwDENRD75FfP9zgiBhStwKMeH1\/aoBvltEwLMLQpILpCuA9XNY+PsAmz4W2ghIuoC8A\/Sjd5Zj4GwweFa9M1\/2zhomfiK0Xtn0uffF7RVZ\/eMO",
+      "encoding" : "zlib-base64",
+      "frame" : 5,
+      "layer" : 0
+    },
+    {
+      "data" : "7c4xDgAgCATBbbj\/P9lI1A40mlgx7R4JUIozM\/KcDvLrE88PTGx6sOhBUjaQxoCbzupEPPNPAw==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    },
+    {
+      "data" : "7c4xCgAgDEPRv6T3P7JSwa1BRJz615ch0HWZJDzbwYFjE28+mInkFxMioh4krwE3znaqkvnWAA==",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 1
+    },
+    {
+      "data" : "7c4xCgAwCATBbc7\/PzlgMJ0KCaRy2zlBmKZIEjWXA7X3tL29oNIVkbGZ5QPnPeDGOU6WMx9b",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 1
+    },
+    {
+      "data" : "7c07DgAgCATRadz7H9lPiLFhC02smJJHAKrqrOFwhnEe8+f9\/xZhNfExl+RcigVunO1kLeZvHQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 3,
+      "layer" : 1
+    },
+    {
+      "data" : "7cwxCgAgDEPRLMn9j6xWEJdGUHDqX18IUFVbJOHZDp58kGf3zdO3G3SQlA+C5wA3juXICsbnGg==",
+      "encoding" : "zlib-base64",
+      "frame" : 4,
+      "layer" : 1
+    },
+    {
+      "data" : "7c0xDgAgCATBbc7\/P9lgQcdpNLFi2yEHdF0mCc\/+YDcQF1Tw9vvUZbkckUZ07aRTtZi\/TQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 5,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    },
+    {
+      "duration" : 100
+    },
+    {
+      "duration" : 100
+    },
+    {
+      "duration" : 100
+    },
+    {
+      "duration" : 100
+    },
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "fx_02 Rauch",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    32,
+    32,
+    1
+  ],
+  "version" : 1
+}

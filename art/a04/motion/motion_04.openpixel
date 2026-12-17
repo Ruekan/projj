@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZrdjtowEIWHqyHsAyA1Tm6ht4W8\/6vV4x\/YqvPj9ZDdVeuRKqE9\/s44DhB6NACjvkMh1eMFgr7oQ1LLIvxBhbSivFIWfUxqWoQYQojND4fyCuRFIEuonp\/NH\/T+5v4P+vk19A+u6z94z4\/qu\/L4vMmM5uXXWFmfpknkZW1dSQtB7b9KfH7bziHMM07bJi0JpEli0ma1P4p8kqk\/rQGpxUraLHy6SMsVTxKYBdFf4aH2x2WRjyhq4gUk7YzXq3REc1B56p9aLCDpxEd\/YPUlmcu6xZOe2vfyeQO+\/qvUvoGnDax47eejw7qgymv+tAGrv6JfLhfSBbnuby8eib9cpNMx\/Z083vBnqkufv5NH\/PULcwFbhr+TR7zd7vdt2+537PF380RuVPHxw6yw\/N08bHfUeMvfy+PtHj3o6TSdevzdfKn4gD71+Hv543Gq1eW\/N7+zHhdEgYq9PZ\/BHyP\/9vbG4qa\/m493KO+QV01\/N1\/fIyCqqj\/4eat0f7u8\/KhRo3arL\/50NiVYO5YSTtQFLecjr8qKqFv9285HXlUUWX+X4ECHXn\/iyOlH5g3d2p91fd7+GHASfqGqPFFt\/pKeAjDqv209\/SPl61\/vX\/yZ3NMf3P1DknJEBH\/J8XzL+bD3hyjC8ynC33rh4z+ej3+d51nuT3cF5ftT+yMK\/pmnFTwf\/3o+z7Q\/vn88X9ofRXsMn4I5ur4Y4PH+maeADyQdzyUAQ\/76zrJegkGU\/QsfdZlP+5u5AC7rCr88eMXf6H+lt+CcFgCna\/45VwsN18fr67v+68JfX9HZ81kf\/eelm7\/mr4BV95d1Hx+jqZRQ9fp7eKB0rvDRAYDhNf9X8CUeY3nL388\/HgCIvGz4e\/n0vZkLu\/x9\/JOeJuH5r\/rvze+un57q6Tvy\/49+\/AqeblDJx47s+9Pwd\/PRIKZjkT8e+Y+v7u\/ny1tUUi1\/Pw\/yl1uWdX8\/b5Xhb5aXHzVq1Khd6vnlpHxLNX2BdfE1vsJdp\/wUKQczNL8mRjSgSI\/z6+Qf\/XsHAOv5+QbwgnOAbwwAdvMT\/ceIdCnCy2v0\/iHUoA+4NaShcAAUm81lAk46IwpZ1f4zlqAP2DUlRAROpNisTuABuyJFa8L+U\/iXd87Gt1B58gdOTQFe7g9sYQ35hIuL8coZxenByov+eXhO7k\/+Go853pHH9yy+bMDXf+HSvYeu8bSB1dE\/LqAUUZyvtPk8\/Ieqv9m\/n4eUzEnxUuVlfz9fAzrxgFR\/P18iMryJd1D3d\/KAuWhSDjjZ8PfyiGVE7naTvmN0fx8fnw55RI1c2AW6\/8t4vLMT4Ja\/m4+5DC0AvPftz89PE9YCTtf9X8GXiOrY578\/v6P+R0QGjLw3\/5EID\/gFPn5EgFYZ\/mZ5+VGjRu1Y\/Z\/Pl3yy+6cA+8n3pSYk6vUp2UZdQGqbCzCKcX1Wf2v+r\/44lsObZ8ADig5CVd24Pqu\/uH93\/6qnIApknedTNNVyPkb\/GON0z\/9RBGSej3X92D\/\/1\/T+MfQgzZ9NLfN\/Qb0\/1vxfwmehf8P8X5kf5P0b5v\/K\/N7SO\/9H84Pi\/lrm\/+j0pP5Lw\/xf7v+V83\/S\/OSnzf+p5zPm\/8b835j\/k+b\/2sI70d\/HvwvHUHj+t4Z\/\/TxuEMMxFJ5Pqr+bp3AMUziGpx5\/P\/8Ix049\/q\/gSzjV6b8\/v6P+RzjGyXvz4J3fG\/N\/Xt4qw98sLz9q1L9WvwE=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dtBCoAwDATAvEr\/\/zMRvClGTbVSZk6CJhfFlLKNAIDNHO3vxY1nAPjMFDXV+tXZaLjSv1qfqY4uow8AAHaeLZMtrt81H1zdkdW3e3++BAAAAADYaRXeqwYEAeioZxzwypA461+tz4gBAgBAO\/J\/fyT\/BzCy7seAk5932r9an7H5B8AIFg==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 170
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "motion_04 Schleichen",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    128,
+    160,
+    1
+  ],
+  "version" : 1
+}

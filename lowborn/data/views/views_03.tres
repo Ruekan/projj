@@ -1,0 +1,27 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_09_v1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_01.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_09.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_02.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_03.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_04.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_05.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_06.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_07.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_08.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_09.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_10.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_11.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/skill/skill_12.png" id="16"]
+
+[resource]
+script = ExtResource("1")
+code = "views_03"
+title = "Fähigkeiten"
+size = Vector2i(248, 168)
+details = {"min_size":[248,168],"align":"center","label":"Fähigkeiten"}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16")])
+parts = [[0,21,20,206,128,0],[1,38,43,32,28,0],[2,46,49,16,16,0],[3,83,43,32,28,0],[4,91,49,16,16,0],[3,128,43,32,28,0],[5,136,49,16,16,0],[3,173,43,32,28,0],[6,181,49,16,16,0],[3,38,73,32,28,0],[7,46,79,16,16,0],[3,83,73,32,28,0],[8,91,79,16,16,0],[3,128,73,32,28,0],[9,136,79,16,16,0],[3,173,73,32,28,0],[10,181,79,16,16,0],[3,38,103,32,28,0],[11,46,109,16,16,0],[3,83,103,32,28,0],[12,91,109,16,16,0],[3,128,103,32,28,0],[13,136,109,16,16,0],[3,173,103,32,28,0],[14,181,109,16,16,0]]

@@ -1,5 +1,9 @@
 # LOWBORN · Grafik
 
+## A04 · Serie
+
+Die [Galerie](A04.md) zeigt einzeln alle 44 Gruppen. Grundlage bleibt die Schieferlicht-Palette von A02. Die 16er-Kacheln, 24 × 40 großen Türen und 32 × 40 großen Figuren behalten ihr natives Raster. Oberflächen setzen Rahmen aus neun Teilen und eine eigene kleine Pixelschrift ein. Für A05 besonders dunkle Gesichter, ähnliche Hausformen, Übergänge, Handobjekte und Lesbarkeit bei vierfacher Vergrößerung beurteilen.
+
 ## A03 · Markt und Schmiede
 
 Die [begehbare Studie](A03.md) prüft Schieferlicht in Bewegung. Das Tageslicht mischt warme und kühle Umgebungsfarben. Fenster, Feuer und Laternen setzen örtliche Akzente. Bei Verdeckung werden große Vordergrundobjekte durchsichtig. Der Figurenanker bleibt zwischen den Füßen. Die begehbare Schmiede trägt das Ambossschild.

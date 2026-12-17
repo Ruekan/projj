@@ -1,0 +1,131 @@
+{
+  "cels" : [
+    {
+      "data" : "tZJbCsUgDETnozAk7n+\/14wpxLa3D2gDopzJS82yHBvNW4vl3jfX0Yz4nnNvg8NmA0\/9v+5zw6PszIHOCYAv8H\/5D\/q5zTHbJd\/mwQXHI84df3ceeoGo7evK\/By8JVddEgowr\/8e7lAAK6fcUyjzkFhChIjruD5sCKNdq1gKdSVONBVW+gM=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "tdJBDoAgDATAPZBsKv\/\/r1ABK5REiay3KdaaEoIfyhHrwxoh9jvHXA7RoPfJ+d1zNvOcQD\/nkmPSH\/Dn+eTQvPe\/vus7I3wfs3QfRPdl+0t2Os60jlQte7fH85YGz8fROnVc37ibFNaCSFHDWqH+Gx9aKrR6Ag==",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 0
+    },
+    {
+      "data" : "7cwxDsAgDANAD0iWm\/\/\/tySKKkqysuGNc\/AYfajHuEfE9etnnIddxeXOxkmgup9PL\/txPgtTx4D5z2Uk2aeUjVaOxilK\/JMz3\/sF",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 0
+    },
+    {
+      "data" : "1dIxDgAQDIXhtzC93sf9TyYGQgiqQ+NLiPxdDAVUAvxEjDz\/coMst4hA1dO6z8ydo2Nv4\/rAvtPYD572gd1ZzX6TAQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    },
+    {
+      "data" : "1dKxCQAgDAXRa7T62cf9JxO0TUAlEHyNcAhKCFxp1On7qPzCOTPjqg+3C5+U0LVw3El6N+qK73ue9iEcKH+a",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 1
+    },
+    {
+      "data" : "7cAhAQAAAMKwG\/pXJgMO8cEkSLpR",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 130
+    },
+    {
+      "duration" : 130
+    },
+    {
+      "duration" : 130
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "doors_06 Kirchentür",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    24,
+    40,
+    1
+  ],
+  "version" : 1
+}

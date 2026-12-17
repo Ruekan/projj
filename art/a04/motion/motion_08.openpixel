@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7VvbltowDNSbSPoBnFMIr6Gvhfz\/r9WW7MQQSQ52c7Lteh66gfGMZeeyMNUCNHwZoAccxuNPDzyOx+v1io1v\/FH8zaGYx8AbA3L+5g2KaA\/4AvzV2uAN+kr\/y\/V6cUCNN\/UYeNCQ9\/f8+Ywm7wAi23WdfmnQiOAPNo\/3Owqcx0VfXbL1Uv1RDwZm\/\/X8tLjlXWmCvqcxKNb\/ujlvPL5fN4J+GXAR98fN8MOBRq15TDfnnX9b2w2l7Y+rk\/0hbok2fyJf+SfFDQ7y\/Ly6QdKHEQxZH+WifyhuCBCff2F1an1M++nl+flf2T8tbhxHeXfj6pT6eJBTo8gH+ThK\/vHMPfAXYVSXJ+s38qp\/KA5\/\/8blSoDt+m18xt8t\/\/F8TtP0fGKJvtYfPTN5oPgYzepr\/WF6osXn9LX++Hi6MY7Gri\/R1\/pHuEdBX6Sv9D+duoiy+ir9D+bdAEd4yJ8i9vYng753D2LlQ0xeX+fvziCvQKOz9dX5Q7yGQGVtfa1\/Hjl9rX9DQ0Mx+O7T78Gd+RDOqRHd7jyHM2pE0\/jG78pzdqcmeHvz4deven\/meMTtA6CAn8kL6vvLW6zwth6q\/X20RgFbkZ5Q5Y\/ns8E7mPpklMpb\/j42Ouf9zfrDT2uHwJjf\/zDqWw6t+ukbmPAVJPjzMYDFq\/4cvYorRObd\/D\/kLwGOvyPnm5IBkoEVHrPe7Y+4wpnn93Gtx6gXDZANYl2rEhO9uMKZR2Fx8OKPkoFPr+73kYG4KjHV8xvwpk\/8hROY+ssG6fywKjHRi1O81Q8rpPOLBmOIz3h+fg9E\/SjYb+BTf2nAAuH8Z\/Wf+Ut0zA86LNFX+i+s8iU6V1+l\/+F8v7D9Ef6Njzgd4e9PYMjPTuL1u72+In\/g\/4dx\/Omk0La+1h\/CJayo8\/pafwDj4UZ0Rl\/rn0VOX+vf0NBQg9wNuDPfGgAb\/615PZ3bwsd0Tx+Q87d\/AyPaA47nQ8AGGr+rfwzoiuuj\/O+qFpDzjwGg6p+rj+E\/BiojTH+MAaDpT7y8RH7PPgU+4FMGcMBn1LcciUuk+nGdHC38cijr5yPxOqKAL6EBYMV7KPlf4OlIM8Db8mJVI87xlrzCyPMLWMP72wZ48x1udIzSBpB+0BNOr5eUKe+gGgTeDxFKjHpthYFH4\/4N8\/MrWPEUoOklBr26Qs+jFn9B9FfyP8+HCA0f8llc9CAiyy\/+IA9gzJ10+Jn+E38Q6dBC93hoA0x9pb+75riFzY\/Cz\/W1\/jOPzwlq9KX+LrfxAwCfdv25+kr9kx5nLNPX+s8R1qlUn+Nz\/gfyLxEaCPTO\/vBJBAgFPLQIMOOfRU5f69\/Q0FAEvvP0+29nvvX\/Nf5b8zv397X+P1sP1f7\/Sf9fp8Z\/+\/b\/TVNHP9HcofL+v24+FNM1hKkz+v986LW8gDWd1CyV779Zdmb\/nwuG9P4\/JD2q\/X8uWfPnzfrzaiD9FUHMxpCCKeLpNbzpb4t+EgxccuXqowBxYr\/XEkOy5vViNkbJn9H\/x3ryF8M1x7v67hSeTd2wiihJzwGnGN\/x\/ByADrdhffpZP1K+J24R1efnp4DwvURK9oz47oUX5od8\/98wcP\/cMIzfs\/9vW\/in6Sv9k\/AMO\/kB87fCP1T653By954Lz3Q+p6\/x9+EZUniGfWl9Nf5JeNaX6Wv95\/CqWF\/rfyD\/Ep5J9M7+AK3\/D9WHF9MZfa1\/Fjl9rX\/Dv4c\/",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dtRTsMwEEVRL8DrofvfGahCigSy74iXMCnc89MPZ57HVf0Ryx1DkqS7mB9Gk\/lpXGadPiuTR83BBJW5t8\/sBidWb2E5jac\/q8rcP86PikfvlmHh6tIv51K3bk6\/421cq5L\/GGtUn+ZXUH2aL0mSJOkVdL9Bp4c3DNMn9BC2B+nHQ2MzBgGFYe5hgwIm5yfTPxXyqQcQlvdvJnTKCu+9RA8FJUmSJEn6pvtlOT+1IZg+oYewPUg\/HhqbMQgoDHMPGxQwOT+Z\/qmQTz2AsLx\/M6FTVnjvJXr+9791XgesXKNLrgN6DVCSJElSoPtlOT+1IZg+oYewPUg\/HhqbMQgoDG8i+LUPAk5okRXyFz08vnyuLMrL9V2bqdzfcoVlccD1XqBFna\/9b8Cw++K\/AXv4J0l\/wzs=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 150
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "motion_08 Backen",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    128,
+    160,
+    1
+  ],
+  "version" : 1
+}

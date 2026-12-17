@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7VnRkpswDNSbgPuAm+mFvCZ9vcD\/\/1ptAwn0JK3LHjPtlH1KIs8a7yoTbyRyohqaIYfV9UeGHlfXy+WiB9XL2UrdJWD4dQNx1jD8XSdd171lHMTfSd4h7eEekdBPC7XE\/NeEiL\/UxS4WbSaNgEXiIDav07eygajJr9B\/UHVeLx9h\/7Vud3tFtf9+g2Xivr\/q3Zanwv+Py+UjwXPgdrtp7\/VHjf+Z\/\/3dFeiWcb97\/Jz\/+tCfBbdD\/Ff9\/PQ3F9Z\/1cdjGMZxHAZ\/g0g\/4L9m5jFD29YmQPqF\/quMg0b8WL\/Q\/6TPkPZI9Np2prxIv9j\/p3Nta\/Nj\/UL\/tWnaBSY\/qR\/kZ\/XTxF86zHs8Ur98gNJh7b7zIf3SE04MTneQ+k1rPHeE1g+C1A+D068GjH40gH48Yv2+A6F+J05wmLrL7zGyPodXN8LS9TlceTfsv7yuW4ixgOUvV9\/pDnkM\/3RDzTfI4\/inG7a1YMq+bgIG9ZlfyiW4cw26ePZsHBSzmq+9JX9oBxtAwgViVtfvxKgj\/2d86J7+1Cr\/J4sd\/nuKPpDf919z9C0B2ObP0eo2wecP\/X9\/9\/llwy9fy6z\/epvjm8u\/fidGPfYf91f4fIr9f14g9+oX+f9idy5hWL\/Qf8hPfv+1e7F37R79gP+AH+sH\/Gf5kX4v\/sbkp\/V75o\/G\/Prx52tLa7VNA863k39e0ji\/Tqx+sjgkNkj9MDj9KkDpVwNGPx6xft+AUL\/vQKjfiRM0UIOR9X96AFxO51\/gpwUEv24g9hKGf33\/PYR\/df+1f0MW\/cRBBb+bf\/KKOd36\/NdgPgzyj6wcEgdhGeSfrf9iAVSd18\/PoP9at7uzosb\/S+R\/Gvxe+17d\/df+mw8wB2DXn9QfvdrxRyr8XwKwzz8HOOf0vP9zhEujTDGqzuvnZzXf\/4I8iROvqIz\/8wju8bAZgH7I\/5QLyogs72IuiPWD\/i\/8OoziHDDSD\/ifr9iaNxAdHH1C\/ZD\/0xU+cBDop8D\/TURoIv59+mF+Tj\/ZRBAxypx+ZUVlhNupX32E26WfLA6JU+T0w+D0qwClXw0Y\/XicEfjECQdTZ\/n9RdbP+W9Y19cvg60gyz8ePP+Vg+e\/\/aHzX535j5r\/Fn49bv6rKTiu38qXBS01\/83JMXy+3F\/Y\/8lih\/85\/732Xxaoov8\/4vlvSb5LvDL5K\/wn5r95zyPnv7+daYf\/oL+A\/1rhPwgfQD+B898lfOiO+W\/xp4vnv+mIo6TwoTvml9D\/Ej60hA915pdAP+D\/Knw480WgX+g\/ni9y+tXML0n9KuaXSuj3B+Ftn37c\/BLqJ4tDYoPUD4PTrwKUfjVg9ONxht\/\/Eb8A",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dpRCoMwEIThPUDO097\/ZqXQ4tOaNeOQqP\/3LAozgrvECABfLcya\/wlhdt2M2iaSK8KM\/vvoXzHtAa84yU5G71D0+5\/ptPx2aPmtjfwAAJB4xyPz9GWe7a6cTXUApv8c\/avoP7dG\/wAAAE\/D\/Jtj\/1HRf47+ZYv0P3YcV8tm9Biu2v8KnMeZTzjGJD8AAI7xTEf\/ryb7T479Z9zv\/aL\/FP3rerfX9o5CNsLyUe1\/JvtvvDdf3sgPQNkH",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 145
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "motion_05 Heben",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    96,
+    160,
+    1
+  ],
+  "version" : 1
+}

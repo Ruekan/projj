@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "vZZBEsMgCEXdOXIHev9jVlEELAaTdvoXTdt5H5AQTUrfK7PSgSpWWKFFw7GFaeiKHESD1XAkDycaK4QscSQPV3RljCN7OEpo5sniGAhHmCDz7eoYJLoKLL7VUDvTo+94sF0SfKNuOMYXQ+eXSpToxgifM4W\/5CnBWEELDxjwKAlyWH0TJXjCH3SHeTKchZcELl\/\/x0vedofWpX7Pjv6Ff73u1x\/rKZ8afHC\/6gSZedjPW+fX+Ynm0\/Dx\/Ldy+IEJVqy7rxJcqYVXD3xkAB2e+faxLmLsP6iqnwavSaM1phqdoah9k68U\/WPD5Qxo+F4meBt6Nyz7P0UA\/8AACcjfYI83AwgHnAmg7A88WG8C0Rt8OKaHzq6TI3uUU2K469b7w4\/1Bg==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7c4xDQAwEMNAAzB\/vMWQodP75kQyJDlOZaDb4fd+7U8SeA==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "screen_06 Zifferblatt",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    48,
+    48,
+    1
+  ],
+  "version" : 1
+}

@@ -2,6 +2,9 @@
 Godot-Projekt im Unterordner lowborn. Godot 4.8.stable.official.6b1d9928d, Git 2.51.0, Python 3.11.9, Node 22.18.0. Das Prüfprofil sucht Godot über GODOT_BIN, PATH oder den Desktop. Projektbezogene Windows-Schutzregeln respektieren.
 
 ## Start und Prüfung
+
+Für die A04-Serie in Godot scenes/a04.tscn auswählen und F6 drücken. Zum Ansehen reichen die eingecheckten Daten. Die separaten Werkzeuge für die Neuerzeugung stehen in [A04.md](A04.md).
+
 In Godot lowborn/project.godot importieren und F5 drücken. A03 startet auf dem Markt bei 248 × 168 Pixeln mit vierfacher Fenstergröße und Nearest. WASD oder Pfeile bewegen die Figur. E am Eingang wechselt zwischen Markt und Schmiede, T wechselt die Lichtphase und R setzt die Ansicht zurück. Details in [A03.md](A03.md). Über F6 in scenes/a01.tscn oder scenes/a02.tscn die alten Studien einzeln starten. In A02 zeigen 1/2/3 die Entwürfe und 4 die Kombination. Pfeile wechseln den Stil, Leertaste pausiert und R startet die Automatik.
 
 Im Repository ausführen

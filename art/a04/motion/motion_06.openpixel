@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7VsxktswDEQHy\/cAz0SiWzu1rf9\/LQRJSb45AisLYS6TEE2KJRZLiFROOzBRj78mWIK+DecfEvx9OE\/TxB3veBOcC24suMaw+E2cC87HcTZv6D74MP9vwCf9AUjiOE1jDIXAzt9T3+DnYRiEf7xcWK3v1Tfq\/DzMc2rBhe93rUPjUX2lMSm\/zh\/rL6tA\/QP6cnNTf6K6ej6HEMz6hWQ8oG9prskfUvCVNfqFxK4\/1uuvp1PlTx0IwapPdn7sjaIvU9v8xLfbTXD1\/KJ8Y3+v9VX+m4TW3a2+1v0UYH8m\/88Ut0P68um092fz8xZUX2Dlp9Mp\/bnfj\/EzPx7P5zzPz6e2wMqX0xmr6\/tD\/CzILBFbWVkA82Xz1v4QP81PtnCUH4KtD\/Hz4xnXyDtmOLfQh\/iXiAf53EIf4j+dhiWa6EP8Xty5v7ggAhLV9rn1If5EcD5\/fHwMygX26YP8sYOZQYN9+iA\/Lc+QVNSljxA\/Dpe+PxDe\/fXo0UOJfLf0G9YYL+acatE1x4s5o31hd7zjTfHszakOXWu8\/Oeq3k+EM9sLMjABnLPJQNYCDZ5S6PxiXSUDS38+Zr6tD\/Pz5WLibn02f\/xwv7TUh\/gjvuYzvZ+\/Y3+GPrGt7tJCq75zfxY\/J9\/Mru\/Rh\/g5N2AJejf\/sz76CkN+sbZuORroQ\/z0CSd6Nx\/pQ\/wRL\/aairv0Qf7tBcZ12M6H9fH7ef185wb6EP+GKp+wSB\/b+hC\/F\/fuj88bem6gD\/J78eE1vqH+78NP38EvDSzu1al6fpz6EL8siN5VxE8nBXbpg\/xUjpCizquPID+R+vIosEsfQX4YPn3tw7u\/Hj16WIEuWGO8DwB2\/B\/GefEASVtwtebzIL64e3wYL0H2ArLhw\/x+fLL6uxhYKgPIR\/U3fqrj2cBKH3K1JSgf7q8YZNrukoEl8ue5Xt\/OR\/pWg0xpEq\/2CVXrv+RTNXbsbxyLQVpp8Vpf5nhIyWf16UB9\/GIPVVvMd76WQTkiPV95OpsBqPZH+FlvseCpup1PRn0Js35Yo\/aEBdfsqd362LgfL\/WpghcDC+Vb+thQAPmLhaXiu\/QZJ9Tm5y2ovgDrS+1R3x8mP3MZX3s8tAV79Mmjrb8\/bH6ZGkvjY7KqLn+fPu1wA\/4V5+dMPn12fY0\/uiaygPhp9+egPsgvBo7xgN36MP9qIJ1a6NvD78X5+P4+GVhUgZ36ED+9Y7BRBUb16Q8agETKiqEbgA3Du78ePXooke+WfsMa433+r+P\/Nd54vq\/P\/43e+TpTH+SPfzol+29Q3L+283\/JV0r19a\/3lvN\/LL5Ssufk653fzsf7i30d1f6yfLfny5d+xUdfF5j5SB9n324q\/f2yIDk3eX6t+hNOlE9g\/i86Y1TySau\/GHjhGvjtfN7m72oHMDtTiT\/U+QPfFnurjoN8EZDqy0+Alf4m\/mo+gfk6lJ+cv8XgPcBPzvm\/WDOeS8HlfNbr2\/zw\/Qnm\/0I8l6l+\/DcoF9Tk99l\/LK5fNie199de+4+HA\/Yh8fLrX8VbBvwJ55mifaXjpr4Qsj7RQVTNt\/jFvuJkX\/G5gT7I\/2JfnVvow\/yrfdRE3x5+L+7Y3yf7qgY79SF+oj7\/l58eqbBLH0F+GD597cO7vx5\/X\/wC",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7ds9CsAgDAZQT1Xvf7PSoUuHKsTgD+8t3Ur4IhkklgIAHKwW0gwJV4dY1+an8yq5ev7\/F+GI+qItyq4vyoAEAAAAAAAAAHjYokgXiFh3WNv2J3TmKmBPeJH6MlcAXzNXAY1HAACAhvr5MlY0X\/1hZUecz+mPgBvphetLvv6b\/gjYdAQY4wY=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 145
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "motion_06 Arbeiten",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    128,
+    160,
+    1
+  ],
+  "version" : 1
+}

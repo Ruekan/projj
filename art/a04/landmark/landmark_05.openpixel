@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZdZrsMgDEUxWGL\/O37BGDP0BXBpXanq\/TBp1MtwYkPi3Pcp3sjtKcKNNjuIngQ5hiSKZn7MTsyRrKgaP7j0d2ogoEOkuO2Hl\/AraxcAZn4sfqx+VPMr7EjXpR0\/WXGJdOXN\/DXlQkUI++uvKYcVoWJ8OOQ3pI+0Vn7s009aZf4VdtKa8jvIn1P\/uPFlP+r4fTD\/xoUzDTM\/DuCYpqp+W3AXTtP9z4vaE8Cb+bH62xNEW78hdCeI+f43lqCZvz9\/haGa31DCn9j\/8jzyDTN\/s\/9lP994Yv+rFRzAjN+4coZh5h\/JMUzV\/teSY5jW\/KBD4O383XsL1GpW8uPylWq24Effid26QVDA+iPydmjYm8Q\/qZumIMH7N\/sfUz95sIT1+A+pT1NJbwD8VTn3w1JzP0+4wdBcbsz\/zB+35Cb+C9w1SGjFD6H8XPgjdYBIvlCi9BX93O+Wmvt35M46cD+9UH8=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dU5DgAgCERRmrn\/le2Ma4TQqPmvgKlHEs2AkdrVTrhoCojg8HK02fDh\/nJUh\/UJLlpGeA3\/Lx0GTbXRYMiiORoM6EujuodoH3nH6+nI8JMC",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "landmark_05 Schornsteinzug",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    64,
+    80,
+    1
+  ],
+  "version" : 1
+}

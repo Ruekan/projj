@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/body/body_02_v2.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_08_v1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_10_v1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_02.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/hair/hair_02.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_15_v2.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/clothes/clothes_17_v1.png" id="8"]
+
+[resource]
+script = ExtResource("1")
+code = "people_26"
+title = "Regel15"
+size = Vector2i(32, 40)
+details = {"anchors":[16,36]}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])
+parts = [[0,0,0,32,40,0],[1,0,0,32,40,0],[2,0,0,32,40,0],[3,0,0,32,40,0],[4,0,0,32,40,0],[5,0,0,32,40,0],[6,0,0,32,40,0]]

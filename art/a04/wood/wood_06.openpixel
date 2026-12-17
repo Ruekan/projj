@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZQxDoNADAQtbSS3+f9rc0TBOfu8yykVRaZDzGAEBrP74gQjMgje2RCUEezSzw\/II0J+Hz0Gqz+P8FO1CCKZSMHiN02MaAd0iV\/6KYk7cuV\/E+Ib8S+eUPXLKzAe4Bc\/rUTxbfXLzslgw08FmpUWATpfBK0ugl7nAfOPj9IKSh+sZ4bP9TaQfg4AQOsRHKL4W024bYon2+Kf+\/MC",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7c0xCgAgDEPRLPH+RxZxcDSlRKT0zfkEaC5cIOEBRXRvP0js\/zjI7C0BR7AoGFwLPg2g2AF0kW0rZgI=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "wood_06 Fels",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    48,
+    40,
+    1
+  ],
+  "version" : 1
+}

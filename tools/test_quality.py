@@ -89,10 +89,10 @@ class Checks(unittest.TestCase):
             git("config","user.name","QA")
             git("config","user.email","qa@example.invalid")
             git("config","core.hooksPath",".githooks")
-            for sub in ("tools","assets",".githooks","art/a01","lowborn/assets/a01"):
+            for sub in ("tools","assets",".githooks","art/a01","art/a04","lowborn/assets","lowborn/data","lowborn/audio"):
                 shutil.copytree(ROOT/sub,d/sub,ignore=shutil.ignore_patterns("__pycache__"))
             git("add","--","tools","assets/catalog.json","assets/production.json",".githooks",
-                "art/a01","lowborn/assets/a01")
+                "art/a01","art/a04","lowborn/assets","lowborn/data","lowborn/audio")
             git("update-index","--chmod=+x",".githooks/pre-commit",".githooks/pre-push")
             probe = d/"probe.json"
             def stage(data):

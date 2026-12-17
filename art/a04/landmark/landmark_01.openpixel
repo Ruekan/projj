@@ -1,0 +1,101 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZVtkoMgDIaDZia2vY2197\/aSj4AKdVo1+7uzL4\/RMAnJIEgwG8SOQQreHBoxQBhxwrYzwqona7r8tsq3\/XAZI+AGKSnjb2t8sGhNb43harNA6fymD7HZVsMrK4f84ZI7Y2PU8GTP2rKkT\/daGpKA\/DzN9EOHgvewGTBs74cNaVtVE1x\/tCXv5kALcfYsoEd+WM8xa8GYvFs1Y\/xxhCZLRev+SvxbKDjCvbkbwYyHi3EPgFXsCN\/5nDJzwOO\/MkWy3JZADwStve\/wQMfACePNa9nQHjcXp\/rt+Sp4OVWdOWvybvzd0v5T+7PA+x957n\/sgPM36Tv4DHxagAonz\/m0ZE\/5HilhDMu1du56leYuQG5B+JAcOevb9Y\/u9\/YfyrUlwYofWC48IUqfL\/Y+vVJ863D7eVysZ68cqtv12vJ53H7vGHX5tWq8lRMmhlpzY8Cta\/m1XV9OKxUn4cFamDYLcPFkWkah+kxTbm9D9Ok\/em5Pw6LsGkcx2EUDXfRy748v5WHnSmg512jFOYiDXX4cb5eXPimm4X7xfwZPHiPAdHLI0sxtpfxPxobX\/Gl37X\/1j+R3z4GtFWuVJ7yxbbzc7PYqXZ70Z7Pr6WAfHcVNavg4VmcRff2Kf4U304B7bmoqd79+2PXNU9Puzd8lK9TQPv\/UotfwoF\/3KKWf4BP9yEdCF5FB2M30VHfVe\/y8Ebs\/\/oT+gI=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7dRBEoAgCAVQNrLK+1+3aYwCtQRq+d8mSz8WM0YEfyrmWuxDPYKpkpoCoZtUm9mUgyRVhQiVyhQwmXiBLuEvcDapX18p1L9hv+AX2NXM4wu9U6v5SKfzLUz+fGvSnZdBVbNrT3mvq93cP3Aa8hQj+7G9XZMOmXz+APE9jPp4\/on6\/w\/MbWkEAAAAABCzAw==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 1
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    },
+    {
+      "locked" : false,
+      "name" : "Licht und Details",
+      "visible" : true
+    }
+  ],
+  "name" : "landmark_01 Rathausgiebel",
+  "palette" : [
+    "transparent",
+    "#19192b",
+    "#282837",
+    "#3d4153",
+    "#545a68",
+    "#727d8a",
+    "#a8aeb0",
+    "#100f1c",
+    "#211825",
+    "#372331",
+    "#56343a",
+    "#835040",
+    "#b5734b",
+    "#e8a663",
+    "#0d222b",
+    "#163036",
+    "#234340",
+    "#42604a",
+    "#7a8649",
+    "#aca34e",
+    "#121c30",
+    "#21304a",
+    "#334860",
+    "#506b87",
+    "#7694ae",
+    "#a7bec9",
+    "#302936",
+    "#4a4145",
+    "#655557",
+    "#917260",
+    "#b4936c",
+    "#e5c697",
+    "#993b24",
+    "#c35621",
+    "#eb7a25",
+    "#ffab3f",
+    "#ffdb72",
+    "#fff3c0",
+    "#401525",
+    "#792232",
+    "#ae3032",
+    "#dc4830",
+    "#f8763c",
+    "#ffaa58",
+    "#152736",
+    "#193c4b",
+    "#2c5b66",
+    "#52868b",
+    "#82b6bb",
+    "#b0d5ce",
+    "#612b2c",
+    "#93422f",
+    "#ba643a",
+    "#e38a50",
+    "#f6b271",
+    "#ffdda0",
+    "#ece4ce",
+    "#d83429"
+  ],
+  "size" : [
+    64,
+    80,
+    1
+  ],
+  "version" : 1
+}

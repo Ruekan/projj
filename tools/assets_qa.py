@@ -221,6 +221,40 @@ def report(catalog, progress, detailed=False, check_pixels=False, output=True):
     return result
 
 
+def check_series(progress):
+    """Compare every A04 variant with its deterministic raster and verify its exact path."""
+    import subprocess
+    script = ROOT / "art/a04/draw.cjs"
+    run = subprocess.run(["node",script,"1","2","3","4","5","6"],cwd=ROOT,
+                         timeout=30,capture_output=True,check=True)
+    lines = run.stdout.splitlines()
+    palette = {key:bytes.fromhex(value[1:]+"ff") for key,value in json.loads(lines[0]).items()}
+    palette["."] = bytes(4)
+    seen = set()
+    checked = set()
+    for data in lines[1:]:
+        desc = json.loads(data)
+        name = desc["id"] + ("~"+str(desc["v"]) if desc["v"] else "")
+        state = progress[name]
+        require(state["export"] == desc["path"] and name not in checked, name)
+        checked.add(name)
+        raster = tuple(b"".join(palette[c] for c in row) for row in desc["rows"])
+        require(raster not in seen, "Gleiches Motiv "+name)
+        seen.add(raster)
+        rows,_ = png(local(state["export"]),state["size"])
+        require(tuple(b"".join(row) for row in rows) == raster, "Rezeptpixel "+name)
+    require(len(checked)==985, "Unvollständige Bildserie")
+    gallery = json.loads(local("res://data/gallery.json").read_text("utf8"))
+    paths = [entry["path"] for group in gallery for entry in group]
+    require(len(paths)==len(progress)==1120 and set(paths)=={i["export"] for i in progress.values()},
+            "Galerie stimmt nicht mit Produktionsstand überein")
+    for name,state in progress.items():
+        if state["export"].endswith(".tres"):
+            refs = re.findall(r'path="(res://assets/.+?\.png)"',local(state["export"]).read_text("utf8"))
+            require(refs==[progress[key]["export"] for key in state["depends"]], "Rezept "+name)
+    print("A04 OK 985 Pixeldaten und 1120 Galeriepfade")
+
+
 def check(pixels=False, detailed=False):
     catalog = json.loads(local("assets/catalog.json").read_text("utf8"),object_pairs_hook=unique)
     validate_a00(catalog)
@@ -231,4 +265,5 @@ def check(pixels=False, detailed=False):
             rows,_ = png(local(entry["path"]),[entry["width"]*entry["frames"],entry["height"]],True)
             original(local(entry["source"]),rows,140 if entry["id"]=="a01_walk" else None)
         studies()
+        check_series(progress)
         print("A01 / A02 / A03 Studien separat geprüft")

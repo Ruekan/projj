@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_03_v1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/widgets/widgets_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/status/status_18.png" id="5"]
+
+[resource]
+script = ExtResource("1")
+code = "views_16"
+title = "Schloss"
+size = Vector2i(248, 168)
+details = {"min_size":[248,168],"align":"center","label":"Schloss"}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
+parts = [[0,21,20,206,128,0],[1,45,42,158,20,0],[2,45,64,158,20,0],[2,45,86,158,20,0],[2,45,108,158,20,0],[3,28,24,16,16,0]]

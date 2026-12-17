@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://data/art_recipe.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/facade/facade_04_v1.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/facade/facade_06_v1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/facade/facade_05_v1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/facade/facade_01_v1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/roof/roof_03_v1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/roof/roof_04_v1.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/roof/roof_06_v1.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/wear/wear_03.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/doors/doors_03.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/facade/facade_13_v1.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+code = "buildings_16"
+title = "Kate1"
+size = Vector2i(112, 108)
+details = {"entrance":[48,96],"door":"doors_03","sill":96}
+textures = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11")])
+parts = [[0,16,48,16,16,0],[0,32,48,16,16,0],[0,48,48,16,16,0],[0,64,48,16,16,0],[0,80,48,16,16,0],[0,16,64,16,16,0],[0,32,64,16,16,0],[0,48,64,16,16,0],[0,64,64,16,16,0],[0,80,64,16,16,0],[0,16,80,16,16,0],[0,32,80,16,16,0],[0,48,80,16,16,0],[0,64,80,16,16,0],[0,80,80,16,16,0],[1,16,42,16,16,0],[1,32,42,16,16,0],[1,48,42,16,16,0],[1,64,42,16,16,0],[1,80,42,16,16,0],[2,8,48,16,16,0],[2,8,64,16,16,0],[2,8,80,16,16,0],[2,40,48,16,16,0],[2,40,64,16,16,0],[2,40,80,16,16,0],[2,72,48,16,16,0],[2,72,64,16,16,0],[2,72,80,16,16,0],[2,88,48,16,16,0],[2,88,64,16,16,0],[2,88,80,16,16,0],[3,16,80,16,16,0],[3,32,80,16,16,0],[3,48,80,16,16,0],[3,64,80,16,16,0],[3,80,80,16,16,0],[4,16,4,16,16,0],[4,32,4,16,16,0],[4,48,4,16,16,0],[4,64,4,16,16,0],[4,80,4,16,16,0],[4,16,20,16,16,0],[4,32,20,16,16,0],[4,48,20,16,16,0],[4,64,20,16,16,0],[4,80,20,16,16,0],[4,16,36,16,16,0],[4,32,36,16,16,0],[4,48,36,16,16,0],[4,64,36,16,16,0],[4,80,36,16,16,0],[5,16,0,16,16,0],[5,32,0,16,16,0],[5,48,0,16,16,0],[5,64,0,16,16,0],[5,80,0,16,16,0],[6,16,42,16,16,0],[6,32,42,16,16,0],[6,48,42,16,16,0],[6,64,42,16,16,0],[6,80,42,16,16,0],[7,78,76,16,16,0],[8,36,56,24,40,0],[9,32,91,16,16,0],[9,48,91,16,16,0]]
