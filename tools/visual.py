@@ -94,3 +94,5 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         if "VISUAL A04 OK" not in gallery or not (out / "A04.png").is_file():
             raise RuntimeError("Visual A04 incomplete: " + gallery[-800:])
         print("VISUAL A04 OK", flush=True)
+        import review_a05
+        review_a05.build(out)

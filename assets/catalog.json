@@ -3549,8 +3549,8 @@
       "category": "Audio",
       "size": "n/a",
       "view": "Audio",
-      "usage": "Später separat aufnehmen oder lizenzieren, keine Pixelgrafiken",
-      "method": "Audio separat",
+      "usage": "Titel, Umgebungen und Signaltöne",
+      "method": "Eigene Synthese mit art/a04/audio.py, Ogg Vorbis",
       "depends": [],
       "variantsPerSource": 0,
       "variantRule": "0",
@@ -3709,7 +3709,7 @@
       "path": "res://audio/{id}.ogg",
       "status": "geplant",
       "qa": "offen",
-      "origin": "offen, Lizenz vor Import prüfen"
+      "origin": "LOWBORN Eigenproduktion, synthetisiert mit art/a04/audio.py ohne Fremdsamples"
     }
   ],
   "motion": {

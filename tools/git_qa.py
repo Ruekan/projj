@@ -106,12 +106,14 @@ def areas(names):
     for path in names:
         if path.startswith(('.githooks/', 'tools/test_quality', 'tools/git_qa', 'tools/validate')):
             result.add('selftest')
-        if path.startswith(('art/','assets/','lowborn/assets/','tools/assets_')):
+        if path.startswith(('art/','assets/','lowborn/assets/','lowborn/data/','lowborn/audio/',
+                            'lowborn/project.godot','tools/assets_')):
             result.add('assets')
         if path.startswith(('lowborn/', 'tools/')) and not path.startswith('tools/codex/'):
             result.add('godot')
         if path.startswith(('lowborn/scenes/','lowborn/assets/','lowborn/project.godot',
-                            'art/a0','tools/visual','tools/q00_visual')):
+                            'lowborn/data/','lowborn/audio/','art/a0','tools/visual','tools/q00_visual',
+                            'tools/capture_', 'tools/check_a05', 'tools/review_a05')):
             result.add('visual')
         if path.startswith(('lowborn/addons/', 'tools/mcp_', 'tools/godot_mcp', 'tools/check_mcp')):
             result.add('mcp')

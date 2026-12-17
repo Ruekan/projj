@@ -266,4 +266,6 @@ def check(pixels=False, detailed=False):
             original(local(entry["source"]),rows,140 if entry["id"]=="a01_walk" else None)
         studies()
         check_series(progress)
+        import assets_a05
+        assets_a05.check(catalog,progress)
         print("A01 / A02 / A03 Studien separat geprüft")

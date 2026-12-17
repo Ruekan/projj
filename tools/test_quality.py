@@ -8,11 +8,24 @@ import unittest
 from unittest.mock import patch
 
 import assets_qa as assets
+import assets_a05
 import git_qa
 from check_a01 import ROOT
 
 
 class Checks(unittest.TestCase):
+    def test_a05(self):
+        blank, road = [0]*16, [1]*16
+        open_edge = blank[:3] + road[3:13] + blank[13:]
+        with self.assertRaisesRegex(RuntimeError, "Nachbarmaske"):
+            assets_a05.check_border(blank, open_edge, road, blank, True, "Nord")
+        with self.assertRaisesRegex(RuntimeError, "Randmaterial"):
+            assets_a05.check_border(blank, road, road, road, True, "West")
+        with self.assertRaisesRegex(RuntimeError, "Ungeklärte"):
+            assets_a05.provenance({"id":"audio","origin":"offen"}, {}, "LOWBORN")
+        for path in ["lowborn/data/town/town_03.tres","lowborn/audio/audio_01.ogg.import"]:
+            self.assertTrue({"visual","assets","godot"} <= git_qa.areas([path]))
+
     def test_bad_pixels(self):
         src = ROOT/"lowborn/assets/a02/schieferlicht_figuren.png"
         rows,_ = assets.png(src,(192,200),True)

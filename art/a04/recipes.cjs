@@ -146,7 +146,7 @@ function plan(group,n,name){
  }
  if(group==='town'){
   if(n===3){
-   size=[96,80];for(let x of [8,52]){put('street',10,x-6,17);put('street',12,x-8,31);put('street',13,x-8,24);put('street',11,x-7,1)}
+   size=[96,84];for(let x of [8,52]){put('street',10,x-6,17);put('street',12,x-8,31);put('street',13,x-8,24);put('street',11,x-7,1)}
   }else{
    size=[160,96];meta.entrance=[80,88]
    for(let x of [0,112]){fill('wall',1,x,16,48,80,n-1);fill('wall',2,x,0,48,16,n-1);fill('wall',8,x+16,32,16,48,n-1)}

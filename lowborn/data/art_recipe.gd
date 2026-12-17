@@ -21,7 +21,10 @@ func render(frame: int = 0, direction: int = 0) -> Image:
 		var texture := textures[int(part[0])]
 		var origin := Vector2i(part[1], part[2])
 		var target := Vector2i(part[3], part[4])
+		# A headless texture can share its backing image across render calls.
 		var source := texture.get_image()
+		if code.begins_with("actions_") and int(part[0]) != 0 and facing == 3:
+			source = source.duplicate() as Image
 		if source.get_format() != Image.FORMAT_RGBA8:
 			source.convert(Image.FORMAT_RGBA8)
 		if code.begins_with("actions_"):

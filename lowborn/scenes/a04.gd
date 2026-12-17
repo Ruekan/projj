@@ -89,9 +89,10 @@ func _process(delta: float) -> void:
 		return
 	elapsed += delta * 1000.0
 	var ms := float(data.get("ms", 130))
-	if elapsed >= ms:
-		elapsed = fmod(elapsed, ms)
-		index = posmod(index + 1, int(data.frames))
+	var steps := floori((elapsed + 0.000001) / ms)
+	if steps > 0:
+		elapsed = maxf(0.0, elapsed - steps * ms)
+		index = posmod(index + steps, int(data.frames))
 		_paint()
 
 

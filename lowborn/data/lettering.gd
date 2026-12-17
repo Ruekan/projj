@@ -30,7 +30,7 @@ const ROWS := {
 
 
 static func write(image: Image, x: int, y: int, label: String, ink: Color = PALE) -> void:
-	var line := label.to_upper().replace("Ä", "AE").replace("Ü", "UE").replace("Ö", "OE")
+	var line := label.replace("ß", "SS").to_upper().replace("Ä", "AE").replace("Ü", "UE").replace("Ö", "OE")
 	for ch: String in line:
 		var glyph: String = GLYPHS.get(ch, GLYPHS["?"])
 		for row: int in range(5):
