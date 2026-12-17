@@ -1,0 +1,9 @@
+# Reihenfolge und Abnahme
+Bis einschließlich A02 freigegeben. Stilrichtung A mit Licht aus C gewählt. Die kombinierte Referenz Schieferlicht ist geprüft. Persönliche Sichtung der Kombination und Freigabe für A03 stehen aus.
+- A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
+- A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
+- A04 Katalog nach Priorität abarbeiten, Varianten automatisch testen und in Godot prüfen. A05 Vollständigkeit, Lizenzen, Übergänge, Bewegung, Import und Gesamtübersicht abnehmen.
+- P00 Git, Headless-Tests und Datenvalidator. P01 Bewegung, Kamera und Wechsel durch Türen testen. P02 spielbarer Tag mit Arbeit, Kauf, Essen, Trinken und Schlaf.
+- P03 Speichern, Backup, Debug und identischer Zustand nach Laden. P04 alle 25 Eingänge erreichbar. P05 40 funktionierende Tagespläne und Beziehungen. P06 vier Erwerbswege und zwei Gesellenlaufbahnen.
+- P07 100 Tage ohne Spieler, Versorgung und Preise stabil, kein Wiederverkaufsgewinn oder Duplizieren. P08 Eigentum, Sicht, Zeugen, Hehler und endliche Haft. P09 Miete, Eigenheim, Möbel, Bürgerrecht und Ruf.
+- P10 deutsche UI, Dialog, Audio, Karte und Einstieg. P11 Windows-Export, Performance, Save-Stabilität, Zeitsprünge, Aufstieg zum Gesellen mit Haus, Kriminalität, gemischter Weg und Neustart aus Armut. Spielspaß persönlich abnehmen.

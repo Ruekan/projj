@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/a01/traveller.png" id="1_traveller"]
+[ext_resource type="Texture2D" path="res://assets/a01/smith.png" id="1_smith"]
+[ext_resource type="Texture2D" path="res://assets/a01/walk.png" id="1_walk"]
+[ext_resource type="Texture2D" path="res://assets/a01/house.png" id="1_house"]
+[ext_resource type="Texture2D" path="res://assets/a01/oak.png" id="1_oak"]
+[ext_resource type="Texture2D" path="res://assets/a01/well.png" id="1_well"]
+[ext_resource type="Texture2D" path="res://assets/a01/chest.png" id="1_chest"]
+[ext_resource type="Texture2D" path="res://assets/a01/bread.png" id="1_bread"]
+
+[ext_resource type="Texture2D" path="res://assets/a01/courtyard_test.png" id="1_yard"]
+
+[sub_resource type="Animation" id="Animation_walk"]
+resource_name = "walk"
+length = 4.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Walker/Walk:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.84, 0.98, 1.12, 1.26, 1.40, 1.54, 1.68, 1.82, 1.96, 2.10, 2.24, 2.38, 2.52, 2.66, 2.80, 2.94, 3.08, 3.22, 3.36, 3.50, 3.64, 3.78, 3.92, 4.06),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 12, 13, 14, 15]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Walker:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.00, 0.84, 1.40, 2.52, 3.08, 4.20),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(104, 139), Vector2(104, 139), Vector2(104, 151), Vector2(132, 151), Vector2(132, 139), Vector2(104, 139)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Walker/Walk:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.00, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Walker/Traveller:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.00, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_01"]
+_data = {&"walk": SubResource("Animation_walk")}
+
+[node name="A01" type="Node2D"]
+texture_filter = 1
+
+[node name="Courtyard" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("1_yard")
+centered = false
+
+[node name="OakLeft" type="Sprite2D" parent="."]
+position = Vector2(-18, 0)
+texture = ExtResource("1_oak")
+centered = false
+
+[node name="OakRight" type="Sprite2D" parent="."]
+position = Vector2(189, -9)
+texture = ExtResource("1_oak")
+centered = false
+
+[node name="House" type="Sprite2D" parent="."]
+position = Vector2(54, 2)
+texture = ExtResource("1_house")
+centered = false
+
+[node name="Oak" type="Sprite2D" parent="."]
+position = Vector2(-5, 25)
+texture = ExtResource("1_oak")
+centered = false
+
+[node name="Well" type="Sprite2D" parent="."]
+position = Vector2(182, 78)
+texture = ExtResource("1_well")
+centered = false
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(56, 114)
+texture = ExtResource("1_chest")
+centered = false
+
+[node name="Smith" type="Sprite2D" parent="."]
+position = Vector2(142, 110)
+texture = ExtResource("1_smith")
+centered = false
+
+[node name="Bread" type="Sprite2D" parent="."]
+position = Vector2(12, 143)
+texture = ExtResource("1_bread")
+centered = false
+
+[node name="Walker" type="Node2D" parent="."]
+position = Vector2(104, 139)
+
+[node name="Shadow" type="Polygon2D" parent="Walker"]
+color = Color(0.10, 0.19, 0.20, 0.82)
+polygon = PackedVector2Array(-10, 6, -7, 4, 8, 4, 12, 6, 12, 8, 9, 10, -7, 10, -10, 8)
+
+[node name="Traveller" type="Sprite2D" parent="Walker"]
+position = Vector2(0, -5)
+texture = ExtResource("1_traveller")
+
+[node name="Walk" type="Sprite2D" parent="Walker"]
+visible = false
+position = Vector2(0, -5)
+texture = ExtResource("1_walk")
+hframes = 16
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_01")}
+autoplay = "walk"

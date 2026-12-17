@@ -1,0 +1,215 @@
+{
+  "cels" : [
+    {
+      "data" : "fZLBDsQgCETLZROw2RN4pYn+\/zfu0N2kombn0KSPUZDMcfwThY493hSIQ7sDIrLlb4jWNl++tiHVtyq+PPmrqQXXiVs1A1WbuJrFCW2tDQU0w6Cvk7n3gRNczCXekN5HcKkW0buFPjxc7i4WGjj+2C93HEn+Witf4CYl8bB7XGbiOsxj7mFHydnH+QNfUFTS3i5uHWoZY1Lg8y4ke2udwk8974cfzokLn7iGgScuWCWqLJnfyyxljgXxGbDMacFGpUBLiOgXuU0Wtwld9AE=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "rZLNCgMhDITXSyHRY+I1Qnz\/Z+xE2q2GXgodlkW+GRP\/ruufKqHrO4aR7UKh8rY3Q4RF8KezXOkqGlwS164KKpq4qMaMlEczZn601XzD7k5UYRFGH6PM6SKVUQijjcfqzYxV1z5ujqZkwwxTovXNe+80wJUrlrXnUSZKKNueV7OIwzIy2RoHHlA4x8YG+YT8xFgpcFvGEXefJfJl7vtd8TengzM1lCHgxJmAmfAdfB1mXf\/z4lvAmnCcKFco4bix11O5svLT+VFP",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 0
+    },
+    {
+      "data" : "jZLNDgMhCISXSxNwj+IVE33\/Z+ywm6bg2qQTTx\/D+Mdx\/CFyHXu8KRBDO7+IZH73P2IoKnKuFYuw8rbUtKrzuuRoUwWtGjmNMVS9I\/tpzoEjvk4\/fuR+Hy5+enR+C6SeUgRB6Ay8taZmJqrpJdzP1s3Q4lsn3sFVCgLjBmzmESpWIzdzO0rGljhwh7ySHqLzmNDIGDcDPq9Cso8xyf00430v+4dz4sInYhh44cLAwiyZX49ZyjoQxKfD8pgTBBRI1rGi+292Q7jMzg+9AQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 0
+    },
+    {
+      "data" : "tZHBDgMhCETLpQnoEbxiov\/\/jR1Mu1XaQy+dbDbmzQiot9sfRKFPQJSMJyCG9jyxKj5SlVSnmVpwTdyaGaha4moWO1IeLUXkXqPtPs4Yg7nAYqzeBs05VIugEFYbj7ndXcyOExCasnd3bInWF2+tcQc3KRhrz6NMlDDxPW\/uEYfl7Lo1DtyhcI6DdR4TGifGpMB1GUd8jEmRp7mfd8VfnA8uXFGGgRMXBhbGd\/B1mWX9zweuAUvCcaNSoITjxZjTa10OfaE\/6wE=",
+      "encoding" : "zlib-base64",
+      "frame" : 3,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxDsQgDEPJGHrqFG4FRP7\/G88pDBCQbqlVMTxbATkN4VXRpB3f3iA2jXPOxxiZ7ucMs\/oYyGEhEpF7vdV4Am6t7TxJUm3ixyO+vWYYX0gO\/NGZp41nSiZ\/by5Gc3bxQKXUWkvxxhi\/z8eMgvjpPYweDnUyN0UT67rQAMKqhG\/i1ox2vuQ5Im+eujwWCEX9KK\/8gmPmumAzLljmLC\/txhUPi+nr8sWNXyX80w8=",
+      "encoding" : "zlib-base64",
+      "frame" : 4,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxEgMhCESlBG+uwrR6I\/\/\/jVnuUkSwSBHG6u0O6Eop\/y66qyR87gVir4hhFBGOflIiVT0zb3NOKJmbzebCykl9qhxxMNELlfzlHqva9rxl3ttdcW4fTntP7x3juq4xovAZm\/ujx4B9dx9GFBzfS8h5GsKgBSMEmM0I54t7OPbwxc8Cv2sW\/Pgrz9MO45VXKC4Kh0a1QnJluekjVOH8Mc+ebBZru26\/1hs=",
+      "encoding" : "zlib-base64",
+      "frame" : 5,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxDoQwDEPbMQExpbe2qPn\/bzwHOKk1SLfgocOzMSUhpVeVB414ezayhK5zzKuqbMc54iiCuB3Y8mZmzHPv3Q4Rd+\/FSglj4nEPE9WVX\/uBzqKZB0JPIf4z7ryc4p7agtZK8ZRb2\/e9tfrUb0\/9tTbEbxwPCKbB3wWJdMc8pvHHIBB2x6R4XX7yKS+KfHhOeSwQUl9dZr7ACXNecBgLrHBoM2EsjK+rgvLgrl8x\/dMX",
+      "encoding" : "zlib-base64",
+      "frame" : 6,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxDgMhDEPJGDh1Cl3hRP7\/G+tAh5LQpap107OVgI+U\/i2aSmccDWKTxwg+DnkSIhHhyOsYA07kqqOasXMS25ovv5joCYV8mmtF6pnXyFud8ntbN9pauG\/v93337o332jgfMzrip\/MwqmB\/X0LPQ1EGbRglIKxK+D64laOLb3nOyJunLp\/z7FMv5Z0XOGZmdoNKgWXOdtJllMzxx6x38uVhpV\/1Ag==",
+      "encoding" : "zlib-base64",
+      "frame" : 7,
+      "layer" : 0
+    },
+    {
+      "data" : "jZIxFsQgCEQzJaYFLpDc\/4w7YN6uEIudZyw+IyLhOP4QQscebwIQaucfY1Q+z7\/SYNXKRZULXPVauKkF18bVkdw6Jw274loCgEUeugvHdSkD4VYsL8N9k5\/DdNb05SLkY3JbuFmUYpGr+N3VKXsu+fmRbq+YPMqZeZb0+VzPHDyjpXGsO3op0Nb\/+FPxtf6IDMmv9V9G8hYASbDcGj\/JYjV+kucm9QKy0GtQMvCan2fWWpkz0Idnrw8=",
+      "encoding" : "zlib-base64",
+      "frame" : 8,
+      "layer" : 0
+    },
+    {
+      "data" : "rZJRDoNACETlk\/V32AvY+5+xM6hVsD9NSpSYNxNYWZbln2GK5Tum0GVzhZ3yTQAGwOy1nM1AiKNxTEsenZPKXv1moTp0F27bBgpyw7ZLsNeLfB2SCncnHzvnf3x4hI4SqsWPi8+JyUghbpx2uWf2vnMdJw47bo2hIlCPiTo3y3G6oc5Bk7Z91oW7D8+338tI3gQjEcvU+Eqmp\/GVPJPXBmSKxg9hdHyuij+367E7v8Ub",
+      "encoding" : "zlib-base64",
+      "frame" : 9,
+      "layer" : 0
+    },
+    {
+      "data" : "fZJRDoQwCETlk5r4NXABvf8Zl6EfW7C7E23MmxEMchz\/JNSxxxtDlNq9MMbY8isk7zaTv9sIcAFxasu7wchR4wKX5LZyuW+mGS95eR5jnUhXroowmIbcX0OYtnPQKtw9+Jh8mUfk+SnGWvGwcngoDcNSSDLt2XvlyM4zXjiLgD0cdW6iHKUK6tz4x\/Ju81QdmnedZ6DkzZAgZHk0fgbj1fgZPA+tDYJRfV2msdmiuXL6XsYfK9r1AQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 10,
+      "layer" : 0
+    },
+    {
+      "data" : "tZJRDsMwCEPLJ+mv4QLt\/c84m2Vqwv4mDSVR9WwBoTmOP4QpvoFZEyYwZ6x+c4DLgNHyZCDE0TjSikfnpLLvfrNQHro3btcFCnLDrkew+yY\/h6SNu5OPN19uwOxqJZSLHw\/PRDJKiIXTLndW7ZWrnZh2LIWhJFCNxHYx9lEDNbT5a8LabT7uw2vv8yEq3gQjEauj8ZNMq\/GTvI72g8kUjU9hdFwt1Stp+POGjl\/jBQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 11,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxEgMhCEShFDNWmFZv5P+\/MYumiHiZNNm5sXiLeLIS\/VH8oQOXGyO53itthoiUuW6cuECxDc0jiqoya6jnMQaMGrkOs6r14PNfZqed6xM6MPjSyes37uIWOHFrbvRgcOv9uq7eb\/qsAyhwbOjoFXnCHNJ5LUzBBoYfcjHDhy2ey25MbiEwQHOGetl4soeJF0vgMpFIDtwTl5x3vIx8Ys93PZ44zvejo596AQ==",
+      "encoding" : "zlib-base64",
+      "frame" : 12,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxEgMhCESlFG9SYVp15P+\/MYtXCWeTuR2rB4IupPSuaCk9489DIJsCR3Jm5lDKiogIkZDjoHPO6jlwnaqB54utsVDM\/0Khr1SR1Th5Xk\/c1PzPqDXj3QWo9T7G6P1QXwLHhY5anmeYkMN7CBbohM+7oaSKgys2gj2wuLrZAKox5PPGs166\/GTHeSHm4rgNl0vZ8R0oEdt87z05bFb6Wz8=",
+      "encoding" : "zlib-base64",
+      "frame" : 13,
+      "layer" : 0
+    },
+    {
+      "data" : "rZKxEgMhCES1FG+uwrR6I\/\/\/jVm4KwKaSZMtLB646mJKf1T+0Bd8ukJRPWtyBSLKp63JFcwD8tg4M5+ZYz+b5pz+ALDWuE2RcPBBVHi9kLm8oODPTX2ghe\/wzVWBp9y74tGDTx\/juq4xNj689ceGAa\/ICxIoaA\/2eL9MvDUMDKmIYIvG4AvGJeQDKMrQT44XOYS0mQInQ0Q1cJ041erxXagr1vnenyfG+fyU9FNv",
+      "encoding" : "zlib-base64",
+      "frame" : 14,
+      "layer" : 0
+    },
+    {
+      "data" : "rdIxEsQgCAVQKTWZrXBbceT+Z9yPVkJsdsKkeqhEMKV3g2akZ35KZIvga\/Un7ABkZiZicg4dY1Tv4DpUg+e7WGGmuP6LCHW5Ms\/CyXs9uUXzN6PWzMUlqIn03kUO53NwbBCc5T2jCTn8D6EFOtDnvaGkig9bbAR7Yrq62QDVDOvL5llvnf0szsukUi7nIOC180pckW2+650cXlb6O34=",
+      "encoding" : "zlib-base64",
+      "frame" : 15,
+      "layer" : 0
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    }
+  ],
+  "name" : "LOWBORN walk",
+  "palette" : [
+    "transparent",
+    "#271d2d",
+    "#99432d",
+    "#642d29",
+    "#ce6f31",
+    "#efa644",
+    "#ffdb77",
+    "#fff1ad",
+    "#35263b",
+    "#60383a",
+    "#915035",
+    "#bb7541",
+    "#f4bd70",
+    "#303042",
+    "#555064",
+    "#777383",
+    "#a39e99",
+    "#d6cbb0",
+    "#f4e3ba",
+    "#15343a",
+    "#245156",
+    "#327575",
+    "#56a48d",
+    "#89ceb0",
+    "#1b353e",
+    "#295043",
+    "#447244",
+    "#739940",
+    "#a6bd4b",
+    "#d1d75d",
+    "#482536",
+    "#76313a",
+    "#aa3930",
+    "#d95232",
+    "#ff8950",
+    "#c77a59",
+    "#ffb676",
+    "#ffdc9b",
+    "#716156",
+    "#a68666",
+    "#d6ac79",
+    "#efd595",
+    "#424153",
+    "#98402d",
+    "#596c41",
+    "#426373",
+    "#759397",
+    "#acd5c5"
+  ],
+  "size" : [
+    24,
+    32,
+    1
+  ],
+  "version" : 1
+}

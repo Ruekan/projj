@@ -1,0 +1,31 @@
+# LOWBORN · Grafik
+
+## A02 · Schieferlicht
+
+Gewählt wurde die Schiefergasse mit der Lichtstimmung der Abendwacht. Die Umsetzung trägt den Arbeitsnamen Schieferlicht. Referenz in art/a02/LOWBORN_A02_Schieferlicht.gif und .png, OpenPixel-Originale schieferlicht_hof und schieferlicht_figuren. Die Ansicht zeigt die Dämmerung mit fest gezeichnetem Licht. Ein dynamischer Tagesverlauf gehört zu A03.
+
+- Sichtbare Fachwerkfassaden und Proportionen aus A. 16-px-Grundraster, Türblatt 24 × 40, Bogen und Schwelle als separate Rahmendetails einplanen. Gebrauchte Materialien, sichtbare Reparaturen, unregelmäßige Begrünung. Die Straße im Laufbereich ruhig halten.
+- Figuren auf 32 × 40, Fußanker (16,36). Spieler 31 px im Stand, geflicktes Leinen, roter Schal, helle Beinwickel und dunkle Stiefel. Ein Pixel dunkle Außenkontur, größere zusammenhängende Farbflächen. Pro Gehrichtung sechs Bilder zu 100 ms. Die vier Ansichten der Studie bleiben die Referenz für die späteren Richtungen.
+- Palette aus art/a02/source.cjs für schieferlicht. Blaue Schieferdächer (#21304a, #506b87), warmes Holz (#56343a, #b5734b), Leinen (#b4936c, #e5c697) und Schal (#ae3032, #dc4830). Kühle Schatten, warme Fenster (#ffab3f, #ffdb72), kurze gebrochene Reflexe auf Pflaster und Wasser. Helle Spitzen sparsam setzen.
+- PNG in Originalgröße, Nearest und ganzzahlige Vergrößerung. Die Größen im Katalog gelten für neue Figuren und Türen. Historische A01-Testdaten behalten ihre Originalmaße.
+
+### Ursprünglicher Vergleich
+
+Vergleich in art/a02/LOWBORN_A02.gif und .png, Einzelbilder und Animationen jeweils mit _A, _B und _C. Ein Durchgang dauert 4,5 Sekunden. Feste Kamera, gleicher Türbereich, Schmied, Truhe und Brunnen. Der Weg ist in allen Varianten identisch. Die drei Lichtstimmungen sind fest gezeichnet. Der Vergleich variiert mehrere Merkmale gleichzeitig.
+
+| Stil | Spieler im Stand | Wirkung und offene Punkte |
+|---|---:|---|
+| A Schiefergasse | 31 px | Mattes Holz, Schiefer, geflicktes Leinen und roter Schal. Passt gut zum Start ohne Besitz. Die Beine haben auf dunklen Steinen wenig Kontrast. |
+| B Apfelhof | 26 px | Große Köpfe, türkise Jacke, helle Fassaden. Die Figur bleibt gut erkennbar. Die bunte Umgebung lässt Armut weniger deutlich werden. |
+| C Abendwacht | 32 px | Kapuze, spitze Giebel und warmes Fensterlicht. Gute Silhouette am Haus, geringerer Kontrast auf dem Weg. Der Mantel wirkt auffälliger und wertvoller. |
+
+### Aufbau der Studie
+
+OpenPixel-Originale unter art/a02/, PNGs unter lowborn/assets/a02/. Namen beginnen mit schiefer, apfelhof oder abendwacht. _hof enthält drei Ebenen bei 248 × 168. _figuren enthält Zellen von 32 × 40 mit Fußanker (16,36). Erste Zeile Spieler im Stand und Schmied, folgende Zeilen Süd, Ost, Nord und West mit sechs Bildern zu je 100 ms. West ist gespiegelt. Die Figur steht 900 ms, dann läuft sie je eine, zwei, eine und zwei Schrittfolgen. Die Kleidung ist Teil der Studie. Kein modularer Ausrüstungswechsel.
+
+node art/a02/source.cjs schieferlicht hof gibt die reproduzierbaren OpenPixel-Aufrufe als JSON aus. Zweites Argument hof oder figuren. Die Ausgabe schreibt keine Dateien. Die acht gespeicherten Modelle sind direkt editierbar. Neubau über new_sprite, set_palette, add_layer und paint_slice gemäß Ausgabe, danach save_model und export_png frontal bei 1× ohne zusätzliche Kontur.
+
+## A01 · vorläufig
+Eigene spätmittelalterliche Welt, Ansicht von oben mit sichtbaren Fassaden. Grundraster 16 px. Figuren 24 × 32, Anker zwischen den Füßen. Türen mindestens Figurenhöhe, glaubwürdige Tiefe an Dächern und Brunnen. Licht links oben, kühle Schatten, gebrochene dunkle Kontur, große lesbare Farbflächen. Palette art/a01/style.json mit Petrol, Ocker, Ziegelrot und Laubgrün. PNG RGBA 1:1, Nearest, ganzzahlige Vergrößerung. Keine freigegebene Referenz.
+Walk ist eine Zeile S/O/N/W, vier Bilder je Richtung zu 140 ms. Linke Seite gespiegelt. Keine eigene Diagonalanimation. Acht Richtungen erst in P01. Kleidung, Haare und Handobjekte später mit Ankern.
+A01-Kritik: Spieler wirkt zu gut gekleidet, Schritte frontal etwas steif, Schatten kräftig, wiederholte Baumkronen, ähnliche dunkle Farben und verdickte Pixelkanten. Pixel-Perfect nicht pauschal auf Balken, Blattgruppen oder Fugen anwenden. A02 gleiche Szene mit matteren Erdfarben, geflicktem Stoff, zwei Größen und längerer Schrittfolge vergleichen. Keine Entscheidung vor Bewertung.

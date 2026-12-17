@@ -1,0 +1,3839 @@
+{
+  "schema": 1,
+  "scope": "MVP • Stilreferenz A02 Schieferlicht. Pro Ausgangsmotiv ein Eintrag einschließlich seiner Frames. Keine Multiplikation mit Richtung, Kleidung oder Position. Varianten zusätzlich. Montage zählt nur Rezepte. Keine Instanzen oder A01-Tests doppelt gezählt.",
+  "counts": {
+    "source": 428,
+    "derived": 557,
+    "assembly": 105,
+    "visual": 1090,
+    "audio": 30,
+    "all": 1120
+  },
+  "groups": [
+    {
+      "id": "terrain",
+      "priority": 1,
+      "category": "Welt",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Boden für Stadt und Umland",
+      "method": "OpenPixel Kachel + Generator",
+      "depends": [],
+      "variantsPerSource": 3,
+      "variantRule": "3 Texturen je Material",
+      "items": [
+        {
+          "id": "terrain_01",
+          "name": "Gras",
+          "frames": 1
+        },
+        {
+          "id": "terrain_02",
+          "name": "Erde",
+          "frames": 1
+        },
+        {
+          "id": "terrain_03",
+          "name": "Schlamm",
+          "frames": 1
+        },
+        {
+          "id": "terrain_04",
+          "name": "Kies",
+          "frames": 1
+        },
+        {
+          "id": "terrain_05",
+          "name": "Pflaster",
+          "frames": 1
+        },
+        {
+          "id": "terrain_06",
+          "name": "Lehmweg",
+          "frames": 1
+        },
+        {
+          "id": "terrain_07",
+          "name": "Acker",
+          "frames": 1
+        },
+        {
+          "id": "terrain_08",
+          "name": "Furche",
+          "frames": 1
+        },
+        {
+          "id": "terrain_09",
+          "name": "Wasser",
+          "frames": 1
+        },
+        {
+          "id": "terrain_10",
+          "name": "Ufer",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/terrain/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "edges",
+      "priority": 1,
+      "category": "Welt",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Vier Nachbarn, Kanten aus einer Maske gedreht, Materiallicht beibehalten",
+      "method": "OpenPixel Kachel + Generator",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 15,
+      "variantRule": "15 weitere Nachbarmasken je Übergang",
+      "items": [
+        {
+          "id": "edges_01",
+          "name": "Gras-Erde",
+          "frames": 1
+        },
+        {
+          "id": "edges_02",
+          "name": "Gras-Pfad",
+          "frames": 1
+        },
+        {
+          "id": "edges_03",
+          "name": "Gras-Pflaster",
+          "frames": 1
+        },
+        {
+          "id": "edges_04",
+          "name": "Gras-Acker",
+          "frames": 1
+        },
+        {
+          "id": "edges_05",
+          "name": "Gras-Ufer",
+          "frames": 1
+        },
+        {
+          "id": "edges_06",
+          "name": "Ufer-Wasser",
+          "frames": 1
+        },
+        {
+          "id": "edges_07",
+          "name": "Erde-Schlamm",
+          "frames": 1
+        },
+        {
+          "id": "edges_08",
+          "name": "Erde-Pflaster",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/edges/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "flora",
+      "priority": 1,
+      "category": "Welt",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Bodendecker, Felder, Hof",
+      "method": "OpenPixel Kachel + Generator",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Farb- oder Dichtevarianten",
+      "items": [
+        {
+          "id": "flora_01",
+          "name": "Grasbüschel",
+          "frames": 1
+        },
+        {
+          "id": "flora_02",
+          "name": "Klee",
+          "frames": 1
+        },
+        {
+          "id": "flora_03",
+          "name": "Blumen",
+          "frames": 1
+        },
+        {
+          "id": "flora_04",
+          "name": "Disteln",
+          "frames": 1
+        },
+        {
+          "id": "flora_05",
+          "name": "Schilf",
+          "frames": 1
+        },
+        {
+          "id": "flora_06",
+          "name": "Kiesel",
+          "frames": 1
+        },
+        {
+          "id": "flora_07",
+          "name": "Moos",
+          "frames": 1
+        },
+        {
+          "id": "flora_08",
+          "name": "Laub",
+          "frames": 1
+        },
+        {
+          "id": "flora_09",
+          "name": "Pilze",
+          "frames": 1
+        },
+        {
+          "id": "flora_10",
+          "name": "Korn",
+          "frames": 1
+        },
+        {
+          "id": "flora_11",
+          "name": "Stoppeln",
+          "frames": 1
+        },
+        {
+          "id": "flora_12",
+          "name": "Setzling",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/flora/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "wood",
+      "priority": 1,
+      "category": "Welt",
+      "size": "32x32 bis 72x88",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Deckung und Wegbegrenzung",
+      "method": "OpenPixel Kachel + Generator",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Kronen- oder Materialfarben",
+      "items": [
+        {
+          "id": "wood_01",
+          "name": "Eiche",
+          "frames": 1
+        },
+        {
+          "id": "wood_02",
+          "name": "Linde",
+          "frames": 1
+        },
+        {
+          "id": "wood_03",
+          "name": "Obstbaum",
+          "frames": 1
+        },
+        {
+          "id": "wood_04",
+          "name": "Strauch",
+          "frames": 1
+        },
+        {
+          "id": "wood_05",
+          "name": "Hecke",
+          "frames": 1
+        },
+        {
+          "id": "wood_06",
+          "name": "Fels",
+          "frames": 1
+        },
+        {
+          "id": "wood_07",
+          "name": "Stumpf",
+          "frames": 1
+        },
+        {
+          "id": "wood_08",
+          "name": "Holzstapel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/wood/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "fence",
+      "priority": 1,
+      "category": "Welt",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Grundstücksgrenzen",
+      "method": "OpenPixel Kachel + Generator",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 verwitterte Fassung",
+      "items": [
+        {
+          "id": "fence_01",
+          "name": "Zaunlatte",
+          "frames": 1
+        },
+        {
+          "id": "fence_02",
+          "name": "Querholm",
+          "frames": 1
+        },
+        {
+          "id": "fence_03",
+          "name": "Pfosten",
+          "frames": 1
+        },
+        {
+          "id": "fence_04",
+          "name": "Ecke",
+          "frames": 1
+        },
+        {
+          "id": "fence_05",
+          "name": "Torflügel",
+          "frames": 1
+        },
+        {
+          "id": "fence_06",
+          "name": "Weidegatter",
+          "frames": 1
+        },
+        {
+          "id": "fence_07",
+          "name": "Steinmauer",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/fence/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "wall",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Stadtgrenze und zwei Tore",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 bemooste Fassung",
+      "items": [
+        {
+          "id": "wall_01",
+          "name": "Wehrmauer",
+          "frames": 1
+        },
+        {
+          "id": "wall_02",
+          "name": "Zinne",
+          "frames": 1
+        },
+        {
+          "id": "wall_03",
+          "name": "Wehrgang",
+          "frames": 1
+        },
+        {
+          "id": "wall_04",
+          "name": "Außenecke",
+          "frames": 1
+        },
+        {
+          "id": "wall_05",
+          "name": "Innenecke",
+          "frames": 1
+        },
+        {
+          "id": "wall_06",
+          "name": "Turmsockel",
+          "frames": 1
+        },
+        {
+          "id": "wall_07",
+          "name": "Turmkrone",
+          "frames": 1
+        },
+        {
+          "id": "wall_08",
+          "name": "Schießscharte",
+          "frames": 1
+        },
+        {
+          "id": "wall_09",
+          "name": "Torbogen",
+          "frames": 1
+        },
+        {
+          "id": "wall_10",
+          "name": "Fallgitter",
+          "frames": 1
+        },
+        {
+          "id": "wall_11",
+          "name": "Torwinde",
+          "frames": 1
+        },
+        {
+          "id": "wall_12",
+          "name": "Torflügel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/wall/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "facade",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Handgesetzte Fassaden in drei Preislagen",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Wohlstandspaletten",
+      "items": [
+        {
+          "id": "facade_01",
+          "name": "Sockel",
+          "frames": 1
+        },
+        {
+          "id": "facade_02",
+          "name": "Steinwand",
+          "frames": 1
+        },
+        {
+          "id": "facade_03",
+          "name": "Lehmputz",
+          "frames": 1
+        },
+        {
+          "id": "facade_04",
+          "name": "Bohlenwand",
+          "frames": 1
+        },
+        {
+          "id": "facade_05",
+          "name": "Fachwerkpfosten",
+          "frames": 1
+        },
+        {
+          "id": "facade_06",
+          "name": "Querbalken",
+          "frames": 1
+        },
+        {
+          "id": "facade_07",
+          "name": "Strebe",
+          "frames": 1
+        },
+        {
+          "id": "facade_08",
+          "name": "Andreaskreuz",
+          "frames": 1
+        },
+        {
+          "id": "facade_09",
+          "name": "Giebel",
+          "frames": 1
+        },
+        {
+          "id": "facade_10",
+          "name": "Erker",
+          "frames": 1
+        },
+        {
+          "id": "facade_11",
+          "name": "Stütze",
+          "frames": 1
+        },
+        {
+          "id": "facade_12",
+          "name": "Geschosskante",
+          "frames": 1
+        },
+        {
+          "id": "facade_13",
+          "name": "Eingangsstufe",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/facade/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "roof",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Dachflächen und Kanten",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Alterungsstufen",
+      "items": [
+        {
+          "id": "roof_01",
+          "name": "Ziegel",
+          "frames": 1
+        },
+        {
+          "id": "roof_02",
+          "name": "Schindel",
+          "frames": 1
+        },
+        {
+          "id": "roof_03",
+          "name": "Stroh",
+          "frames": 1
+        },
+        {
+          "id": "roof_04",
+          "name": "First",
+          "frames": 1
+        },
+        {
+          "id": "roof_05",
+          "name": "Ortgang",
+          "frames": 1
+        },
+        {
+          "id": "roof_06",
+          "name": "Traufe",
+          "frames": 1
+        },
+        {
+          "id": "roof_07",
+          "name": "Gaube",
+          "frames": 1
+        },
+        {
+          "id": "roof_08",
+          "name": "Kamin",
+          "frames": 1
+        },
+        {
+          "id": "roof_09",
+          "name": "Kaminhaube",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/roof/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "doors",
+      "priority": 2,
+      "category": "Zugang",
+      "size": "24x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Geschlossen, halb und offen, Schloss als Overlay",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 gespiegelter Anschlag",
+      "items": [
+        {
+          "id": "doors_01",
+          "name": "Haustür",
+          "frames": 3
+        },
+        {
+          "id": "doors_02",
+          "name": "Ladentür",
+          "frames": 3
+        },
+        {
+          "id": "doors_03",
+          "name": "Brettertür",
+          "frames": 3
+        },
+        {
+          "id": "doors_04",
+          "name": "Kerkertür",
+          "frames": 3
+        },
+        {
+          "id": "doors_05",
+          "name": "Scheunentor",
+          "frames": 3
+        },
+        {
+          "id": "doors_06",
+          "name": "Kirchentür",
+          "frames": 3
+        }
+      ],
+      "path": "res://assets/doors/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "windows",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "16x24",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Dunkel, warm und gedimmt",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Lichtzustände",
+      "items": [
+        {
+          "id": "windows_01",
+          "name": "Butzenfenster",
+          "frames": 1
+        },
+        {
+          "id": "windows_02",
+          "name": "Sprossenfenster",
+          "frames": 1
+        },
+        {
+          "id": "windows_03",
+          "name": "Rundbogen",
+          "frames": 1
+        },
+        {
+          "id": "windows_04",
+          "name": "Gitter",
+          "frames": 1
+        },
+        {
+          "id": "windows_05",
+          "name": "Luke",
+          "frames": 1
+        },
+        {
+          "id": "windows_06",
+          "name": "Fensterladen",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/windows/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "wear",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Alterung und Viertelidentität",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 gespiegelte Maske",
+      "items": [
+        {
+          "id": "wear_01",
+          "name": "Putzriss",
+          "frames": 1
+        },
+        {
+          "id": "wear_02",
+          "name": "Fehlziegel",
+          "frames": 1
+        },
+        {
+          "id": "wear_03",
+          "name": "Brandspur",
+          "frames": 1
+        },
+        {
+          "id": "wear_04",
+          "name": "Wasserfleck",
+          "frames": 1
+        },
+        {
+          "id": "wear_05",
+          "name": "Efeu",
+          "frames": 1
+        },
+        {
+          "id": "wear_06",
+          "name": "Schlagloch",
+          "frames": 1
+        },
+        {
+          "id": "wear_07",
+          "name": "Flicken",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/wear/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "landmark",
+      "priority": 2,
+      "category": "Architektur",
+      "size": "32x48 bis 96x96",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Silhouetten für Sonderbauten, Flügel drehen per Transform",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade",
+        "roof"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "landmark_01",
+          "name": "Rathausgiebel",
+          "frames": 1
+        },
+        {
+          "id": "landmark_02",
+          "name": "Glockenturm",
+          "frames": 1
+        },
+        {
+          "id": "landmark_03",
+          "name": "Windmühlenkörper",
+          "frames": 1
+        },
+        {
+          "id": "landmark_04",
+          "name": "Flügelkreuz",
+          "frames": 1
+        },
+        {
+          "id": "landmark_05",
+          "name": "Schornsteinzug",
+          "frames": 1
+        },
+        {
+          "id": "landmark_06",
+          "name": "Kirchturm",
+          "frames": 1
+        },
+        {
+          "id": "landmark_07",
+          "name": "Vordach",
+          "frames": 1
+        },
+        {
+          "id": "landmark_08",
+          "name": "Wappenbanner",
+          "frames": 1
+        },
+        {
+          "id": "landmark_09",
+          "name": "Gefängnisgitter",
+          "frames": 1
+        },
+        {
+          "id": "landmark_10",
+          "name": "Wehrturmdach",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/landmark/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "sign",
+      "priority": 2,
+      "category": "Orientierung",
+      "size": "24x24",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Schilder, Symbole auch als Kartenmarken",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "sign_01",
+          "name": "Ausleger",
+          "frames": 1
+        },
+        {
+          "id": "sign_02",
+          "name": "Brett",
+          "frames": 1
+        },
+        {
+          "id": "sign_03",
+          "name": "Krug",
+          "frames": 1
+        },
+        {
+          "id": "sign_04",
+          "name": "Brot",
+          "frames": 1
+        },
+        {
+          "id": "sign_05",
+          "name": "Amboss",
+          "frames": 1
+        },
+        {
+          "id": "sign_06",
+          "name": "Hobel",
+          "frames": 1
+        },
+        {
+          "id": "sign_07",
+          "name": "Schere",
+          "frames": 1
+        },
+        {
+          "id": "sign_08",
+          "name": "Waage",
+          "frames": 1
+        },
+        {
+          "id": "sign_09",
+          "name": "Ähre",
+          "frames": 1
+        },
+        {
+          "id": "sign_10",
+          "name": "Sack",
+          "frames": 1
+        },
+        {
+          "id": "sign_11",
+          "name": "Münzhaufen",
+          "frames": 1
+        },
+        {
+          "id": "sign_12",
+          "name": "Kreuz",
+          "frames": 1
+        },
+        {
+          "id": "sign_13",
+          "name": "Schild",
+          "frames": 1
+        },
+        {
+          "id": "sign_14",
+          "name": "Zelle",
+          "frames": 1
+        },
+        {
+          "id": "sign_15",
+          "name": "Schlüssel",
+          "frames": 1
+        },
+        {
+          "id": "sign_16",
+          "name": "Bett",
+          "frames": 1
+        },
+        {
+          "id": "sign_17",
+          "name": "Tavernenschild",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/sign/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "street",
+      "priority": 2,
+      "category": "Welt",
+      "size": "16x16 bis 48x52",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Plätze und Handel",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 Materialvariante",
+      "items": [
+        {
+          "id": "street_01",
+          "name": "Brunnen",
+          "frames": 1
+        },
+        {
+          "id": "street_02",
+          "name": "Trog",
+          "frames": 1
+        },
+        {
+          "id": "street_03",
+          "name": "Bank",
+          "frames": 1
+        },
+        {
+          "id": "street_04",
+          "name": "Laterne",
+          "frames": 1
+        },
+        {
+          "id": "street_05",
+          "name": "Anschlagbrett",
+          "frames": 1
+        },
+        {
+          "id": "street_06",
+          "name": "Karren",
+          "frames": 1
+        },
+        {
+          "id": "street_07",
+          "name": "Fass",
+          "frames": 1
+        },
+        {
+          "id": "street_08",
+          "name": "Kiste",
+          "frames": 1
+        },
+        {
+          "id": "street_09",
+          "name": "Sackkorb",
+          "frames": 1
+        },
+        {
+          "id": "street_10",
+          "name": "Zeltstange",
+          "frames": 1
+        },
+        {
+          "id": "street_11",
+          "name": "Markttuch",
+          "frames": 1
+        },
+        {
+          "id": "street_12",
+          "name": "Ladentheke",
+          "frames": 1
+        },
+        {
+          "id": "street_13",
+          "name": "Marktware",
+          "frames": 1
+        },
+        {
+          "id": "street_14",
+          "name": "Wegweiser",
+          "frames": 1
+        },
+        {
+          "id": "street_15",
+          "name": "Pranger",
+          "frames": 1
+        },
+        {
+          "id": "street_16",
+          "name": "Wäscheleine",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/street/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "room",
+      "priority": 3,
+      "category": "Innenraum",
+      "size": "16x16",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Raumvorlagen und Übergänge",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "facade"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Materialpaletten",
+      "items": [
+        {
+          "id": "room_01",
+          "name": "Dielen",
+          "frames": 1
+        },
+        {
+          "id": "room_02",
+          "name": "Estrich",
+          "frames": 1
+        },
+        {
+          "id": "room_03",
+          "name": "Steinboden",
+          "frames": 1
+        },
+        {
+          "id": "room_04",
+          "name": "Fliesen",
+          "frames": 1
+        },
+        {
+          "id": "room_05",
+          "name": "Strohboden",
+          "frames": 1
+        },
+        {
+          "id": "room_06",
+          "name": "Innenputz",
+          "frames": 1
+        },
+        {
+          "id": "room_07",
+          "name": "Vertäfelung",
+          "frames": 1
+        },
+        {
+          "id": "room_08",
+          "name": "Fachwerkinnenwand",
+          "frames": 1
+        },
+        {
+          "id": "room_09",
+          "name": "Trennwand",
+          "frames": 1
+        },
+        {
+          "id": "room_10",
+          "name": "Sockelleiste",
+          "frames": 1
+        },
+        {
+          "id": "room_11",
+          "name": "Treppenlauf",
+          "frames": 1
+        },
+        {
+          "id": "room_12",
+          "name": "Geländer",
+          "frames": 1
+        },
+        {
+          "id": "room_13",
+          "name": "Türschwelle",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/room/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "furniture",
+      "priority": 3,
+      "category": "Wohnen",
+      "size": "16x16 bis 48x32",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Feste Stellplätze und Nutzungspositionen",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room"
+      ],
+      "variantsPerSource": 2,
+      "variantRule": "2 Wohlstandspaletten",
+      "items": [
+        {
+          "id": "furniture_01",
+          "name": "Strohlager",
+          "frames": 1
+        },
+        {
+          "id": "furniture_02",
+          "name": "Bett",
+          "frames": 1
+        },
+        {
+          "id": "furniture_03",
+          "name": "Tisch",
+          "frames": 1
+        },
+        {
+          "id": "furniture_04",
+          "name": "Hocker",
+          "frames": 1
+        },
+        {
+          "id": "furniture_05",
+          "name": "Stuhl",
+          "frames": 1
+        },
+        {
+          "id": "furniture_06",
+          "name": "Bank",
+          "frames": 1
+        },
+        {
+          "id": "furniture_07",
+          "name": "Schrank",
+          "frames": 1
+        },
+        {
+          "id": "furniture_08",
+          "name": "Regal",
+          "frames": 1
+        },
+        {
+          "id": "furniture_09",
+          "name": "Kochstelle",
+          "frames": 1
+        },
+        {
+          "id": "furniture_10",
+          "name": "Werkbank",
+          "frames": 1
+        },
+        {
+          "id": "furniture_11",
+          "name": "Nachttisch",
+          "frames": 1
+        },
+        {
+          "id": "furniture_12",
+          "name": "Waschzuber",
+          "frames": 1
+        },
+        {
+          "id": "furniture_13",
+          "name": "Paravent",
+          "frames": 1
+        },
+        {
+          "id": "furniture_14",
+          "name": "Pult",
+          "frames": 1
+        },
+        {
+          "id": "furniture_15",
+          "name": "Fußbank",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/furniture/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "storage",
+      "priority": 3,
+      "category": "Inventar",
+      "size": "24x20",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Öffnen, Mitte und geschlossen",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 Material",
+      "items": [
+        {
+          "id": "storage_01",
+          "name": "Truhe",
+          "frames": 3
+        },
+        {
+          "id": "storage_02",
+          "name": "Schatulle",
+          "frames": 3
+        },
+        {
+          "id": "storage_03",
+          "name": "Geldlade",
+          "frames": 3
+        }
+      ],
+      "path": "res://assets/storage/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "decor",
+      "priority": 3,
+      "category": "Innenraum",
+      "size": "16x16 bis 32x32",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Wohnräume, Kirche und Gefängnis",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 Farbvariante",
+      "items": [
+        {
+          "id": "decor_01",
+          "name": "Teppich",
+          "frames": 1
+        },
+        {
+          "id": "decor_02",
+          "name": "Kerze",
+          "frames": 1
+        },
+        {
+          "id": "decor_03",
+          "name": "Öllampe",
+          "frames": 1
+        },
+        {
+          "id": "decor_04",
+          "name": "Wandfackel",
+          "frames": 1
+        },
+        {
+          "id": "decor_05",
+          "name": "Topf",
+          "frames": 1
+        },
+        {
+          "id": "decor_06",
+          "name": "Teller",
+          "frames": 1
+        },
+        {
+          "id": "decor_07",
+          "name": "Schüssel",
+          "frames": 1
+        },
+        {
+          "id": "decor_08",
+          "name": "Becher",
+          "frames": 1
+        },
+        {
+          "id": "decor_09",
+          "name": "Besteck",
+          "frames": 1
+        },
+        {
+          "id": "decor_10",
+          "name": "Buch",
+          "frames": 1
+        },
+        {
+          "id": "decor_11",
+          "name": "Krug",
+          "frames": 1
+        },
+        {
+          "id": "decor_12",
+          "name": "Flasche",
+          "frames": 1
+        },
+        {
+          "id": "decor_13",
+          "name": "Vorhang",
+          "frames": 1
+        },
+        {
+          "id": "decor_14",
+          "name": "Wandbild",
+          "frames": 1
+        },
+        {
+          "id": "decor_15",
+          "name": "Besen",
+          "frames": 1
+        },
+        {
+          "id": "decor_16",
+          "name": "Decke",
+          "frames": 1
+        },
+        {
+          "id": "decor_17",
+          "name": "Kissen",
+          "frames": 1
+        },
+        {
+          "id": "decor_18",
+          "name": "Blumenstock",
+          "frames": 1
+        },
+        {
+          "id": "decor_19",
+          "name": "Leuchter",
+          "frames": 1
+        },
+        {
+          "id": "decor_20",
+          "name": "Kreuz",
+          "frames": 1
+        },
+        {
+          "id": "decor_21",
+          "name": "Altar",
+          "frames": 1
+        },
+        {
+          "id": "decor_22",
+          "name": "Kerkerstroh",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/decor/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "forge",
+      "priority": 3,
+      "category": "Arbeit",
+      "size": "16x16 bis 48x48",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Schmiedestationen, Hitze per FX",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "forge_01",
+          "name": "Esse",
+          "frames": 1
+        },
+        {
+          "id": "forge_02",
+          "name": "Amboss",
+          "frames": 1
+        },
+        {
+          "id": "forge_03",
+          "name": "Blasebalg",
+          "frames": 1
+        },
+        {
+          "id": "forge_04",
+          "name": "Löschbottich",
+          "frames": 1
+        },
+        {
+          "id": "forge_05",
+          "name": "Werkzeugständer",
+          "frames": 1
+        },
+        {
+          "id": "forge_06",
+          "name": "Erzkorb",
+          "frames": 1
+        },
+        {
+          "id": "forge_07",
+          "name": "Schleifstein",
+          "frames": 1
+        },
+        {
+          "id": "forge_08",
+          "name": "Kohlenhaufen",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/forge/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "bake",
+      "priority": 3,
+      "category": "Arbeit",
+      "size": "16x16 bis 48x48",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Bäckerei und Mühle",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "bake_01",
+          "name": "Backofen",
+          "frames": 1
+        },
+        {
+          "id": "bake_02",
+          "name": "Knetmulde",
+          "frames": 1
+        },
+        {
+          "id": "bake_03",
+          "name": "Backtisch",
+          "frames": 1
+        },
+        {
+          "id": "bake_04",
+          "name": "Mehlsack",
+          "frames": 1
+        },
+        {
+          "id": "bake_05",
+          "name": "Brotkorb",
+          "frames": 1
+        },
+        {
+          "id": "bake_06",
+          "name": "Brotschieber",
+          "frames": 1
+        },
+        {
+          "id": "bake_07",
+          "name": "Teigbrett",
+          "frames": 1
+        },
+        {
+          "id": "bake_08",
+          "name": "Mahlstein",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/bake/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "trade",
+      "priority": 3,
+      "category": "Arbeit",
+      "size": "16x16 bis 48x48",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Schneiderei, Schreinerei, Schankraum, Lager, Landwirtschaft",
+      "method": "OpenPixel Modul",
+      "depends": [
+        "room",
+        "street"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "trade_01",
+          "name": "Nähtisch",
+          "frames": 1
+        },
+        {
+          "id": "trade_02",
+          "name": "Schneiderpuppe",
+          "frames": 1
+        },
+        {
+          "id": "trade_03",
+          "name": "Stoffballen",
+          "frames": 1
+        },
+        {
+          "id": "trade_04",
+          "name": "Spinnrad",
+          "frames": 1
+        },
+        {
+          "id": "trade_05",
+          "name": "Sägebock",
+          "frames": 1
+        },
+        {
+          "id": "trade_06",
+          "name": "Hobelbank",
+          "frames": 1
+        },
+        {
+          "id": "trade_07",
+          "name": "Bretterstapel",
+          "frames": 1
+        },
+        {
+          "id": "trade_08",
+          "name": "Tresen",
+          "frames": 1
+        },
+        {
+          "id": "trade_09",
+          "name": "Bierfass",
+          "frames": 1
+        },
+        {
+          "id": "trade_10",
+          "name": "Zapfhahn",
+          "frames": 1
+        },
+        {
+          "id": "trade_11",
+          "name": "Flaschenbord",
+          "frames": 1
+        },
+        {
+          "id": "trade_12",
+          "name": "Palette",
+          "frames": 1
+        },
+        {
+          "id": "trade_13",
+          "name": "Sackstapel",
+          "frames": 1
+        },
+        {
+          "id": "trade_14",
+          "name": "Lastenwaage",
+          "frames": 1
+        },
+        {
+          "id": "trade_15",
+          "name": "Schubkarre",
+          "frames": 1
+        },
+        {
+          "id": "trade_16",
+          "name": "Pflug",
+          "frames": 1
+        },
+        {
+          "id": "trade_17",
+          "name": "Heuballen",
+          "frames": 1
+        },
+        {
+          "id": "trade_18",
+          "name": "Sense",
+          "frames": 1
+        },
+        {
+          "id": "trade_19",
+          "name": "Futtertrog",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/trade/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "body",
+      "priority": 4,
+      "category": "Figuren",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Spieler und NPC, neutrales Bindebild, weitere Posen via Anker",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [],
+      "variantsPerSource": 3,
+      "variantRule": "3 Hauttöne",
+      "items": [
+        {
+          "id": "body_01",
+          "name": "Grundkörper",
+          "frames": 1
+        },
+        {
+          "id": "body_02",
+          "name": "Kräftig",
+          "frames": 1
+        },
+        {
+          "id": "body_03",
+          "name": "Schmal",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/body/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "hair",
+      "priority": 4,
+      "category": "Figuren",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Kopfmodule, keine Leergrafik für kahl",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [
+        "body"
+      ],
+      "variantsPerSource": 4,
+      "variantRule": "4 Haarfarben",
+      "items": [
+        {
+          "id": "hair_01",
+          "name": "Kurz",
+          "frames": 1
+        },
+        {
+          "id": "hair_02",
+          "name": "Zopf",
+          "frames": 1
+        },
+        {
+          "id": "hair_03",
+          "name": "Welle",
+          "frames": 1
+        },
+        {
+          "id": "hair_04",
+          "name": "Locken",
+          "frames": 1
+        },
+        {
+          "id": "hair_05",
+          "name": "Halbglatze",
+          "frames": 1
+        },
+        {
+          "id": "hair_06",
+          "name": "Knoten",
+          "frames": 1
+        },
+        {
+          "id": "hair_07",
+          "name": "Lang",
+          "frames": 1
+        },
+        {
+          "id": "hair_08",
+          "name": "Kahlkranz",
+          "frames": 1
+        },
+        {
+          "id": "hair_09",
+          "name": "Vollbart",
+          "frames": 1
+        },
+        {
+          "id": "hair_10",
+          "name": "Schnurrbart",
+          "frames": 1
+        },
+        {
+          "id": "hair_11",
+          "name": "Kinnbart",
+          "frames": 1
+        },
+        {
+          "id": "hair_12",
+          "name": "Stoppel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/hair/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "clothes",
+      "priority": 4,
+      "category": "Figuren",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Schichten, Wohlstand und Spielerprogression",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [
+        "body"
+      ],
+      "variantsPerSource": 3,
+      "variantRule": "3 Stofffarben",
+      "items": [
+        {
+          "id": "clothes_01",
+          "name": "Lumpenhemd",
+          "frames": 1
+        },
+        {
+          "id": "clothes_02",
+          "name": "Kittel",
+          "frames": 1
+        },
+        {
+          "id": "clothes_03",
+          "name": "Tunika",
+          "frames": 1
+        },
+        {
+          "id": "clothes_04",
+          "name": "Wams",
+          "frames": 1
+        },
+        {
+          "id": "clothes_05",
+          "name": "Kleid",
+          "frames": 1
+        },
+        {
+          "id": "clothes_06",
+          "name": "Mantel",
+          "frames": 1
+        },
+        {
+          "id": "clothes_07",
+          "name": "Rock",
+          "frames": 1
+        },
+        {
+          "id": "clothes_08",
+          "name": "Hose",
+          "frames": 1
+        },
+        {
+          "id": "clothes_09",
+          "name": "Flickenbeinkleid",
+          "frames": 1
+        },
+        {
+          "id": "clothes_10",
+          "name": "Sandalen",
+          "frames": 1
+        },
+        {
+          "id": "clothes_11",
+          "name": "Halbschuh",
+          "frames": 1
+        },
+        {
+          "id": "clothes_12",
+          "name": "Stiefel",
+          "frames": 1
+        },
+        {
+          "id": "clothes_13",
+          "name": "Kapuze",
+          "frames": 1
+        },
+        {
+          "id": "clothes_14",
+          "name": "Kappe",
+          "frames": 1
+        },
+        {
+          "id": "clothes_15",
+          "name": "Haube",
+          "frames": 1
+        },
+        {
+          "id": "clothes_16",
+          "name": "Kopftuch",
+          "frames": 1
+        },
+        {
+          "id": "clothes_17",
+          "name": "Gürtel",
+          "frames": 1
+        },
+        {
+          "id": "clothes_18",
+          "name": "Halstuch",
+          "frames": 1
+        },
+        {
+          "id": "clothes_19",
+          "name": "Beutel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/clothes/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "uniform",
+      "priority": 4,
+      "category": "Figuren",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Beruf, Wache und Stand",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [
+        "body"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 Materialvariante",
+      "items": [
+        {
+          "id": "uniform_01",
+          "name": "Lederschürze",
+          "frames": 1
+        },
+        {
+          "id": "uniform_02",
+          "name": "Mehlschürze",
+          "frames": 1
+        },
+        {
+          "id": "uniform_03",
+          "name": "Schürze",
+          "frames": 1
+        },
+        {
+          "id": "uniform_04",
+          "name": "Bäckermütze",
+          "frames": 1
+        },
+        {
+          "id": "uniform_05",
+          "name": "Wappenrock",
+          "frames": 1
+        },
+        {
+          "id": "uniform_06",
+          "name": "Helm",
+          "frames": 1
+        },
+        {
+          "id": "uniform_07",
+          "name": "Kettenhemd",
+          "frames": 1
+        },
+        {
+          "id": "uniform_08",
+          "name": "Schild",
+          "frames": 1
+        },
+        {
+          "id": "uniform_09",
+          "name": "Priesterkutte",
+          "frames": 1
+        },
+        {
+          "id": "uniform_10",
+          "name": "Händlerhut",
+          "frames": 1
+        },
+        {
+          "id": "uniform_11",
+          "name": "Fellbesatz",
+          "frames": 1
+        },
+        {
+          "id": "uniform_12",
+          "name": "Strohhut",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/uniform/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "held",
+      "priority": 4,
+      "category": "Figuren",
+      "size": "16x16 bis 32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Anker an Hand oder Brust, andere Perspektive als Inventar",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [
+        "body"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "held_01",
+          "name": "Hammer",
+          "frames": 1
+        },
+        {
+          "id": "held_02",
+          "name": "Zange",
+          "frames": 1
+        },
+        {
+          "id": "held_03",
+          "name": "Schieber",
+          "frames": 1
+        },
+        {
+          "id": "held_04",
+          "name": "Kiste",
+          "frames": 1
+        },
+        {
+          "id": "held_05",
+          "name": "Sack",
+          "frames": 1
+        },
+        {
+          "id": "held_06",
+          "name": "Korb",
+          "frames": 1
+        },
+        {
+          "id": "held_07",
+          "name": "Becher",
+          "frames": 1
+        },
+        {
+          "id": "held_08",
+          "name": "Brotkanten",
+          "frames": 1
+        },
+        {
+          "id": "held_09",
+          "name": "Dietrich",
+          "frames": 1
+        },
+        {
+          "id": "held_10",
+          "name": "Fackel",
+          "frames": 1
+        },
+        {
+          "id": "held_11",
+          "name": "Speer",
+          "frames": 1
+        },
+        {
+          "id": "held_12",
+          "name": "Besen",
+          "frames": 1
+        },
+        {
+          "id": "held_13",
+          "name": "Sichel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/held/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "motion",
+      "priority": 4,
+      "category": "Animation",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Eigene Bewegungsphasen und geteilte Bausteine nach Bewegungsplan",
+      "method": "OpenPixel Ebenen + Anker",
+      "depends": [
+        "body",
+        "held"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "motion_01",
+          "name": "Idle",
+          "frames": 2
+        },
+        {
+          "id": "motion_02",
+          "name": "Gehen",
+          "frames": 6
+        },
+        {
+          "id": "motion_03",
+          "name": "Rennen",
+          "frames": 6
+        },
+        {
+          "id": "motion_04",
+          "name": "Schleichen",
+          "frames": 4
+        },
+        {
+          "id": "motion_05",
+          "name": "Heben",
+          "frames": 3
+        },
+        {
+          "id": "motion_06",
+          "name": "Arbeiten",
+          "frames": 4
+        },
+        {
+          "id": "motion_07",
+          "name": "Schmieden",
+          "frames": 5
+        },
+        {
+          "id": "motion_08",
+          "name": "Backen",
+          "frames": 4
+        },
+        {
+          "id": "motion_09",
+          "name": "Essen",
+          "frames": 3
+        },
+        {
+          "id": "motion_10",
+          "name": "Schlafen",
+          "frames": 2
+        },
+        {
+          "id": "motion_11",
+          "name": "Interagieren",
+          "frames": 3
+        },
+        {
+          "id": "motion_12",
+          "name": "Bewusstlos",
+          "frames": 3
+        }
+      ],
+      "path": "res://assets/motion/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "food",
+      "priority": 5,
+      "category": "Inventar",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "Nahrung und Getränke",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "food_01",
+          "name": "Brot",
+          "frames": 1
+        },
+        {
+          "id": "food_02",
+          "name": "Fladen",
+          "frames": 1
+        },
+        {
+          "id": "food_03",
+          "name": "Apfel",
+          "frames": 1
+        },
+        {
+          "id": "food_04",
+          "name": "Käse",
+          "frames": 1
+        },
+        {
+          "id": "food_05",
+          "name": "Fleisch",
+          "frames": 1
+        },
+        {
+          "id": "food_06",
+          "name": "Fisch",
+          "frames": 1
+        },
+        {
+          "id": "food_07",
+          "name": "Eintopf",
+          "frames": 1
+        },
+        {
+          "id": "food_08",
+          "name": "Haferbrei",
+          "frames": 1
+        },
+        {
+          "id": "food_09",
+          "name": "Gemüse",
+          "frames": 1
+        },
+        {
+          "id": "food_10",
+          "name": "Wasser",
+          "frames": 1
+        },
+        {
+          "id": "food_11",
+          "name": "Bier",
+          "frames": 1
+        },
+        {
+          "id": "food_12",
+          "name": "Milch",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/food/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "raw",
+      "priority": 5,
+      "category": "Inventar",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "Rohstoffe und Zwischenprodukte",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "raw_01",
+          "name": "Getreide",
+          "frames": 1
+        },
+        {
+          "id": "raw_02",
+          "name": "Mehl",
+          "frames": 1
+        },
+        {
+          "id": "raw_03",
+          "name": "Teig",
+          "frames": 1
+        },
+        {
+          "id": "raw_04",
+          "name": "Salz",
+          "frames": 1
+        },
+        {
+          "id": "raw_05",
+          "name": "Holz",
+          "frames": 1
+        },
+        {
+          "id": "raw_06",
+          "name": "Brett",
+          "frames": 1
+        },
+        {
+          "id": "raw_07",
+          "name": "Kohle",
+          "frames": 1
+        },
+        {
+          "id": "raw_08",
+          "name": "Eisenerz",
+          "frames": 1
+        },
+        {
+          "id": "raw_09",
+          "name": "Barren",
+          "frames": 1
+        },
+        {
+          "id": "raw_10",
+          "name": "Wolle",
+          "frames": 1
+        },
+        {
+          "id": "raw_11",
+          "name": "Garn",
+          "frames": 1
+        },
+        {
+          "id": "raw_12",
+          "name": "Stoff",
+          "frames": 1
+        },
+        {
+          "id": "raw_13",
+          "name": "Leder",
+          "frames": 1
+        },
+        {
+          "id": "raw_14",
+          "name": "Kräuter",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/raw/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "tools",
+      "priority": 5,
+      "category": "Inventar",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "Werkzeug und Schmiedewaren",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "tools_01",
+          "name": "Hammer",
+          "frames": 1
+        },
+        {
+          "id": "tools_02",
+          "name": "Zange",
+          "frames": 1
+        },
+        {
+          "id": "tools_03",
+          "name": "Messer",
+          "frames": 1
+        },
+        {
+          "id": "tools_04",
+          "name": "Beil",
+          "frames": 1
+        },
+        {
+          "id": "tools_05",
+          "name": "Schaufel",
+          "frames": 1
+        },
+        {
+          "id": "tools_06",
+          "name": "Sichel",
+          "frames": 1
+        },
+        {
+          "id": "tools_07",
+          "name": "Nadel",
+          "frames": 1
+        },
+        {
+          "id": "tools_08",
+          "name": "Hufeisen",
+          "frames": 1
+        },
+        {
+          "id": "tools_09",
+          "name": "Nägel",
+          "frames": 1
+        },
+        {
+          "id": "tools_10",
+          "name": "Schloss",
+          "frames": 1
+        },
+        {
+          "id": "tools_11",
+          "name": "Dietrich",
+          "frames": 1
+        },
+        {
+          "id": "tools_12",
+          "name": "Schlüssel",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/tools/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "goods",
+      "priority": 5,
+      "category": "Inventar",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "Handelsware, Kleidung, Wertobjekte und Aufträge",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "goods_01",
+          "name": "Hemd",
+          "frames": 1
+        },
+        {
+          "id": "goods_02",
+          "name": "Stiefel",
+          "frames": 1
+        },
+        {
+          "id": "goods_03",
+          "name": "Mantel",
+          "frames": 1
+        },
+        {
+          "id": "goods_04",
+          "name": "Mütze",
+          "frames": 1
+        },
+        {
+          "id": "goods_05",
+          "name": "Ring",
+          "frames": 1
+        },
+        {
+          "id": "goods_06",
+          "name": "Halskette",
+          "frames": 1
+        },
+        {
+          "id": "goods_07",
+          "name": "Silberbecher",
+          "frames": 1
+        },
+        {
+          "id": "goods_08",
+          "name": "Kerze",
+          "frames": 1
+        },
+        {
+          "id": "goods_09",
+          "name": "Krug",
+          "frames": 1
+        },
+        {
+          "id": "goods_10",
+          "name": "Paket",
+          "frames": 1
+        },
+        {
+          "id": "goods_11",
+          "name": "Brief",
+          "frames": 1
+        },
+        {
+          "id": "goods_12",
+          "name": "Medizin",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/goods/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "status",
+      "priority": 5,
+      "category": "UI",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "HUD, Recht, Handel und Interaktionshinweise",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "status_01",
+          "name": "Hunger",
+          "frames": 1
+        },
+        {
+          "id": "status_02",
+          "name": "Durst",
+          "frames": 1
+        },
+        {
+          "id": "status_03",
+          "name": "Energie",
+          "frames": 1
+        },
+        {
+          "id": "status_04",
+          "name": "Gesundheit",
+          "frames": 1
+        },
+        {
+          "id": "status_05",
+          "name": "Last",
+          "frames": 1
+        },
+        {
+          "id": "status_06",
+          "name": "Kupfer",
+          "frames": 1
+        },
+        {
+          "id": "status_07",
+          "name": "Zeit",
+          "frames": 1
+        },
+        {
+          "id": "status_08",
+          "name": "Sonne",
+          "frames": 1
+        },
+        {
+          "id": "status_09",
+          "name": "Mond",
+          "frames": 1
+        },
+        {
+          "id": "status_10",
+          "name": "Pause",
+          "frames": 1
+        },
+        {
+          "id": "status_11",
+          "name": "Tempo",
+          "frames": 1
+        },
+        {
+          "id": "status_12",
+          "name": "Ruf",
+          "frames": 1
+        },
+        {
+          "id": "status_13",
+          "name": "Beziehung",
+          "frames": 1
+        },
+        {
+          "id": "status_14",
+          "name": "Fahndung",
+          "frames": 1
+        },
+        {
+          "id": "status_15",
+          "name": "Zeuge",
+          "frames": 1
+        },
+        {
+          "id": "status_16",
+          "name": "Auge",
+          "frames": 1
+        },
+        {
+          "id": "status_17",
+          "name": "Ohr",
+          "frames": 1
+        },
+        {
+          "id": "status_18",
+          "name": "Schloss",
+          "frames": 1
+        },
+        {
+          "id": "status_19",
+          "name": "Eigentum",
+          "frames": 1
+        },
+        {
+          "id": "status_20",
+          "name": "Diebesgut",
+          "frames": 1
+        },
+        {
+          "id": "status_21",
+          "name": "Privat",
+          "frames": 1
+        },
+        {
+          "id": "status_22",
+          "name": "Offen",
+          "frames": 1
+        },
+        {
+          "id": "status_23",
+          "name": "Geschlossen",
+          "frames": 1
+        },
+        {
+          "id": "status_24",
+          "name": "Ziel",
+          "frames": 1
+        },
+        {
+          "id": "status_25",
+          "name": "Lieferung",
+          "frames": 1
+        },
+        {
+          "id": "status_26",
+          "name": "Gefahr",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/status/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "skill",
+      "priority": 5,
+      "category": "UI",
+      "size": "16x16",
+      "view": "Frontal",
+      "usage": "Berufe und Entwicklung",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "skill_01",
+          "name": "Kraft",
+          "frames": 1
+        },
+        {
+          "id": "skill_02",
+          "name": "Ausdauer",
+          "frames": 1
+        },
+        {
+          "id": "skill_03",
+          "name": "Handwerk",
+          "frames": 1
+        },
+        {
+          "id": "skill_04",
+          "name": "Handel",
+          "frames": 1
+        },
+        {
+          "id": "skill_05",
+          "name": "Heimlichkeit",
+          "frames": 1
+        },
+        {
+          "id": "skill_06",
+          "name": "Sozialkompetenz",
+          "frames": 1
+        },
+        {
+          "id": "skill_07",
+          "name": "Tagelöhner",
+          "frames": 1
+        },
+        {
+          "id": "skill_08",
+          "name": "Bäcker",
+          "frames": 1
+        },
+        {
+          "id": "skill_09",
+          "name": "Schmied",
+          "frames": 1
+        },
+        {
+          "id": "skill_10",
+          "name": "Lieferant",
+          "frames": 1
+        },
+        {
+          "id": "skill_11",
+          "name": "Erfahrung",
+          "frames": 1
+        },
+        {
+          "id": "skill_12",
+          "name": "Qualifikation",
+          "frames": 1
+        },
+        {
+          "id": "skill_13",
+          "name": "Rezept",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/skill/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "widgets",
+      "priority": 5,
+      "category": "UI",
+      "size": "8x8 bis 48x48",
+      "view": "Frontal",
+      "usage": "Neun-Patch und Zustandsfarben",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [],
+      "variantsPerSource": 3,
+      "variantRule": "3 Zustände",
+      "items": [
+        {
+          "id": "widgets_01",
+          "name": "Fensterrahmen",
+          "frames": 1
+        },
+        {
+          "id": "widgets_02",
+          "name": "Tooltip",
+          "frames": 1
+        },
+        {
+          "id": "widgets_03",
+          "name": "Button",
+          "frames": 1
+        },
+        {
+          "id": "widgets_04",
+          "name": "Tab",
+          "frames": 1
+        },
+        {
+          "id": "widgets_05",
+          "name": "Trennlinie",
+          "frames": 1
+        },
+        {
+          "id": "widgets_06",
+          "name": "Bildlaufleiste",
+          "frames": 1
+        },
+        {
+          "id": "widgets_07",
+          "name": "Haken",
+          "frames": 1
+        },
+        {
+          "id": "widgets_08",
+          "name": "Schieber",
+          "frames": 1
+        },
+        {
+          "id": "widgets_09",
+          "name": "Slotsymbol",
+          "frames": 1
+        },
+        {
+          "id": "widgets_10",
+          "name": "Fortschrittsbalken",
+          "frames": 1
+        },
+        {
+          "id": "widgets_11",
+          "name": "Pfeil",
+          "frames": 1
+        },
+        {
+          "id": "widgets_12",
+          "name": "Cursor",
+          "frames": 1
+        },
+        {
+          "id": "widgets_13",
+          "name": "Fokus",
+          "frames": 1
+        },
+        {
+          "id": "widgets_14",
+          "name": "Dialogspitze",
+          "frames": 1
+        },
+        {
+          "id": "widgets_15",
+          "name": "Kartenpin",
+          "frames": 1
+        },
+        {
+          "id": "widgets_16",
+          "name": "Auswahlrad",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/widgets/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "screen",
+      "priority": 5,
+      "category": "UI",
+      "size": "flexibel",
+      "view": "Frontal",
+      "usage": "Schmuckelemente, Text separat, Godot-Schrift vorläufig",
+      "method": "OpenPixel Symbol oder UI-Modul",
+      "depends": [
+        "widgets"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "screen_01",
+          "name": "Wortmarke",
+          "frames": 1
+        },
+        {
+          "id": "screen_02",
+          "name": "Titelbild",
+          "frames": 1
+        },
+        {
+          "id": "screen_03",
+          "name": "Kartenhintergrund",
+          "frames": 1
+        },
+        {
+          "id": "screen_04",
+          "name": "Papierstruktur",
+          "frames": 1
+        },
+        {
+          "id": "screen_05",
+          "name": "Porträtrahmen",
+          "frames": 1
+        },
+        {
+          "id": "screen_06",
+          "name": "Zifferblatt",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/screen/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "fx",
+      "priority": 6,
+      "category": "Effekte",
+      "size": "16x16 bis 32x32",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Lokal animierte Ereignisse",
+      "method": "OpenPixel Effekt",
+      "depends": [
+        "terrain"
+      ],
+      "variantsPerSource": 1,
+      "variantRule": "1 Farbvariante",
+      "items": [
+        {
+          "id": "fx_01",
+          "name": "Feuer",
+          "frames": 5
+        },
+        {
+          "id": "fx_02",
+          "name": "Rauch",
+          "frames": 6
+        },
+        {
+          "id": "fx_03",
+          "name": "Funken",
+          "frames": 4
+        },
+        {
+          "id": "fx_04",
+          "name": "Wasserwelle",
+          "frames": 4
+        },
+        {
+          "id": "fx_05",
+          "name": "Brunnenplätschern",
+          "frames": 4
+        },
+        {
+          "id": "fx_06",
+          "name": "Staub",
+          "frames": 4
+        },
+        {
+          "id": "fx_07",
+          "name": "Glut",
+          "frames": 3
+        },
+        {
+          "id": "fx_08",
+          "name": "Schrittspur",
+          "frames": 2
+        }
+      ],
+      "path": "res://assets/fx/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "light",
+      "priority": 6,
+      "category": "Effekte",
+      "size": "16x16 bis 64x64",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Skalierbare Masken für Licht und Feedback",
+      "method": "OpenPixel Effekt",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "light_01",
+          "name": "Lichtkegel",
+          "frames": 1
+        },
+        {
+          "id": "light_02",
+          "name": "Lichthof",
+          "frames": 1
+        },
+        {
+          "id": "light_03",
+          "name": "Kontaktschatten",
+          "frames": 1
+        },
+        {
+          "id": "light_04",
+          "name": "Gebäudeschatten",
+          "frames": 1
+        },
+        {
+          "id": "light_05",
+          "name": "Fensterlicht",
+          "frames": 1
+        },
+        {
+          "id": "light_06",
+          "name": "Reichweitenring",
+          "frames": 1
+        },
+        {
+          "id": "light_07",
+          "name": "Hinweisglanz",
+          "frames": 1
+        },
+        {
+          "id": "light_08",
+          "name": "Sichtkegel",
+          "frames": 1
+        },
+        {
+          "id": "light_09",
+          "name": "Geräuschring",
+          "frames": 1
+        }
+      ],
+      "path": "res://assets/light/{id}.png",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "buildings",
+      "priority": 7,
+      "category": "Montage",
+      "size": "96x96 bis 192x192",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "25 individuelle Fassadenpläne",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "facade",
+        "roof",
+        "doors",
+        "windows",
+        "sign",
+        "wear",
+        "landmark"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "buildings_01",
+          "name": "Rathaus",
+          "frames": 1
+        },
+        {
+          "id": "buildings_02",
+          "name": "Taverne",
+          "frames": 1
+        },
+        {
+          "id": "buildings_03",
+          "name": "Gemischtwarenladen",
+          "frames": 1
+        },
+        {
+          "id": "buildings_04",
+          "name": "Markthalle",
+          "frames": 1
+        },
+        {
+          "id": "buildings_05",
+          "name": "Schmiede",
+          "frames": 1
+        },
+        {
+          "id": "buildings_06",
+          "name": "Bäckerei",
+          "frames": 1
+        },
+        {
+          "id": "buildings_07",
+          "name": "Schreinerei",
+          "frames": 1
+        },
+        {
+          "id": "buildings_08",
+          "name": "Schneiderei",
+          "frames": 1
+        },
+        {
+          "id": "buildings_09",
+          "name": "Lagerhaus",
+          "frames": 1
+        },
+        {
+          "id": "buildings_10",
+          "name": "Bürgerhaus1",
+          "frames": 1
+        },
+        {
+          "id": "buildings_11",
+          "name": "Bürgerhaus2",
+          "frames": 1
+        },
+        {
+          "id": "buildings_12",
+          "name": "Bürgerhaus3",
+          "frames": 1
+        },
+        {
+          "id": "buildings_13",
+          "name": "Bürgerhaus4",
+          "frames": 1
+        },
+        {
+          "id": "buildings_14",
+          "name": "Bürgerhaus5",
+          "frames": 1
+        },
+        {
+          "id": "buildings_15",
+          "name": "Kaufbares-Wohnhaus",
+          "frames": 1
+        },
+        {
+          "id": "buildings_16",
+          "name": "Kate1",
+          "frames": 1
+        },
+        {
+          "id": "buildings_17",
+          "name": "Kate2",
+          "frames": 1
+        },
+        {
+          "id": "buildings_18",
+          "name": "Kate3",
+          "frames": 1
+        },
+        {
+          "id": "buildings_19",
+          "name": "Obdach",
+          "frames": 1
+        },
+        {
+          "id": "buildings_20",
+          "name": "Kirche",
+          "frames": 1
+        },
+        {
+          "id": "buildings_21",
+          "name": "Wachhaus",
+          "frames": 1
+        },
+        {
+          "id": "buildings_22",
+          "name": "Gefängnis",
+          "frames": 1
+        },
+        {
+          "id": "buildings_23",
+          "name": "Bauernhof",
+          "frames": 1
+        },
+        {
+          "id": "buildings_24",
+          "name": "Mühle",
+          "frames": 1
+        },
+        {
+          "id": "buildings_25",
+          "name": "Scheune",
+          "frames": 1
+        }
+      ],
+      "path": "res://data/buildings/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "interiors",
+      "priority": 7,
+      "category": "Montage",
+      "size": "variabel",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "15 Vorlagen für 25 Innenräume, Räume sind Instanzen",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "room",
+        "furniture",
+        "storage",
+        "decor",
+        "forge",
+        "bake",
+        "trade"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "interiors_01",
+          "name": "Amt",
+          "frames": 1
+        },
+        {
+          "id": "interiors_02",
+          "name": "Gastraum",
+          "frames": 1
+        },
+        {
+          "id": "interiors_03",
+          "name": "Laden",
+          "frames": 1
+        },
+        {
+          "id": "interiors_04",
+          "name": "Halle",
+          "frames": 1
+        },
+        {
+          "id": "interiors_05",
+          "name": "Werkstatt",
+          "frames": 1
+        },
+        {
+          "id": "interiors_06",
+          "name": "Lager",
+          "frames": 1
+        },
+        {
+          "id": "interiors_07",
+          "name": "Bürgerwohnung",
+          "frames": 1
+        },
+        {
+          "id": "interiors_08",
+          "name": "Kate",
+          "frames": 1
+        },
+        {
+          "id": "interiors_09",
+          "name": "Schlafsaal",
+          "frames": 1
+        },
+        {
+          "id": "interiors_10",
+          "name": "Sakralraum",
+          "frames": 1
+        },
+        {
+          "id": "interiors_11",
+          "name": "Wache",
+          "frames": 1
+        },
+        {
+          "id": "interiors_12",
+          "name": "Kerker",
+          "frames": 1
+        },
+        {
+          "id": "interiors_13",
+          "name": "Hof",
+          "frames": 1
+        },
+        {
+          "id": "interiors_14",
+          "name": "Mühle",
+          "frames": 1
+        },
+        {
+          "id": "interiors_15",
+          "name": "Scheune",
+          "frames": 1
+        }
+      ],
+      "path": "res://data/interiors/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "actions",
+      "priority": 7,
+      "category": "Montage",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Gehen mit fixierten Armen und Last, Essen mit Becher, Arbeit mit Dietrich",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "motion",
+        "held"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "actions_01",
+          "name": "Tragen",
+          "frames": 4
+        },
+        {
+          "id": "actions_02",
+          "name": "Trinken",
+          "frames": 3
+        },
+        {
+          "id": "actions_03",
+          "name": "Knacken",
+          "frames": 4
+        }
+      ],
+      "path": "res://data/actions/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "people",
+      "priority": 7,
+      "category": "Montage",
+      "size": "32x40",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "41 Erscheinungsprofile mit Ankern",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "body",
+        "hair",
+        "clothes",
+        "uniform",
+        "motion"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "people_01",
+          "name": "Spieler",
+          "frames": 1
+        },
+        {
+          "id": "people_02",
+          "name": "Kern1",
+          "frames": 1
+        },
+        {
+          "id": "people_03",
+          "name": "Kern2",
+          "frames": 1
+        },
+        {
+          "id": "people_04",
+          "name": "Kern3",
+          "frames": 1
+        },
+        {
+          "id": "people_05",
+          "name": "Kern4",
+          "frames": 1
+        },
+        {
+          "id": "people_06",
+          "name": "Kern5",
+          "frames": 1
+        },
+        {
+          "id": "people_07",
+          "name": "Kern6",
+          "frames": 1
+        },
+        {
+          "id": "people_08",
+          "name": "Kern7",
+          "frames": 1
+        },
+        {
+          "id": "people_09",
+          "name": "Kern8",
+          "frames": 1
+        },
+        {
+          "id": "people_10",
+          "name": "Kern9",
+          "frames": 1
+        },
+        {
+          "id": "people_11",
+          "name": "Kern10",
+          "frames": 1
+        },
+        {
+          "id": "people_12",
+          "name": "Regel1",
+          "frames": 1
+        },
+        {
+          "id": "people_13",
+          "name": "Regel2",
+          "frames": 1
+        },
+        {
+          "id": "people_14",
+          "name": "Regel3",
+          "frames": 1
+        },
+        {
+          "id": "people_15",
+          "name": "Regel4",
+          "frames": 1
+        },
+        {
+          "id": "people_16",
+          "name": "Regel5",
+          "frames": 1
+        },
+        {
+          "id": "people_17",
+          "name": "Regel6",
+          "frames": 1
+        },
+        {
+          "id": "people_18",
+          "name": "Regel7",
+          "frames": 1
+        },
+        {
+          "id": "people_19",
+          "name": "Regel8",
+          "frames": 1
+        },
+        {
+          "id": "people_20",
+          "name": "Regel9",
+          "frames": 1
+        },
+        {
+          "id": "people_21",
+          "name": "Regel10",
+          "frames": 1
+        },
+        {
+          "id": "people_22",
+          "name": "Regel11",
+          "frames": 1
+        },
+        {
+          "id": "people_23",
+          "name": "Regel12",
+          "frames": 1
+        },
+        {
+          "id": "people_24",
+          "name": "Regel13",
+          "frames": 1
+        },
+        {
+          "id": "people_25",
+          "name": "Regel14",
+          "frames": 1
+        },
+        {
+          "id": "people_26",
+          "name": "Regel15",
+          "frames": 1
+        },
+        {
+          "id": "people_27",
+          "name": "Regel16",
+          "frames": 1
+        },
+        {
+          "id": "people_28",
+          "name": "Regel17",
+          "frames": 1
+        },
+        {
+          "id": "people_29",
+          "name": "Regel18",
+          "frames": 1
+        },
+        {
+          "id": "people_30",
+          "name": "Regel19",
+          "frames": 1
+        },
+        {
+          "id": "people_31",
+          "name": "Regel20",
+          "frames": 1
+        },
+        {
+          "id": "people_32",
+          "name": "Einfach1",
+          "frames": 1
+        },
+        {
+          "id": "people_33",
+          "name": "Einfach2",
+          "frames": 1
+        },
+        {
+          "id": "people_34",
+          "name": "Einfach3",
+          "frames": 1
+        },
+        {
+          "id": "people_35",
+          "name": "Einfach4",
+          "frames": 1
+        },
+        {
+          "id": "people_36",
+          "name": "Einfach5",
+          "frames": 1
+        },
+        {
+          "id": "people_37",
+          "name": "Einfach6",
+          "frames": 1
+        },
+        {
+          "id": "people_38",
+          "name": "Einfach7",
+          "frames": 1
+        },
+        {
+          "id": "people_39",
+          "name": "Einfach8",
+          "frames": 1
+        },
+        {
+          "id": "people_40",
+          "name": "Einfach9",
+          "frames": 1
+        },
+        {
+          "id": "people_41",
+          "name": "Einfach10",
+          "frames": 1
+        }
+      ],
+      "path": "res://data/people/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "views",
+      "priority": 7,
+      "category": "Montage",
+      "size": "adaptiv",
+      "view": "Frontal",
+      "usage": "Deutsche responsive Oberflächen",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "widgets",
+        "screen",
+        "status",
+        "skill"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "views_01",
+          "name": "HUD",
+          "frames": 1
+        },
+        {
+          "id": "views_02",
+          "name": "Inventar",
+          "frames": 1
+        },
+        {
+          "id": "views_03",
+          "name": "Fähigkeiten",
+          "frames": 1
+        },
+        {
+          "id": "views_04",
+          "name": "Charakter",
+          "frames": 1
+        },
+        {
+          "id": "views_05",
+          "name": "Handel",
+          "frames": 1
+        },
+        {
+          "id": "views_06",
+          "name": "Dialog",
+          "frames": 1
+        },
+        {
+          "id": "views_07",
+          "name": "Auftrag",
+          "frames": 1
+        },
+        {
+          "id": "views_08",
+          "name": "Karte",
+          "frames": 1
+        },
+        {
+          "id": "views_09",
+          "name": "Hauptmenü",
+          "frames": 1
+        },
+        {
+          "id": "views_10",
+          "name": "Pause",
+          "frames": 1
+        },
+        {
+          "id": "views_11",
+          "name": "Speichern",
+          "frames": 1
+        },
+        {
+          "id": "views_12",
+          "name": "Laden",
+          "frames": 1
+        },
+        {
+          "id": "views_13",
+          "name": "Einstellungen",
+          "frames": 1
+        },
+        {
+          "id": "views_14",
+          "name": "Wohnen",
+          "frames": 1
+        },
+        {
+          "id": "views_15",
+          "name": "Arbeit",
+          "frames": 1
+        },
+        {
+          "id": "views_16",
+          "name": "Schloss",
+          "frames": 1
+        },
+        {
+          "id": "views_17",
+          "name": "Hilfe",
+          "frames": 1
+        },
+        {
+          "id": "views_18",
+          "name": "Strafbescheid",
+          "frames": 1
+        }
+      ],
+      "path": "res://data/views/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "town",
+      "priority": 7,
+      "category": "Montage",
+      "size": "variabel",
+      "view": "Top-down, Fassade sichtbar",
+      "usage": "Tore und Standvorlage",
+      "method": "Montage aus Referenzen",
+      "depends": [
+        "wall",
+        "street"
+      ],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "town_01",
+          "name": "Westtor",
+          "frames": 1
+        },
+        {
+          "id": "town_02",
+          "name": "Osttor",
+          "frames": 1
+        },
+        {
+          "id": "town_03",
+          "name": "Marktstand",
+          "frames": 1
+        }
+      ],
+      "path": "res://data/town/{id}.tres",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "Eigenproduktion LOWBORN, keine externen Vorlagen"
+    },
+    {
+      "id": "audio",
+      "priority": 8,
+      "category": "Audio",
+      "size": "n/a",
+      "view": "Audio",
+      "usage": "Später separat aufnehmen oder lizenzieren, keine Pixelgrafiken",
+      "method": "Audio separat",
+      "depends": [],
+      "variantsPerSource": 0,
+      "variantRule": "0",
+      "items": [
+        {
+          "id": "audio_01",
+          "name": "Titel",
+          "frames": 1
+        },
+        {
+          "id": "audio_02",
+          "name": "Stadttag",
+          "frames": 1
+        },
+        {
+          "id": "audio_03",
+          "name": "Stadtnacht",
+          "frames": 1
+        },
+        {
+          "id": "audio_04",
+          "name": "Umland",
+          "frames": 1
+        },
+        {
+          "id": "audio_05",
+          "name": "Taverne",
+          "frames": 1
+        },
+        {
+          "id": "audio_06",
+          "name": "Werkstatt",
+          "frames": 1
+        },
+        {
+          "id": "audio_07",
+          "name": "Markt",
+          "frames": 1
+        },
+        {
+          "id": "audio_08",
+          "name": "Vogel",
+          "frames": 1
+        },
+        {
+          "id": "audio_09",
+          "name": "Wind",
+          "frames": 1
+        },
+        {
+          "id": "audio_10",
+          "name": "Schritt-Erde",
+          "frames": 1
+        },
+        {
+          "id": "audio_11",
+          "name": "Schritt-Stein",
+          "frames": 1
+        },
+        {
+          "id": "audio_12",
+          "name": "Schritt-Holz",
+          "frames": 1
+        },
+        {
+          "id": "audio_13",
+          "name": "Tür",
+          "frames": 1
+        },
+        {
+          "id": "audio_14",
+          "name": "Riegel",
+          "frames": 1
+        },
+        {
+          "id": "audio_15",
+          "name": "Truhe",
+          "frames": 1
+        },
+        {
+          "id": "audio_16",
+          "name": "Hammer",
+          "frames": 1
+        },
+        {
+          "id": "audio_17",
+          "name": "Ofen",
+          "frames": 1
+        },
+        {
+          "id": "audio_18",
+          "name": "Wasser",
+          "frames": 1
+        },
+        {
+          "id": "audio_19",
+          "name": "Münze",
+          "frames": 1
+        },
+        {
+          "id": "audio_20",
+          "name": "Kauf",
+          "frames": 1
+        },
+        {
+          "id": "audio_21",
+          "name": "Inventar",
+          "frames": 1
+        },
+        {
+          "id": "audio_22",
+          "name": "Fokus",
+          "frames": 1
+        },
+        {
+          "id": "audio_23",
+          "name": "Bestätigen",
+          "frames": 1
+        },
+        {
+          "id": "audio_24",
+          "name": "Abbruch",
+          "frames": 1
+        },
+        {
+          "id": "audio_25",
+          "name": "Warnung",
+          "frames": 1
+        },
+        {
+          "id": "audio_26",
+          "name": "Essen",
+          "frames": 1
+        },
+        {
+          "id": "audio_27",
+          "name": "Trinken",
+          "frames": 1
+        },
+        {
+          "id": "audio_28",
+          "name": "Schlaf",
+          "frames": 1
+        },
+        {
+          "id": "audio_29",
+          "name": "Glocke",
+          "frames": 1
+        },
+        {
+          "id": "audio_30",
+          "name": "Tor",
+          "frames": 1
+        }
+      ],
+      "path": "res://audio/{id}.ogg",
+      "status": "geplant",
+      "qa": "offen",
+      "origin": "offen, Lizenz vor Import prüfen"
+    }
+  ],
+  "motion": {
+    "order": [
+      "S",
+      "O",
+      "N",
+      "W"
+    ],
+    "directions": "S, N und O individuell. W über Spiegelung mit korrigierter Handposition. Schlafen und Bewusstlos je eine Ansicht. 8 Bewegungsrichtungen über 4 Ansichten.",
+    "anchors": [
+      "Fuß",
+      "Schulter",
+      "Hand",
+      "Kopf",
+      "Last"
+    ],
+    "frames": "Bilder je Richtung. Spiegelung und Laufzeitanimation sind keine eigenen Dateien.",
+    "reuse": "Heben auch für Ablegen, Interagieren für Türen und Einkauf, Arbeiten für Fegen und Kneten. Schmied braucht eigenen Schlagbogen, Backen einen Schub mit Schieber."
+  },
+  "variants": "Index 0 Original, danach 1..variantsPerSource. ID = item.id + _v + Index. Kantenmasken 0..15 mit N/O/S/W = 1/2/4/8. Keine kartesischen Produkte.",
+  "deferred": [
+    "Wetter",
+    "Jahreszeiten",
+    "Gilden",
+    "Unternehmen",
+    "Kampf",
+    "Hygiene",
+    "Familie",
+    "weitere Städte",
+    "Schmuggel",
+    "freie Einrichtung"
+  ],
+  "test": [
+    {
+      "id": "a01_traveller",
+      "related": "people_01",
+      "path": "res://assets/a01/traveller.png",
+      "source": "art/a01/traveller.openpixel",
+      "width": 24,
+      "height": 32,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_smith",
+      "related": "people_02",
+      "path": "res://assets/a01/smith.png",
+      "source": "art/a01/smith.openpixel",
+      "width": 24,
+      "height": 32,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_walk",
+      "related": "motion_02",
+      "path": "res://assets/a01/walk.png",
+      "source": "art/a01/walk.openpixel",
+      "width": 24,
+      "height": 32,
+      "frames": 16,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_house",
+      "related": "buildings_10",
+      "path": "res://assets/a01/house.png",
+      "source": "art/a01/house.openpixel",
+      "width": 128,
+      "height": 128,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_oak",
+      "related": "wood_01",
+      "path": "res://assets/a01/oak.png",
+      "source": "art/a01/oak.openpixel",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_well",
+      "related": "street_01",
+      "path": "res://assets/a01/well.png",
+      "source": "art/a01/well.openpixel",
+      "width": 48,
+      "height": 52,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_chest",
+      "related": "storage_01",
+      "path": "res://assets/a01/chest.png",
+      "source": "art/a01/chest.openpixel",
+      "width": 24,
+      "height": 20,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    },
+    {
+      "id": "a01_bread",
+      "related": "food_01",
+      "path": "res://assets/a01/bread.png",
+      "source": "art/a01/bread.openpixel",
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "status": "exportiert",
+      "qa": "Pixelvergleich und Godot-Import bestanden, visuell geprüft. Konturhinweise offen, keine Stilabnahme."
+    }
+  ],
+  "testScene": {
+    "path": "res://scenes/a01.tscn",
+    "background": "res://assets/a01/courtyard_test.png",
+    "usage": "Zusätzliche Kulisse nur für A01, kein neues MVP-Asset",
+    "source": "art/a01/courtyard_test.openpixel",
+    "preview": "art/a01/LOWBORN_A01.gif"
+  }
+}

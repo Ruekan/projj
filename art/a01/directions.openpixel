@@ -1,0 +1,107 @@
+{
+  "cels" : [
+    {
+      "data" : "7Ze9juMwDISh5gDKgRuLbuXAavn+r3ckZWdziTkOsMUtFiYCN\/kyHJL6cUSuuOK3xrSH\/H9mmpLFhLjpNQQwu5wAJtTZf\/9saHpn3kMi5klOIgbqJLI485OeImI6+KUmb8yryqFOyjmf+dk0xoeUvDObny81eWX+ETlknBo1Ep771sS9lXLIuEBCOi8yx2u6+9lCjqNXPfpTAuQ5JIJIJUZ\/xkwpYyn6pFinZ3PjEhGkCq6TkM6jeAmRmQubTgF16XcKjN\/VsbpGJ0qci2dmZQojP0as64pSlTm5H4Z+VMRyFZSLrTJPJzFTuLW1ID\/cu1jSCpKtrbGpgXWoq+vPjUjTxZCm6dtCQqRXxQn6cREwU+sf0WA7B6UzQ7NGXJaOoY9d\/QCdrhIvsWRDKEP2BVIKbBAEWlM\/Q+bS95gE2C4TAtaVWmtmizM\/ANApMOfuB2B73SGgLqgutWqLUPk1nRhmtq1lCO6Py6icBICOkxb1w3mI\/aS6mEyt8ULVVWFLg7dFJBGnmTSWSClZe6oNjXMFMstyv9+XJa6Le+nzmZ1NKNap1dqjliqB8vvyQfPyI8rbc3LYlVPH+tEHIT9ue0EdLHM\/57VHiHKZyiGhoyA9M3XbAzu+v8iOKoDouWMXJSV0iLsIvuLMzs0NxWVZHrcNjt60vdug9w2XcCQc\/Lq2ZP1JLby\/PJXWZVALhYjsjM9E6PDVjynFkLVn90Mho9G6H2TH\/WBD7qeBq0lf1uim4yLvo4QMWVHuWyLGL0F\/RIz9nlwqg1xZ81hGzFjtus4Qo9eykUBHBboSYPxyH4aMmD0V9Owa9oB9dqEBvIjTzTSAzJZsyGgWGzNgPz5UY1CuLgSQRzJg58n0d3Ntf4gA8hnUEch8lEvwH5DPofQpI1dcccUVPyT+Ag==",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    },
+    {
+      "data" : "7ZfBbuMwDEShywKSjVwi+ioH9pX\/\/3s7pOxstg0nRnMIUJhojQB5HY5ImnZVzzjjt8Z1D\/08c\/0a+knm+iz0s0yyeMHcufSuTvof029M2oh\/nH5jXOjyKKU\/1OnQ5W5Iv8Y1ZYu0y4V937jnKsd1HmWez3SqtdSKK8Q0CqQopVg6DZGDOhlCVGeSKqZTYyjhOwCXd3XMz8WJGueSSQRMFeZHlmV5kapOyf0I9QMRSEllucROxusj67o4o4TpVeSm4XdZ19hPn4w\/ow+jhlC1MSxjJkg\/lSTqJ4\/FlEImoXg5Dzas+ESyTQhSH+jU3nb4IToATCm0nNCHWoeCo+ETK5CPWCU68DMU7ynz457jEvo+aK0VEV8MGmDuR4gf9ECkdD9EZy9iCGCYc5tbQ4lYO5p4VKJjt5Yhdo8xPxYtBNDMPMOPlCFOl9rsKi1uBKbLBsMNsbu5+cnmSClZeZq1Skoj55rn2+02z\/G5pB992uZDA6xtQrFOa1YeWGq5kTq\/mh+xb2UrT301P6yAsDMjzFFMue25sbU69T2PGjHKZZqEBFqRsTBxsxM7fn\/ZgsoEwX1lj\/ac2BJ3Eb7Czc7ohuJjWR63zVaU7Yv+zqER4xL9tUQjZFmT1Set4X72VDiXQWsohOdJ9l+2fPFjSjFk5dn95JBBrN0Ps+N+uCH3s5LVi\/ejPKJd2euoIZPtUO5bI8YegtkvEWN\/n12qkFwFeSwjZ+zsmDPG4LFsJNGBQFcijD\/cB7\/GubZU1LNr2IXW2YWGEj\/i8mgaRGZLNhTWi40ZuB9vqjEsVxciyD0ZsfNg+t1c+78qqu9BHaHMoVy+7jhxDEpHGT3jjDPOOONp\/AU=",
+      "encoding" : "zlib-base64",
+      "frame" : 1,
+      "layer" : 0
+    },
+    {
+      "data" : "7Ze9juMwDITB5gDJgZsV08oLu+X7v94NKefnAnMSYIs7HEw4bvJlOCJpyTE744z\/Nb5uYX+fuX8vHsfc12vYEXMTYMw7ncdXInc9y5hc6U+BlPlEZw8pCEkZeYpjJgQK9\/OqwvzUWnM\/Mr9I2QHzUEhyPWvMh7kefc8y7cxY\/K0EdsjMCKFz+CJzONPyHJZErH0eFbCMCT9cSAokZI67ZUhruARX7ucpmaVIa3PoFAZ5hJalyFWbuk4j9WkyByA\/0wk\/IGYIWkboVRVM07zM67q2CGJZ2lXCj1I\/QweCx5CnUvWVkWSybSuQYCxB4BhupL2pj68bUuu2JX6QCtP16+Ijn88YomEKL4VYHqtSoX7KBc9EiwfMjgGPyZ+ctIY+G4jRMEsIGB5th5+VDKKHqyWIqHdrqlgaKpVma3udcz\/+rU41esr86M22HQOwqr33qpoX8W6I+EH9VOvww3SU2on6lL70jhK9wZT6UZVwrGMvswRruxD1s8CP1ilPJ31xkd7zRuDHPhZhKLcNpe5KS88Nld69VVo7WdeyfH9\/L0tn+48nuiof+74LMcNeHljqpTc6P03ZwmPe9\/LQflHD4RgXbnBE2uG2l878XMc+jxoxKmS6ki1qKdgt8bATO7HP+wZVCILnyo+nkp9NgEKEb+Fu5xKGyHAgT9gmW4vs7zbsvSUkAkk7uq6beH1kS\/fnSIV1ObSlQqXUEh92DuJypRzy8tz8lJRBbMMPsxN+uKHws5GtF69s5YJ2laijpUzxRYVvyxg\/BEvcMsZ\/X0KqklwVeTwjZ3ztmDPG4Fh2kuhAYCgRJg73aaqMuaWinkPDb7TOITTlL+J4JXENIrMnmyrrxc5M3E801RmWawgR5J6M2Hky\/dNc+x8ignwGDYQyH+Uy\/kfmc0g+ZeyMM8444x+J3w==",
+      "encoding" : "zlib-base64",
+      "frame" : 2,
+      "layer" : 0
+    },
+    {
+      "data" : "7ZfNjtswDIShSwHKRi8RfZUC+6r3f70OKWd\/WnPiNoctFiayRoB8OxyREpX0fsUV3zVuj+hfz9x+j\/6VzO0o+n\/BJAvGpHfiBZ1PKofMANI72P9k3oQeUv0fdT6rHHXsQQgi3eK+OyDpWOW8zkeZwz2dpBS8Uik5pR4FEv0c+XpEnNXZpXqILFrUdApJhs8AyKs65kecKHEuXVTBFGV+dF3XJ6nKktyPUj8QgZQWlkttZbw+um2rM50wo4rcNPyu2xb7QQVzzj9m22Wxn1RsG+ZZCDJWpYn6kTmbUsgkFE9kgiXBO5JtQZD6QKeMtsMP0QFgSqHlhD6UMmUsDe9YgXyLFaIDP1P2njI\/7jkuoc+DWmtW9cHQA8z9KPGDHqjm4YfoPIoYAtjMUlutKBFrR1WPQnTsaBliZ4z5saghgGZKgx\/NU5wu1eYqNW4EdpdtDDfETnP1lbVIKVl5qrVKcyXrau1+v7cWr0vH0pd9f\/QAq7tQrFOrlQeWqlRS52f7R+1T3ctTnu0fVkDYaQhzFFNuu1U2Vpcx51EjRrlM1ZBAKwQDE4ed2PHzZQNKCIJz5Rd8YkPcRfgINzuzG4qX5V8kzDYbUTYvfMzHjEs4EnZ0Xbdk9UlbOJ89FdZl0BYK4T4R\/2PDFy9TiiErz8OPhAxiG36YHffDDbmfjYzehBXNaJd4HXvIiC3KffeIsUtQ\/BEx9v\/iUpnkyshjGTlja8c+YwyuZSOJDgSGEmH8cp\/8GefaU1HPrmEPWmcXmnJ8xclsGkRmTzZl1oudmbgfb6oxLNcQIshbMmLng+lXc+2\/QQhyDhoIZU7l6vSHzF9A6SzTr7jiiiuuOIxf",
+      "encoding" : "zlib-base64",
+      "frame" : 3,
+      "layer" : 0
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    },
+    {
+      "duration" : 140
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    }
+  ],
+  "name" : "LOWBORN directions",
+  "palette" : [
+    "transparent",
+    "#271d2d",
+    "#99432d",
+    "#642d29",
+    "#ce6f31",
+    "#efa644",
+    "#ffdb77",
+    "#fff1ad",
+    "#35263b",
+    "#60383a",
+    "#915035",
+    "#bb7541",
+    "#f4bd70",
+    "#303042",
+    "#555064",
+    "#777383",
+    "#a39e99",
+    "#d6cbb0",
+    "#f4e3ba",
+    "#15343a",
+    "#245156",
+    "#327575",
+    "#56a48d",
+    "#89ceb0",
+    "#1b353e",
+    "#295043",
+    "#447244",
+    "#739940",
+    "#a6bd4b",
+    "#d1d75d",
+    "#482536",
+    "#76313a",
+    "#aa3930",
+    "#d95232",
+    "#ff8950",
+    "#c77a59",
+    "#ffb676",
+    "#ffdc9b",
+    "#716156",
+    "#a68666",
+    "#d6ac79",
+    "#efd595",
+    "#424153",
+    "#98402d",
+    "#596c41",
+    "#426373",
+    "#759397",
+    "#acd5c5"
+  ],
+  "size" : [
+    144,
+    44,
+    1
+  ],
+  "version" : 1
+}

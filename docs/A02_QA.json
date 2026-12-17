@@ -1,0 +1,59 @@
+{
+  "phase": "A02",
+  "date": "2026-12-17",
+  "status": "Stilrichtung gewählt, Kombination technisch und visuell geprüft, persönliche Sichtung der Umsetzung offen",
+  "selected": "schieferlicht",
+  "reference": {
+    "basis": "Schiefergasse mit Lichtstimmung der Abendwacht",
+    "file": "art/a02/LOWBORN_A02_Schieferlicht.gif",
+    "test": "python tools/check_a01.py --a02 in einer isolierten Projektkopie, A01 und A02 fehlerfrei. MCP-Test der ursprünglichen Studie separat.",
+    "render": "Startansicht in Godot 4.8 ohne Stilargument. Alle 90 Zeitpunkte des GIFs mit dem nativen Render abgeglichen. Stand und Profil visuell geprüft.",
+    "legContrast": "Mittlere absolute Differenz der sRGB-Helligkeit zum unbedeckten Pflaster an den geänderten Wickelpixeln, gleich gewichtet über 72 Bewegungszeitpunkte. A 46, Schieferlicht 78 auf der Skala 0 bis 255. Gilt nur für diesen Weg."
+  },
+  "command": "python tools/check_a01.py --a02 --mcp",
+  "exitCode": 0,
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "a01Errors": 0,
+  "a02Errors": 0,
+  "checks": [
+    "A00-Katalog und A01-Regression",
+    "Import der sechs PNGs",
+    "Abmessungen, Deckkraft der Höfe, Zellränder und sechs unterschiedliche Laufbilder je Richtung",
+    "90 Zeitpunkte, Automatik, manuelle Wahl, Pause, Fortsetzung und Neustart",
+    "MCP im Editor mit A01, project_get_settings und scene_get_tree"
+  ],
+  "openPixel": {
+    "version": "2.1.0",
+    "models": 8,
+    "layersComparedWithSource": 16,
+    "pixelDifferences": 0,
+    "review": "Die getrennten Figuren entsprechen 26 Posen je Bogen. Ähnliche Farbtöne und dickere Ecken an Mauerwerk und Balken wurden visuell geprüft und beibehalten."
+  },
+  "captures": {
+    "renderer": "ANGLE",
+    "size": [
+      248,
+      168
+    ],
+    "styles": [
+      "schiefer",
+      "apfelhof",
+      "abendwacht"
+    ],
+    "fps": 20,
+    "framesPerStyle": 90,
+    "seconds": 4.5,
+    "decodedGifMatches": "Alle drei Einzel-GIFs und das Vergleichs-GIF auf dem nativen Pixelraster mit jeweils 90 Zeitschritten abgeglichen.",
+    "visualReview": "Stand, Profil, Figurenbögen und Vergleich am Weg geprüft. Mantelrand in C korrigiert, anschließend neu gerendert und getestet."
+  },
+  "warnings": [
+    "Godot 4.8 liegt über der vom Add-on getesteten Version 4.7.",
+    "Editor-Plugin 1.0.0 und MCP-Server 1.1.2 melden einen Versionsunterschied."
+  ],
+  "excluded": [
+    "Stilabnahme",
+    "Dynamischer Tageswechsel",
+    "Gameplay",
+    "Serienproduktion"
+  ]
+}

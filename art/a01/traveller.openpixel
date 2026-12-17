@@ -1,0 +1,80 @@
+{
+  "cels" : [
+    {
+      "data" : "rZLNCgMhDITXSyHRY+I1Qnz\/Z+xE2q2GXgodlkW+GRP\/ruufKqHrO4aR7UKh8rY3Q4RF8KezXOkqGlwS164KKpq4qMaMlEczZn601XzD7k5UYRFGH6PM6SKVUQijjcfqzYxV1z5ujqZkwwxTovXNe+80wJUrlrXnUSZKKNueV7OIwzIy2RoHHlA4x8YG+YT8xFgpcFvGEXefJfJl7vtd8TengzM1lCHgxJmAmfAdfB1mXf\/z4lvAmnCcKFco4bix11O5svLT+VFP",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    }
+  ],
+  "name" : "LOWBORN traveller",
+  "palette" : [
+    "transparent",
+    "#271d2d",
+    "#99432d",
+    "#642d29",
+    "#ce6f31",
+    "#efa644",
+    "#ffdb77",
+    "#fff1ad",
+    "#35263b",
+    "#60383a",
+    "#915035",
+    "#bb7541",
+    "#f4bd70",
+    "#303042",
+    "#555064",
+    "#777383",
+    "#a39e99",
+    "#d6cbb0",
+    "#f4e3ba",
+    "#15343a",
+    "#245156",
+    "#327575",
+    "#56a48d",
+    "#89ceb0",
+    "#1b353e",
+    "#295043",
+    "#447244",
+    "#739940",
+    "#a6bd4b",
+    "#d1d75d",
+    "#482536",
+    "#76313a",
+    "#aa3930",
+    "#d95232",
+    "#ff8950",
+    "#c77a59",
+    "#ffb676",
+    "#ffdc9b",
+    "#716156",
+    "#a68666",
+    "#d6ac79",
+    "#efd595",
+    "#424153",
+    "#98402d",
+    "#596c41",
+    "#426373",
+    "#759397",
+    "#acd5c5"
+  ],
+  "size" : [
+    24,
+    32,
+    1
+  ],
+  "version" : 1
+}

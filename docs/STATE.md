@@ -1,0 +1,7 @@
+# LOWBORN · 17.12.2026
+A00 validiert. A01 technisch und visuell geprüft. A02 Stilrichtung gewählt. Gewählt wurde A als Grundlage und die Lichtstimmung aus C. Kombination unter dem Arbeitsnamen Schieferlicht umgesetzt, getestet und visuell geprüft. Referenz art/a02/LOWBORN_A02_Schieferlicht.gif. Persönliche Sichtung der Kombination steht aus. Keine Freigabe für A03, Serienproduktion oder Gameplay.
+- Godot 4.8, Projekt lowborn/project.godot. F5 startet A02 in Schieferlicht. 1/2/3 zeigen die Entwürfe, 4 die Kombination. Pfeile wechseln, Leertaste pausiert, R startet den Vergleich alle 4,5 s. A01 bleibt über scenes/a01.tscn und F6 verfügbar. Noch keine Spielersteuerung.
+- assets/catalog.json bleibt maßgeblich. Originale in art/a01/ und art/a02/, Exporte in lowborn/assets/ je Phase. A02 sind Vergleichsentwürfe, keine zusätzlichen Katalogmotive.
+- Godot MCP im Projekt über node tools/godot_mcp.cjs verwenden. Der Aufruf wählt lowborn automatisch. Live-Lesen und Schreiben in einer isolierten Kopie geprüft. Die direkte Chat-Brücke sucht eine Ebene zu hoch. Globale Konfiguration für andere Spiele erhalten.
+- python tools/check_a01.py --a02 --mcp prüft Katalog, Import, beide Animationstests und die lokale MCP-Brücke. Erfolgreich mit Versionswarnungen. Siehe ENVIRONMENT.md und A02_QA.json.
+- Git lokal auf main initialisiert, kein Commit oder Push. Windows-Zugriff funktioniert wieder. Offene Grafikpunkte in ART_DIRECTION.md.

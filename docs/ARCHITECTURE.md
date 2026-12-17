@@ -1,0 +1,6 @@
+# Zielbild, noch kein Gameplay
+Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.
+- TimeSystem liefert geordnete Ereignisse auch bei Zeitsprüngen. ScheduleSystem wählt Ziele aus Regeln und Prioritäten. TileMapLayer, AStarGrid2D, Eingangsanker und getrennte Innenräume.
+- InteractionSystem prüft Akteur, Ziel, Besitz, Eingaben, Dauer und Kosten. Abbruch gibt Reservierungen frei. Abschluss verbucht Effekte genau einmal. InventorySystem schützt Kapazität und Stapel. EconomySystem übernimmt Bestände, Preise und Geldflüsse.
+- JobSystem und SkillSystem vergeben Erfahrung, NeedsSystem steuert Verbrauch und Erholung. PropertySystem prüft Miete, Zutritt und Möbelplätze. CrimeSystem erzeugt Beobachtungen. JusticeSystem verarbeitet belastbare Berichte. RelationshipSystem hält persönliche Werte unabhängig vom Stadtruf.
+- SaveSystem mit Versionsnummer, Migrationen, temporärer Datei und Sicherung. Zustand einschließlich Uhr, geplanter Ereignisse und Zufallszustand speichern. Tests über deterministische Schritte, Integrationsfälle, Langzeitläufe und Save-Roundtrip.

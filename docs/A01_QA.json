@@ -1,0 +1,79 @@
+{
+  "results": {
+    "traveller": {
+      "w": 24,
+      "h": 32,
+      "clear": 421,
+      "issues": 0
+    },
+    "smith": {
+      "w": 24,
+      "h": 32,
+      "clear": 366,
+      "issues": 0
+    },
+    "walk": {
+      "w": 384,
+      "h": 32,
+      "clear": 7030,
+      "issues": 0
+    },
+    "house": {
+      "w": 128,
+      "h": 128,
+      "clear": 4735,
+      "issues": 0
+    },
+    "oak": {
+      "w": 72,
+      "h": 88,
+      "clear": 2994,
+      "issues": 0
+    },
+    "well": {
+      "w": 48,
+      "h": 52,
+      "clear": 763,
+      "issues": 0
+    },
+    "chest": {
+      "w": 24,
+      "h": 20,
+      "clear": 128,
+      "issues": 0
+    },
+    "bread": {
+      "w": 16,
+      "h": 16,
+      "clear": 134,
+      "issues": 0
+    }
+  },
+  "comparison": "Originalexporte aus OpenPixel gegen die acht PNGs. clear = transparente Pixel, issues = Abweichungen.",
+  "walkDistinct": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "godot": {
+    "version": "4.8.stable.official.6b1d9928d",
+    "import": "OK",
+    "headless": "OK",
+    "loop_s": 4.2,
+    "renderedFrames": 105,
+    "fps": 25,
+    "graphicDriver": "OpenGL ANGLE",
+    "previewScale": 4
+  },
+  "mcp": {
+    "client": "lokaler SDK-Test, temporäres Profil",
+    "plugin": "1.0.0",
+    "bridge": "1.1.2",
+    "passed": [
+      "project_get_settings",
+      "scene_get_tree"
+    ],
+    "directChat": "keine bestätigte Verbindung"
+  }
+}

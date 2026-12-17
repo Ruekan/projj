@@ -1,0 +1,80 @@
+{
+  "cels" : [
+    {
+      "data" : "7ZhdstsgDIXNm5NswEiw\/20WHUkI3Dg3sTOddqaauQE7+OPoB3DusvxTlsSWy5Ye99u6CugSLj2ck1qbVN7yiSW1x\/1+ExB0JWuW9039WR\/OkbZdupPvm4BuggnObf0co6Exzm113ucYgORxRPqmtp7KGaI8cc5mXkAD53QBOcdAFzm3yxwBBefSuvguB6ALbiUpIuOc30BQ0lbRgK3nQF\/kfAvzF3EM06v5POc+cc7L+QZHMMa55NaXOMn31Pu9u3Vuc77\/xjl5WDSCfm5h6ydrFasc9fd4bFtuRmLOehOVUoZ1IcFh7qjlFQCWw1zBVppxFg4b65gUgDb3DMq15lJED\/GgSW05wjSQfXQ9lLdaRRaJrtl2qDR9Sb3TEOhsIqdufnOy9INb7enmiIFybt32xxjiLG2OQH1KCU6D4ULcIuWAqndx\/ZwDlo3f8IeLDelvAWKdiKSj0w2cpBUn05ALMv+6m8hXZX3eYNKZMRsGyBiVvAumhEYGFIFBIWWPWRo5Oow5hNOeA63EvZc9K2nEFJSttOB177WJx7WRK8MHKEENKGo2OEYSPBpMx+U50im+MZMkm5zCcFO9blarfKmTzhWUyGoDUtCTwSbG5JCqJRskA2Iy4+j05GEBttauf3CGXJh0ZAgEuVvNjz5UZqk1ckO\/WWEHIsaR94SAWKIaQ3zXwg3jSDshOm066coWsjhH6rQSe8po72f0ci8m1m1yzFbWUQ1Sa8DajYFj5JzjcQk0VmDn4GEwxDOotoetAgD09MRn2ygHv8DRci7qfCFtq7CpWIY0g9lNuyPH6qsojIr2cMM8pB5l6qtF24kTRVhlUg0Q3PD7VHuPdWG5sjFdFJnBgocwrxGI4Li\/923YNciNnaEpK+6VeaZfB0fuPMOYG8Ws6uZXPOm65qv1BcT0AsNAIFcWKZ7KslNnr\/ZuSW07BSlD8iOCkn+LUov4dFakAWRiFADvEHJMYBMJS7eV+cwJSeyBqUbzMGEO6gUlk2gN7Q54OfI7pofZSaw7oKggFDv75rZ\/TzBRI6EGyOvGyqnttbpZTmkfQHniDHoQ7M7hNmB34uw4AfKP0klYWqIst3VOvsCe69FTpnTTuFpLXsQgWMIOAqQla5UyHGiQ0zmymO1OOsBoMZbe6xCTkf2KUU4HHCs1Gg+0gWRLE5VcylGgE431X2IXcwxI7K9SuHyeL\/dGGMiWA6yGdfMK0MHr7xAgRhnaOWWKeH5XffFiP78vGEAbnAABke8PMbbMOgeLwU5O5klOeokBKgRV1FKxSMUruHj086+VNCUcZU3YOtLBb4Ejk6Gd0\/YKj\/67z4\/mIGVI0Z38b0saMQI6h\/EdEvZJUJ7aZ3H9b3\/AfgE=",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    }
+  ],
+  "name" : "LOWBORN oak",
+  "palette" : [
+    "transparent",
+    "#271d2d",
+    "#99432d",
+    "#642d29",
+    "#ce6f31",
+    "#efa644",
+    "#ffdb77",
+    "#fff1ad",
+    "#35263b",
+    "#60383a",
+    "#915035",
+    "#bb7541",
+    "#f4bd70",
+    "#303042",
+    "#555064",
+    "#777383",
+    "#a39e99",
+    "#d6cbb0",
+    "#f4e3ba",
+    "#15343a",
+    "#245156",
+    "#327575",
+    "#56a48d",
+    "#89ceb0",
+    "#1b353e",
+    "#295043",
+    "#447244",
+    "#739940",
+    "#a6bd4b",
+    "#d1d75d",
+    "#482536",
+    "#76313a",
+    "#aa3930",
+    "#d95232",
+    "#ff8950",
+    "#c77a59",
+    "#ffb676",
+    "#ffdc9b",
+    "#716156",
+    "#a68666",
+    "#d6ac79",
+    "#efd595",
+    "#424153",
+    "#98402d",
+    "#596c41",
+    "#426373",
+    "#759397",
+    "#acd5c5"
+  ],
+  "size" : [
+    72,
+    88,
+    1
+  ],
+  "version" : 1
+}

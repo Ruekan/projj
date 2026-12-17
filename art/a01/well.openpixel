@@ -1,0 +1,80 @@
+{
+  "cels" : [
+    {
+      "data" : "rZTbksIgDEDLG4WVtl+A9UXF6fr\/f7ck3EJKL+54dsa66QkkKbbrvoPoTiESLn\/r9mTjTKBct1K8bMzopgFxI15CXiMD7NHT9NcZwqFdfFP7xgnmT6jn2gfSw5bvsKRcC1xzvu+b+T6Ge5zxBS5Nfcd8w\/zQ6wj3XCGt3fYrlSY1\/SyHQYXpkpTad6hHLfv4BRN4v3ndKRCuZB\/uQziISwHSxpjB52n8vaWFX4M9YN\/uNEkA7r\/ffQD\/WzAOO5QEAZVIpZRcfoEBSxhM8CEOVREfNgw+0CutlVYqbIDxeqACGr0ADR\/j0Db3h+FywR6KD2Dc+\/R3KfwIsi+H+AxGU3wFVDtIDX35iUs\/Gg30Pcwf40b9eOhIRfDT831M6Tlj3E\/cVb\/h6Cc9+5MpPtVl5nmHv8f9KSlH\/vPI14nsa8rHfn1AU7\/+oWQ\/vm9TnL\/hQrwrr2gW7zb8wzjfl0HicYHTiOirM2RfnyYWJOzrNs\/z6uN6vZIPWyYq7LFv6WG2J6hGeliRrU\/Dh\/5xRfz02PXiM2mX+62KyHhW+lFBjXNot9tt6a9d1vXc9ng1Ntil+y9\/",
+      "encoding" : "zlib-base64",
+      "frame" : 0,
+      "layer" : 0
+    }
+  ],
+  "format" : "openpixel",
+  "frames" : [
+    {
+      "duration" : 100
+    }
+  ],
+  "layers" : [
+    {
+      "locked" : false,
+      "name" : "Layer 1",
+      "visible" : true
+    }
+  ],
+  "name" : "LOWBORN well",
+  "palette" : [
+    "transparent",
+    "#271d2d",
+    "#99432d",
+    "#642d29",
+    "#ce6f31",
+    "#efa644",
+    "#ffdb77",
+    "#fff1ad",
+    "#35263b",
+    "#60383a",
+    "#915035",
+    "#bb7541",
+    "#f4bd70",
+    "#303042",
+    "#555064",
+    "#777383",
+    "#a39e99",
+    "#d6cbb0",
+    "#f4e3ba",
+    "#15343a",
+    "#245156",
+    "#327575",
+    "#56a48d",
+    "#89ceb0",
+    "#1b353e",
+    "#295043",
+    "#447244",
+    "#739940",
+    "#a6bd4b",
+    "#d1d75d",
+    "#482536",
+    "#76313a",
+    "#aa3930",
+    "#d95232",
+    "#ff8950",
+    "#c77a59",
+    "#ffb676",
+    "#ffdc9b",
+    "#716156",
+    "#a68666",
+    "#d6ac79",
+    "#efd595",
+    "#424153",
+    "#98402d",
+    "#596c41",
+    "#426373",
+    "#759397",
+    "#acd5c5"
+  ],
+  "size" : [
+    48,
+    52,
+    1
+  ],
+  "version" : 1
+}
