@@ -12,6 +12,7 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 | --godot | Frischer Import und vorhandene A01-/A02-Tests in temporärer Kopie |
 | --visual | Einschließlich --godot, feste Zeitpunkte, Abgleich und Kontaktbogen |
 | --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
+| --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel |
 | --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |
 | --all | Alle implementierten Bereiche einmal |
 
@@ -19,7 +20,7 @@ Godot-Pfad über GODOT_BIN oder --godot-bin. Der normale Import prüft das Spiel
 
 ## Produktion
 
-assets/catalog.json definiert den Bedarf. assets/production.json ist eine dünne Zuordnung von ID zu Ist-Daten. Kein Eintrag bedeutet geplant. Varianten heißen Ausgangs-ID~1 bis ~N gemäß variantsPerSource und hängen automatisch von ihrem Ursprung ab. Typ, Herkunft, Default-Lizenz und Gruppenabhängigkeiten werden geerbt. Die IDs der Studien bleiben getrennt. Nichts aus A01 oder A02 automatisch übernehmen.
+assets/catalog.json definiert den Bedarf. assets/production.json ist eine dünne Zuordnung von ID zu Ist-Daten. Kein Eintrag bedeutet geplant. Varianten heißen Ausgangs-ID~1 bis ~N gemäß variantsPerSource und hängen automatisch von ihrem Ursprung ab. Typ, Herkunft, Default-Lizenz und Gruppenabhängigkeiten werden geerbt. Die IDs der Studien bleiben getrennt. Für zeilenweise OpenPixel-Animationen den Bogen horizontal pro Frame exportieren. Mehrzeilige handgezeichnete Bögen sind ein einzelner OpenPixel-Frame. Nichts aus A01 oder A02 automatisch übernehmen.
 
 Pro Eintrag status (geplant, in_arbeit, erstellt), bei Fertigstellung export und für eigene Bildmotive source (.openpixel), size [Breite,Höhe] des PNG-Bogens, optional alpha (mindestens ein klarer Pixel), palette (Hex-Liste), depends (IDs), origin und license. technical und visual sind unabhängige Prüfnachweise als boolesche Werte. accepted erfordert beide und explizite Abnahme ohne offene issues (Liste). Bei Änderung Nachweise zurücksetzen. Fehlend umfasst alles noch nicht Erstellte. Qualitätsmerkmale sind überlappend.
 
@@ -27,7 +28,7 @@ Optional animation mit cell [Breite,Höhe], anchor [x,y], counts (belegte Zellen
 
 ## Git und Desktop
 
-Im normalen beschreibbaren Checkout einmal `git config --local core.hooksPath .githooks` nach Prüfung vorhandener lokaler Hooks. Git-Hooks arbeiten mit dem vorgemerkten Baum bzw. der übertragenen Revision. pre-commit prüft schnell einschließlich Dateifilter und Katalog. pre-push prüft Änderungen gegenüber dem Remote-Stand, bei neuer Referenz vollständig. Bei fehlendem Vergleichsobjekt zuerst fetch. Keine globalen Hooks. Getrennte, frische Prüfläufe schützen vor veralteten Ergebnissen. Ein Pattern-Filter ersetzt keine Diff- und Lizenzprüfung.
+Im normalen beschreibbaren Checkout einmal `git config --local core.hooksPath .githooks` nach Prüfung vorhandener lokaler Hooks. Git-Hooks arbeiten mit dem vorgemerkten Baum bzw. der übertragenen Revision. pre-commit prüft schnell einschließlich Dateifilter und Katalog. pre-push prüft Änderungen gegenüber dem Remote-Stand, bei neuer Referenz vollständig. Bei fehlendem Vergleichsobjekt zuerst fetch. Keine globalen Hooks. pre-push nutzt den letzten erfolgreich geprüften Commit höchstens acht Stunden erneut, solange die geforderten Bereiche abgedeckt sind und sich die lokale Prüfkonfiguration nicht geändert hat. Bei Toolwechsel neu prüfen. Ein Pattern-Filter ersetzt keine Diff- und Lizenzprüfung.
 
 Projektbezogene Vorlagen unter tools/codex. Standardorte laut [Skills](https://developers.openai.com/codex/skills/) und [Subagents](https://developers.openai.com/codex/subagents/) sind .agents/skills und .codex/agents. Benutzerrechte werden vererbt. Lesender Auftrag ist eine Arbeitsanweisung. In geschützten Arbeitsbereichen keine Rechte verändern. Bei ausbleibender Erkennung in einem regulären Checkout Client neu öffnen und Verfügbarkeit erneut prüfen.
 

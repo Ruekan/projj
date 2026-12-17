@@ -1,15 +1,15 @@
 # Entwicklungsumgebung · 17.12.2026
-Arbeitsordner (Projektwurzel), Godot-Projekt im Unterordner lowborn. Godot 4.8.stable.official.6b1d9928d unter %USERPROFILE%\Desktop\Godot_v4.8-stable_win64.exe. Git 2.51.0, Python 3.11.9, Node 22.18.0. Windows-Sandbox elevated, Git-Verzeichnis gehört wieder dem Windows-Benutzer. Git-Status lesen funktioniert. Keine Berechtigungen zurücksetzen.
+Godot-Projekt im Unterordner lowborn. Godot 4.8.stable.official.6b1d9928d, Git 2.51.0, Python 3.11.9, Node 22.18.0. Das Prüfprofil sucht Godot über GODOT_BIN, PATH oder den Desktop. Projektbezogene Windows-Schutzregeln respektieren.
 
 ## Start und Prüfung
 In Godot lowborn/project.godot importieren und F5 drücken. A02 startet in Schieferlicht bei 248 × 168 Pixeln mit vierfacher Fenstergröße und Nearest. 1/2/3 zeigen die drei ursprünglichen Entwürfe, 4 die Kombination. Pfeile wechseln den Stil, Leertaste hält die Bewegung an, R startet die Automatik. A01 separat mit F6 in scenes/a01.tscn starten. Beide Szenen verwenden feste Kulissen. Eine bewegliche Kamera, Kollisionen und Y-Sort folgen später.
 
 Im Repository ausführen
 ```powershell
-python tools/check_a01.py
-python tools/check_a01.py --a02 --mcp
+python tools/validate.py --quick --assets
+python tools/validate.py --all
 ```
-Bei abweichender Installation --godot mit absolutem EXE-Pfad ergänzen. Das Prüfsystem kopiert die Standard-EXE in ein temporäres Profil und räumt es nach dem Lauf auf. Es braucht keinen Schreibzugriff auf das reguläre Godot-Benutzerprofil. Beim MCP-Test LOWBORN im normalen Editor vorher schließen. Details in A01_QA.json.
+Abweichende Installation mit --godot-bin und absolutem EXE-Pfad angeben. Ergebnisprofile in docs/QUALITY.md. Das ältere tools/check_a01.py bleibt für A01 und den einfachen Lesetest erhalten. Nur für dessen --mcp-Lauf den normalen Editor vorher schließen.
 
 ## Lokale MCP-Werkzeuge
 - OpenPixel 2.1.0, %LOCALAPPDATA%\Programs\OpenPixel\resources\core\openpixel.exe mit --mcp. Konfiguration beibehalten, bei Neuinstallation tatsächlichen Pfad über Agents ermitteln. https://openpixel.dev/agents/codex
@@ -18,7 +18,7 @@ Bei abweichender Installation --godot mit absolutem EXE-Pfad ergänzen. Das Prü
 - Die eingebaute Chat-Verbindung wurde mit dem übergeordneten Arbeitsordner gestartet und fand dort keine Registry. Nur in Clients, die .mcp.json laden, greift die lokale Datei direkt. Für den Desktop-Connector muss dessen Prozess den Godot-Ordner als Arbeitsverzeichnis oder GODOT_MCP_PROJECT_PATH erhalten und der reguläre Editor laufen. Das separate Prüfprofil lässt sich unabhängig davon verwenden.
 
 ## MCP für LOWBORN
-Bei geöffnetem LOWBORN-Editor aus der Repository-Wurzel `node tools/godot_mcp.cjs scene_get_tree` verwenden. Der Client setzt Arbeitsverzeichnis und Projektpfad nur für den Kindprozess auf lowborn und prüft vor dem Aufruf den Projektnamen. Der normale Modus ist lesend. Alternativ prüft `node tools/check_mcp.cjs` die geöffnete A01-Szene.
+Bei geöffnetem LOWBORN-Editor aus der Repository-Wurzel `node tools/godot_mcp.cjs scene_get_tree` verwenden. Der Client setzt Arbeitsverzeichnis und Projektpfad nur für den Kindprozess auf lowborn und prüft vor dem Aufruf den Projektnamen. Der normale Modus ist lesend. Vor Schreibaufrufen den lokalen Zielpfad und die Editor-Identität prüfen. Für die automatisierte Prüfung python tools/validate.py --mcp verwenden. Sie arbeitet in einer temporären Kopie mit eigenem Projektnamen, zufälligen lokalen Ports, eigener Registry und frischem Token. Alternativ prüft `node tools/check_mcp.cjs` die geöffnete A01-Szene.
 
 Für Parameter ein JSON-Objekt als zweites Argument oder per Standardeingabe mit dem Argument `-` übergeben. Schreibende Aufrufe erfordern zusätzlich das dritte Argument `--write`. Eine geerbte Nur-Lese-Einstellung bleibt wirksam. In der temporären Projektkopie wurde über scene_create eine Testszene angelegt und auf der Festplatte geprüft. Die direkte Chat-Integration und globale Pfade anderer Projekte blieben unverändert.
 

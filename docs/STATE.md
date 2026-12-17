@@ -1,7 +1,9 @@
 # LOWBORN · 17.12.2026
-A00 validiert. A01 technisch und visuell geprüft. A02 Stilrichtung gewählt. Gewählt wurde A als Grundlage und die Lichtstimmung aus C. Kombination unter dem Arbeitsnamen Schieferlicht umgesetzt, getestet und visuell geprüft. Referenz art/a02/LOWBORN_A02_Schieferlicht.gif. Persönliche Sichtung der Kombination steht aus. Keine Freigabe für A03, Serienproduktion oder Gameplay.
-- Godot 4.8, Projekt lowborn/project.godot. F5 startet A02 in Schieferlicht. 1/2/3 zeigen die Entwürfe, 4 die Kombination. Pfeile wechseln, Leertaste pausiert, R startet den Vergleich alle 4,5 s. A01 bleibt über scenes/a01.tscn und F6 verfügbar. Noch keine Spielersteuerung.
-- assets/catalog.json bleibt maßgeblich. Originale in art/a01/ und art/a02/, Exporte in lowborn/assets/ je Phase. A02 sind Vergleichsentwürfe, keine zusätzlichen Katalogmotive.
-- Godot MCP im Projekt über node tools/godot_mcp.cjs verwenden. Der Aufruf wählt lowborn automatisch. Live-Lesen und Schreiben in einer isolierten Kopie geprüft. Die direkte Chat-Brücke sucht eine Ebene zu hoch. Globale Konfiguration für andere Spiele erhalten.
-- python tools/check_a01.py --a02 --mcp prüft Katalog, Import, beide Animationstests und die lokale MCP-Brücke. Erfolgreich mit Versionswarnungen. Siehe ENVIRONMENT.md und A02_QA.json.
-- Git lokal auf main initialisiert, kein Commit oder Push. Windows-Zugriff funktioniert wieder. Offene Grafikpunkte in ART_DIRECTION.md.
+
+A00 validiert. A01 und A02 sind technisch und visuell geprüft. Gewählt ist Schieferlicht mit Architektur aus A und Lichtstimmung aus C. Referenz art/a02/LOWBORN_A02_Schieferlicht.gif. Persönliche Sichtung der Kombination und Freigabe für A03 stehen aus. Keine Serienproduktion und kein Gameplay freigegeben.
+
+- Q00 eingerichtet. Prüfergebnisse und Grenzen in docs/Q00.md. Die Freigabe zur öffentlichen Bereitstellung des geprüften Stands in Ruekan/projj liegt vor. Beim Fortsetzen immer zuerst Branch, Schreibrechte und tatsächlichen Remote-Stand prüfen. Bei leerem main im ursprünglichen geschützten Arbeitsordner liegt die Git-Arbeitskopie unter local-backup/q00-git. Keine zweite Historie eröffnen.
+- Start über lowborn/project.godot in Godot 4.8. F5 öffnet Schieferlicht. 1/2/3 für Entwürfe, 4 für Kombination, Leertaste pausiert und R startet den Vergleich. F6 bei scenes/a01.tscn zeigt A01. Keine Spielersteuerung.
+- assets/catalog.json enthält 1.090 visuelle und 30 Audio-Einträge einschließlich abgeleiteter Varianten. assets/production.json führt den Einzelstatus. 0 Serienassets abgenommen. A01 und A02 bleiben Studien.
+- Zentrale Prüfung mit python tools/validate.py --changed oder --all. Details in docs/QUALITY.md. Bei leerer lokaler Git-Historie entspricht --changed praktisch dem Gesamtlauf. Der Godot-MCP-Projektclient benötigt die lokale Konfiguration aus docs/ENVIRONMENT.md. Globale Einstellungen anderer Projekte erhalten.
+- Nächste Entscheidung ist die Freigabe von A03 als begrenzter Test für Lichtwechsel, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang.
