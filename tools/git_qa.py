@@ -116,7 +116,7 @@ def areas(names):
             result.add('assets')
         if path.startswith(('lowborn/', 'tools/')) and not path.startswith('tools/codex/'):
             result.add('godot')
-        if path.startswith(('lowborn/scenes/','lowborn/assets/','lowborn/project.godot',
+        if path.startswith(('lowborn/scenes/','lowborn/game/','lowborn/assets/','lowborn/project.godot',
                             'lowborn/data/','lowborn/audio/','art/a0','tools/visual','tools/q00_visual',
                             'tools/capture_', 'tools/check_a05', 'tools/review_a05')):
             result.add('visual')

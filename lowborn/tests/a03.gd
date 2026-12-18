@@ -31,8 +31,7 @@ func _key(code: Key) -> void:
 
 
 func _run() -> void:
-	var scene: String = ProjectSettings.get_setting("application/run/main_scene")
-	world = (load(scene) as PackedScene).instantiate() as World
+	world = preload("res://scenes/a03.tscn").instantiate() as World
 	root.add_child(world)
 	await physics_frame
 	await physics_frame

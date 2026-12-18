@@ -1,4 +1,10 @@
-# Zielbild, noch kein Gameplay
+# LOWBORN · Architektur und Zielbild
+
+## Laufender Stand P01 und P02
+
+[Markttag](P01-P02.md) bindet das Regelwerk aus P00 ein. In lowborn/game/ übersetzt smithy_map.gd die Anker in Pixel und enthält feste Hindernisse. travel.gd bewegt den Fußpunkt und hält Riegel und Positionen. day.gd verwaltet Minuten, Versorgung, Rechte, Transaktionen und die einzige Eisenmenge. watch.gd nutzt AStarGrid2D zur Suche und trennt gehörten Ort, letzte Sichtung und erkannte Tat. Die Skripte besitzen keine Szenenknoten. Szenen in lowborn/scenes/ übernehmen Eingabe und Ton in day.gd, Kamera und Zeichnung in quarter.gd sowie Anzeige in day_hud.gd. Alles wird pro Spielstart aufgebaut. Zustand über Raumwechsel bleibt im Speicher. Persistenz ist für P03 geplant.
+
+## Ausbau
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.
 - TimeSystem liefert geordnete Ereignisse auch bei Zeitsprüngen. ScheduleSystem wählt Ziele aus Regeln und Prioritäten. TileMapLayer, AStarGrid2D, Eingangsanker und getrennte Innenräume.
 - InteractionSystem prüft Akteur, Ziel, Besitz, Eingaben, Dauer und Kosten. Abbruch gibt Reservierungen frei. Abschluss verbucht Effekte genau einmal. InventorySystem schützt Kapazität und Stapel. EconomySystem übernimmt Bestände, Preise und Geldflüsse.

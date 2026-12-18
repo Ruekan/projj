@@ -1,5 +1,5 @@
 # Reihenfolge und Abnahme
-A00 bis A05 und Q00 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und Freigabe von P01 sind offen.
+A00 bis A05, Q00, K01 und P00 bis P02 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und K01-Wegeprobe offen.
 - A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
 - A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
 - A04 Katalog nach Priorität abarbeiten, Varianten automatisch testen und in Godot prüfen. A05 Vollständigkeit, Lizenzen, Übergänge, Bewegung, Import und Gesamtübersicht abnehmen.
@@ -11,8 +11,8 @@ A00 bis A05 und Q00 freigegeben. Schieferlicht verbindet Architektur aus A mit L
 | Phase | Ergebnis und Prüfkriterium |
 | --- | --- |
 | [P00](P00.md) | Umgesetzt und geprüft. Git- und Headless-Prüfungen erweitert, GUT unter Godot 4.8 isoliert bewertet. Der Spielregel-Datenvalidator erkennt doppelte IDs, fehlende Ziele, unpaarige Übergänge, unzulässige Rechte und Räume ohne vorgesehenen Rückweg. |
-| P01 | Bewegung und Kamera auf einem kleinen Straßenstück mit Marktseite und Liefergasse. Beide Türen zum Erdgeschoss der Schmiede in beide Richtungen prüfen. Fußpunkt, Sichtschutz, Riegel, Last und Gegenverkehr testen. Keine Kollision darf den Rückweg dauerhaft sperren. |
-| P02 | Einen Tag mit Arbeit, Kauf, Essen, Trinken und Schlaf spielen. Einen Barren kaufen, anvertraut tragen oder unbefugt nehmen. Mit einem einfachen Schichtwechsel und einem Beobachter Sicht, Lärm und Rückgabe früh testen. Die persönliche Wegeprobe aus K01 durchführen. |
+| [P01](P01-P02.md) | Umgesetzt und technisch geprüft. Bewegung, Kamera, Markt und Liefergasse, alle sechs Übergänge in beide Richtungen, Fußpunkt, Sichtschutz, Riegel, Last und Gegenverkehr. Die Wegeprüfung deckt alle Interaktionspunkte ab. |
+| [P02](P01-P02.md) | Spieltag mit Arbeit, Kauf, Essen, Trinken und Schlaf umgesetzt und getestet. Kauf, Transport und Diebstahl desselben Barrens, Schichtwechsel, Sicht, Lärm und Rückgabe geprüft. K01-Wegeprobe automatisiert durchlaufen, persönliche Probe offen. |
 | P03 | Speichern, Sicherung und Diagnose. Vor und nach Türwechsel, Schichtende und Beobachtung laden. Gleiche Zeit, Bestände, Schlüssel, Rechte und Reaktionen wie im durchgehenden Lauf. |
 | P04 | Zuerst Rathaus mit zwei Wegen, Wachwechsel und Treppe prüfen. Vor dem Ausbau klären, ob die zweite Route ohne Marker auffindbar und die Reaktion verständlich ist. Anschließend für alle 25 Häuser die vereinbarten Straßen-, Raum- und Etagenverbindungen in beide Richtungen prüfen. |
 | P05 | 40 namentlich zugeordnete NPCs mit Schlafplatz, Beziehungen und Tagesplan. Wege für Arbeit, Lieferung, Besuch, Pause und Heimkehr samt blockierter Tür und Zeitsprung testen. |

@@ -96,3 +96,10 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         print("VISUAL A04 OK", flush=True)
         import review_a05
         review_a05.build(out)
+        day = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                    "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                    "--fixed-fps", "30", "--script", TOOLS / "capture_day.gd",
+                    "--", out], game, env, render=True)
+        if "VISUAL P02 OK 10" not in day or not (out / "P02-Markt.png").is_file():
+            raise RuntimeError("Visual P02 incomplete: " + day[-800:])
+        print("VISUAL P02 OK", flush=True)
