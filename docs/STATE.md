@@ -6,7 +6,9 @@ A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbind
 
 **[P00 · Gebäuderegeln](P00.md)** umgesetzt. Statische Daten für die Schmiede und Validator mit python tools/validate.py --rules prüfen. GUT 9.7.1 separat erprobt, keine zusätzliche Spielabhängigkeit.
 
-**[P01 und P02 · Markttag](P01-P02.md)** umgesetzt und in Godot getestet. Beide Eingänge, sechs Übergänge, ein Tag mit Arbeit und Versorgung, drei Wege zum selben Barren, Schichtwechsel, Beobachtung und Rückgabe. Persönliche K01-Wegeprobe offen. Noch keine Spielstände. Nächster Auftrag nach Freigabe ist P03. Siehe [Roadmap](ROADMAP.md).
+**[P01 und P02 · Markttag](P01-P02.md)** umgesetzt und in Godot getestet. Beide Eingänge, sechs Übergänge, ein Tag mit Arbeit und Versorgung, drei Wege zum selben Barren, Schichtwechsel, Beobachtung und Rückgabe. Persönliche K01-Wegeprobe offen. Noch keine Spielstände.
+
+**[K02 · 2,5D](K02.md)** als eigene F6-Szene scenes/k02.tscn umgesetzt und geprüft. Mit 1 bis 3 Markt und Schmiede vergleichen. Stilwahl und Umstellung des Hauptspiels offen. P03 bleibt der nächste reguläre Auftrag nach Freigabe. Siehe [Roadmap](ROADMAP.md).
 
 - Q00 eingerichtet. Prüfergebnisse und Grenzen in docs/Q00.md. Die Freigabe zur öffentlichen Bereitstellung des geprüften Stands in Ruekan/projj liegt vor. Beim Fortsetzen immer zuerst Branch, Schreibrechte und tatsächlichen Remote-Stand prüfen. Bei leerem main im ursprünglichen geschützten Arbeitsordner liegt die Git-Arbeitskopie unter local-backup/q00-git. Keine zweite Historie eröffnen.
 - Start über lowborn/project.godot in Godot 4.8. F5 öffnet scenes/day.tscn am Brunnen. WASD oder Pfeile, E benutzen, H Hilfe und Pause. F6 bei scenes/a01.tscn bis scenes/a03.tscn für ältere Studien.

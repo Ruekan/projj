@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOWBORN · K02 · Markt und Schmiede</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcf80;--dim:#b3b0bb;--rule:#3d3945}
+body{margin:0 auto;padding:clamp(20px,4vw,70px);max-width:2020px;background:#14141b;color:#f8eada;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:18px}
+header b,small{font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+header b{font-size:1.04rem;letter-spacing:.27em}
+h1,h2,h3{font:normal clamp(38px,4vw,68px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}
+h2{font-size:30px}
+h3{font-size:25px;margin-top:15px}
+.row{margin:36px 0 24px}
+nav{gap:4px;padding:4px;background:#22212c;border-radius:8px}
+button{color:inherit;background:transparent;font:inherit;border:0;cursor:pointer}
+nav button,#close{font-size:.94rem;border-radius:5px;padding:9px 16px;color:#dedbe6}
+nav button[aria-pressed=true]{color:#25202a;background:var(--gold);font-weight:600}
+button:focus-visible,button:hover{outline:2px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,34px)}
+.photo{padding:0;width:100%;display:block;position:relative;background:#211e28}
+img{display:block;width:100%;height:auto;aspect-ratio:31/21}
+.photo:after{content:"⤢";position:absolute;bottom:10px;right:10px;background:#17141cdb;font-size:19px;width:32px;line-height:32px;border-radius:50%}
+p,footer{margin:8px 0 0;color:var(--dim);font-size:.93rem}
+h3 b{color:var(--gold);margin-right:12px;font:600 16px system-ui}
+section{margin-top:42px;border-top:1px solid var(--rule);padding:24px 0}
+#other{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:20px;gap:14px}
+#other p{color:#e6dbc9}
+dialog{padding:0;background:#191822;border:1px solid #49424e;color:inherit;width:min(95vw,115vh,1190px)}
+dialog::backdrop{background:#08080de6}
+dialog .row{margin:6px 12px 6px 18px}
+#close{background:#302e3a}
+footer{border-top:1px solid var(--rule);padding-top:20px}
+@media(max-width:980px){#other{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}#other{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:8px 10px}.row{margin-top:20px}header{gap:6px}small{font-size:11px}}
+</style>
+<header><b>Lowborn</b><small>K02 &nbsp; / &nbsp; 2,5D-Studie</small></header>
+<main>
+<div class="row"><h1>Markt und Schmiede</h1>
+<nav aria-label="Ansicht"><button aria-pressed="true">Markt</button><button aria-pressed="false">Nacht</button><button aria-pressed="false">Werkstatt</button></nav>
+</div>
+<div class="grid" id="styles" aria-live="polite"></div>
+<section>
+<h2>Rundgang in Schieferlicht</h2>
+<div class="grid" id="other"></div>
+</section>
+</main>
+<footer><span>15 Aufnahmen aus Godot 4.8 · Zum Vergrößern ein Bild anklicken</span><span>In Godot die Szene k02.tscn mit F6 starten und mit 1, 2 oder 3 wechseln.</span></footer>
+<dialog aria-labelledby="title"><img id="full" alt=""><div class="row"><span id="title"></span><button id="close" autofocus>Schließen</button></div></dialog>
+<script>
+const shots = @IMAGES@;
+const styles = [
+ ["A","Schieferlicht","Feine Schindeln, warme Fenster und ein flacher Blick auf die Fassade. 496 × 336 Pixel."],
+ ["B","Erntemarkt","Ziegeldächer, Herbstlaub und mehr Übersicht von oben. 992 × 672 Pixel mit Kantenglättung."],
+ ["C","Kupfernacht","Kühle Schatten, gestufte Dächer und kräftige Lichtakzente. 496 × 336 Pixel."]
+];
+const details = {HUD:"Spielansicht",Brunnen:"Sicht am Brunnen",Gasse:"Liefergasse",Hof:"Hinterhof",Laden:"Verkauf",Lager:"Eisenlager"};
+const tabs = Array.from(document.querySelectorAll("nav button"));
+const modal = document.querySelector("dialog");
+function photo(id,label){
+ const button = document.createElement("button");
+ button.className = "photo";
+ const image = new Image();
+ image.alt = label;
+ image.src = shots[id];
+ button.append(image);
+ button.onclick = () => {
+  document.getElementById("full").src = image.src;
+  document.getElementById("full").alt = label;
+  document.getElementById("title").textContent = label;
+  modal.showModal();
+ };
+ return button;
+}
+function show(index){
+ tabs.forEach((tab,i)=>tab.setAttribute("aria-pressed",String(index===i)));
+ const view = tabs[index].textContent;
+ document.getElementById("styles").replaceChildren(...styles.map(([id,name,info])=>{
+  const card = document.createElement("article");
+  card.innerHTML = "<h3><b>"+id+"</b>"+name+"</h3><p>"+info+"</p>";
+  card.prepend(photo(id+(index?"-"+view:""),name+" · "+view));
+  return card;
+ }));
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+show(0);
+for(const [id,title] of Object.entries(details)){
+ const card = document.createElement("div");
+ const caption = document.createElement("p");
+ caption.textContent = title;
+ card.append(photo(id,title),caption);
+ document.getElementById("other").append(card);
+}
+document.getElementById("close").onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal) modal.close()};
+</script>
+</html>

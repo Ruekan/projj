@@ -10,8 +10,8 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 | --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen, A04-Modelle und Varianten gegen Pixelpläne, Abhängigkeiten, Galerie sowie A05 mit Herkunft, Import-IDs, Kanten und Posen |
 | --progress | Zusätzlich Stückzahlen pro Kategorie |
 | --rules | [P00](P00.md) mit Gebäudedaten und positiven sowie negativen Beispielen unter Godot 4.8 ohne Grafikimport |
-| --godot | Einschließlich --rules, frischer Import und A01 bis A05 in temporärer Kopie einschließlich Galerie, Montagegrenzen, Türphasen, Animationszyklen, Audiodekodierung und Schleifen. [P01 und P02](P01-P02.md) prüfen Wege, Wahrnehmung, Besitz und Eingabefolgen in der Startszene. |
-| --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit, A04-Galerie mit neun Rendervergleichen und Kontaktbögen sowie [A05-Übersicht](A05.md) als eigenständige HTML-Datei. Zehn P02-Aufnahmen für die Sichtprüfung. |
+| --godot | Einschließlich --rules, frischer Import und A01 bis A05 in temporärer Kopie einschließlich Galerie, Montagegrenzen, Türphasen, Animationszyklen, Audiodekodierung und Schleifen. [P01 und P02](P01-P02.md) prüfen Wege, Wahrnehmung, Besitz und Eingabefolgen in der Startszene. [K02](K02.md) prüft Kamera, Darstellung und Interaktion beim Stilwechsel. |
+| --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit, A04-Galerie mit neun Rendervergleichen und Kontaktbögen sowie [A05-Übersicht](A05.md) als eigenständige HTML-Datei. Zehn P02-Aufnahmen und 15 K02-Aufnahmen mit Bildzeiten und lokaler Vergleichsgalerie LOWBORN_K02.html. |
 | --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
 | --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel einschließlich fehlerhafter vorgemerkter Gebäudedaten. Benötigt Godot 4.8. |
 | --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |

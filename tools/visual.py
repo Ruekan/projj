@@ -1,5 +1,6 @@
-"""Capture the A01/A02 loops and A03 lighting and depth samples in an imported, isolated project."""
+"""Capture Godot comparisons and galleries in an imported, isolated project."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import tempfile
@@ -50,6 +51,15 @@ def _run(args, game, env, render=False):
     if result.returncode or "ERROR:" in output:
         raise RuntimeError(f"Visual {Path(args[0]).name} ({result.returncode}): {output[-1200:]}")
     return output
+
+
+def k02_gallery(out: Path) -> None:
+    from review_a05 import uri
+    names = [s + suffix for s in "ABC" for suffix in ("", "-Nacht", "-Werkstatt")]
+    names.extend(("HUD", "Brunnen", "Gasse", "Hof", "Laden", "Lager"))
+    shots = {name: uri((out / f"K02-{name}.png").read_bytes()) for name in names}
+    page = (TOOLS / "review_k02.html").read_text("utf8")
+    (out / "LOWBORN_K02.html").write_text(page.replace("@IMAGES@", json.dumps(shots)), "utf8")
 
 
 def run(exe: Path, game: Path, env: dict, out: Path) -> None:
@@ -103,3 +113,13 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         if "VISUAL P02 OK 10" not in day or not (out / "P02-Markt.png").is_file():
             raise RuntimeError("Visual P02 incomplete: " + day[-800:])
         print("VISUAL P02 OK", flush=True)
+        study = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                      "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                      "--fixed-fps", "30", "--script", TOOLS / "capture_k02.gd",
+                      "--", out], game, env, render=True)
+        if "VISUAL K02 OK 15" not in study:
+            raise RuntimeError("Visual K02 incomplete: " + study[-800:])
+        k02_gallery(out)
+        for line in study.splitlines():
+            if line.startswith("VISUAL K02 "):
+                print(line, flush=True)

@@ -118,7 +118,7 @@ def areas(names):
             result.add('godot')
         if path.startswith(('lowborn/scenes/','lowborn/game/','lowborn/assets/','lowborn/project.godot',
                             'lowborn/data/','lowborn/audio/','art/a0','tools/visual','tools/q00_visual',
-                            'tools/capture_', 'tools/check_a05', 'tools/review_a05')):
+                            'tools/capture_', 'tools/check_a05', 'tools/review_a05', 'tools/review_k02')):
             result.add('visual')
         if path.startswith(('lowborn/addons/', 'tools/mcp_', 'tools/godot_mcp', 'tools/check_mcp')):
             result.add('mcp')
