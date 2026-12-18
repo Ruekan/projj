@@ -1,5 +1,20 @@
 # LOWBORN · Grafik
 
+## K01 · Räume für unterschiedliche Spielweisen
+
+[Beispielwege](K01-Wege.png) und [Häuserliste](K01-Stadt.md) sind Konzeptmaterial. Schieferlicht, die vorhandenen Originale und die Zählung aus A05 bleiben erhalten.
+
+| Bedarf | Entscheidung für den ersten Test |
+| --- | --- |
+| Vorhandene Teile | Boden, Innenwand, Türschwelle, Treppe, Geländer, Regal, Paravent, Truhen, Werkbänke, Karren, Lampen, Dietrich, Schlüssel und Schleichbewegung verwenden. Auge, Ohr, Privat- und Eigentumssymbole sind vorhanden. |
+| Neue Anordnung | Raumvorlagen in zusammenhängende Ebenen aufteilen. Für die Schmiede Werkstatt und Eisenlager mit Hof, Rückfassade, Tor und Blickschutz neu zusammensetzen. Am Rathaus Dienstgasse und Regal einplanen. Den Rückgabepunkt zunächst durch ein beschriftetes Fach darstellen. |
+| Gezielte Ergänzung | Für Türen in seitlichen Wänden fehlt eine eindeutig seitliche Ansicht im Katalog. Zuerst eine seitliche Laibung mit sichtbarem Riegel in offenem und geschlossenem Zustand erproben. Bei Bedarf halb offene Stellung ergänzen. Ein eigener Bodenhinweis für den Treppenabgang ist nur nötig, wenn Treppe, Geländer und Licht die Richtung nicht vermitteln. |
+| Vorläufig zurückstellen | Keine pauschale Neuzeichnung der 25 Fassaden, kein eigener Sichtkegel pro Bewohner, keine vollständigen neuen Innenraumbilder je Haus. Eigenes Symbol für Schlüsselrückgabe erst nach Lesbarkeitstest entscheiden. |
+
+Ein Feld misst 16 × 16 Pixel. Bei 248 × 168 Pixeln sieht die Kamera 15,5 × 10,5 Felder. Das geplante Erdgeschoss der Schmiede misst 576 × 384 Pixel einschließlich Hof, das des Rathauses 672 × 448 Pixel. Daher Kamera am Fußpunkt nachführen, vor einer Schwelle genug Vorblick für Tür und Warnung lassen und verdeckte Räume ausblenden. Die Darstellung darf keine Personen durch Wände verraten.
+
+Die Türgrafik misst 24 × 40 und der Figurenbogen pro Pose 32 × 40 Pixel. In A03 hat der Fußkreis einen Durchmesser von acht Pixeln. Eine lichte Öffnung von 16 Pixeln lässt bei mittigem Durchgang vier Pixel Spielraum je Seite. Das ist ein Startwert. Für Begegnungen auf beiden Seiten zwei freie Felder, auf Transportwegen drei vorsehen. Seitliche Türen, getragene Last, versetztes Anlaufen, Gegenverkehr und die Kanten der Kamera in P01 prüfen. Ein NPC muss warten oder ausweichen können.
+
 ## A04 · Serie
 
 Die [Galerie](A04.md) zeigt einzeln alle 44 Gruppen. Grundlage bleibt die Schieferlicht-Palette von A02. Die 16er-Kacheln, 24 × 40 großen Türen und 32 × 40 großen Figuren behalten ihr natives Raster. Oberflächen setzen Rahmen aus neun Teilen und eine eigene kleine Pixelschrift ein. Für A05 besonders dunkle Gesichter, ähnliche Hausformen, Übergänge, Handobjekte und Lesbarkeit bei vierfacher Vergrößerung beurteilen.
