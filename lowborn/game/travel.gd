@@ -2,7 +2,7 @@ extends RefCounted
 
 const Map := preload("res://game/smithy_map.gd")
 const Site := Map.Site
-var map := Map.new()
+var map: Map
 var room := Map.MARKET
 var foot := Map.START
 var face := 0
@@ -11,6 +11,10 @@ var latched: Dictionary[String, bool] = {Map.FRONT:false, Map.GATE:false, Map.IN
 var npc_room := Map.STORE
 var npc := Vector2(49, 74)
 var npc_face := Vector2.RIGHT
+
+
+func _init(layout: Map = null) -> void:
+	map = layout if layout else Map.new()
 
 
 func near() -> String:
@@ -36,7 +40,7 @@ func walk(direction: Vector2, seconds: float, loaded: bool, sneak: bool, run: bo
 			next[axis] += offset[axis] / steps
 			if map.clear(room, next):
 				foot = next
-	if map.outside(room):
+	if map.old_street(room):
 		room = Map.LANE if foot.y < 190 else Map.MARKET
 	yield_space()
 	moving = foot != start
@@ -75,14 +79,14 @@ func cross(id: String, key: String = "") -> bool:
 	var dest := map.anchor(target, p)
 	if not map.clear(target, dest):
 		return false
-	if latched.get(id, false) and free_exit(p):
+	if latched.get(id, false) and free_exit(p) and id.begins_with("05."):
 		latched[id] = false
 	room = target
 	foot = dest
 	face = 0 if dest.y < map.size(room).y * 0.5 else 2
 	if dest.x < 32 or dest.x > map.size(room).x - 32:
 		face = 1 if dest.x < 32 else 3
-	if map.outside(room):
+	if map.old_street(room):
 		face = 0 if room == Map.MARKET else 2
 	yield_space()
 	moving = false

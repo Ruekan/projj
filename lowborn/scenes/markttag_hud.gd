@@ -25,11 +25,14 @@ var previous: Array = []
 func update_display() -> void:
 	# Redraw labels only when something visible changes, including transient perception.
 	var w := state.watch
+	var observer := state.city.visible_observer() if state.city else null
+	if observer:
+		w = observer.sense
 	var current := [state.now,state.copper,state.t.room,state.t.near(),state.food,state.water,
 		state.energy,state.health,state.loaves,state.key,state.shift(),state.iron,state.stashed,
 		state.fast,state.sneak,state.running,state.trespass,state.notice,state.notice_failed,state.timeout>0,
 		w.in_sight,w.exposure,w.noise,w.recognized,w.asleep,w.search>0,w.witnessed,
-		state.t.npc_room,menu,choices,selection,state.t.latched.duplicate(),world.anim-saved_at<1.6]
+		state.t.npc_room,observer,menu,choices,selection,state.t.latched.duplicate(),world.anim-saved_at<1.6]
 	if current != previous:
 		previous = current
 		queue_redraw()
@@ -63,7 +66,7 @@ func _meter(x: int, y: int, value: float, color: Color) -> void:
 
 
 func _header() -> void:
-	var title: String = Map.NAMES[state.t.room]
+	var title := state.t.map.title(state.t.room)
 	var clock := "Tag %d   ·   %02d:%02d" % [state.number(),state.minute()/60,state.minute()%60]
 	var cash := "%d Kupfer" % state.copper
 	var split := 44+_width(title,18)
@@ -83,6 +86,9 @@ func _header() -> void:
 
 func _awareness() -> void:
 	var w := state.watch
+	var observer := state.city.visible_observer() if state.city else null
+	if observer:
+		w = observer.sense
 	var zone := ""
 	if state.trespass:
 		zone = "Unerlaubter Zutritt"
@@ -117,6 +123,12 @@ func _awareness() -> void:
 			message = "Schmied sucht"
 		elif w.asleep:
 			message = "Schmied schläft"
+	if observer:
+		var who: String = Day.City.Officer.NAMES[observer.index]
+		if w.in_sight:
+			message = who+(" · erkannt" if w.recognized else " · im Blick")
+		elif w.search>0:
+			message = who+" sucht die Quelle"
 	if message:
 		var width := _width(message,15)+30
 		_panel(974-width,y,width,32)
@@ -144,7 +156,7 @@ func _footer() -> void:
 		draw_rect(Rect2(left+12,620,26,26),GOLD)
 		_line(left+20,639,"E",INK,16)
 		_line(left+48,640,action,LIGHT,18)
-	if state.timeout > 0 and state.notice != Map.NAMES[state.t.room]:
+	if state.timeout > 0 and state.notice != state.t.map.title(state.t.room):
 		var failed := state.notice_failed
 		var width := _width(state.notice,16)+36+(24 if failed else 0)
 		var left := MID-width/2
@@ -193,12 +205,15 @@ func _help() -> void:
 	draw_rect(Rect2(205,321,580,1),RIM)
 	_line(205,353,"Sättigung %d     Wasser %d     Kraft %d     Leben %d" % [state.food,state.water,state.energy,state.health],ICE)
 	_line(205,382,"Brot %d     Eisen %s     Schlüssel %s" % [state.loaves,_iron(),"Lager" if state.key else "–"])
+	var witness := state.watch.witnessed
+	if state.city and state.city.incident:
+		witness = state.city.incident+" (Zutritt)"
 	_line(205,411,("Aushilfe bis 18 Uhr" if state.shift() else "Keine Schicht") + "     ·     Zeuge   " +
-		(state.watch.witnessed if state.watch.witnessed else "keine Tat erkannt"),GOLD)
+		(witness if witness else "keine Tat erkannt"),GOLD)
 	draw_rect(Rect2(205,433,580,1),RIM)
 	_line(205,467,"Markt von 8 bis 18 Uhr. Tagelohn am Brett beim Brunnen.")
 	_line(205,497,"Brot am Stand im Westen, freies Strohlager im Osten.")
-	_line(205,527,"Schmiede im Norden. Rückgabekasten rechts am Eingang.")
+	_line(205,527,"Schmiede im Norden. Wegweiser am Südrand führen durch die Stadt.")
 
 
 func _book() -> void:

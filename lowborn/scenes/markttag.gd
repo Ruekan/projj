@@ -1,6 +1,10 @@
 extends "res://scenes/k02/showcase.gd"
 ## Persistence belongs to F5. The F6 studies and embedded previews do not write saves.
 const Store := preload("res://game/save_store.gd")
+const CitySetting := preload("res://scenes/city_setting.gd")
+var patrol: Array[Actor] = []
+var patrol_shadows: Array[MeshInstance3D] = []
+var actor_layer := ""
 const State := Store.State
 const BOOK := "Spielstände"
 const START := "Fortsetzen"
@@ -13,7 +17,21 @@ var _stamp: Array = []
 
 
 func _ready() -> void:
+	day.enable_city()
 	super._ready()
+	for i in range(3):
+		var officer := Actor.new()
+		var outfit := Look.new(4 if i<2 else 1)
+		if i==2:
+			outfit.parts[4] = 2
+			outfit.parts[8] = 2
+		elif i==1:
+			outfit.parts[8] = 3
+		officer.dress(outfit)
+		actors.add_child(officer)
+		patrol.append(officer)
+		patrol_shadows.append(place.contact(Vector3.ZERO,0.94,0.61,actors))
+	_actor()
 	_panel = hud as MarketHud
 	if not storage and get_tree().current_scene == self:
 		storage = Store.new(Look.OPTIONS,Look.SETS[1])
@@ -23,6 +41,49 @@ func _ready() -> void:
 		if _panel.has_files:
 			_open_book(true,false)
 			refresh()
+
+
+func _make_setting(layer: String, scene: Node3D) -> Setting:
+	return CitySetting.new(day.t.map, layer, style, scene)
+
+
+func _rebuild() -> void:
+	# Bound the cache even when a player visits the entire town.
+	var next := day.t.map.layer(day.t.room)
+	if not cache.has(next) and cache.size()>=9:
+		for key: String in cache.keys():
+			if cache[key]!=place and key!=Map.MARKET:
+				cache[key].body.queue_free()
+				cache.erase(key)
+				break
+	super._rebuild()
+	if day.t.map.outside(next) and not day.t.map.old_street(next):
+		extra_turn = 0
+
+
+func _aim() -> void:
+	super._aim()
+	if place is CitySetting:
+		var city_place := place as CitySetting
+		city_place.set_time(day.minute())
+		for house in city_place.foundations:
+			city_place.foundations[house].visible = not house.visible
+
+
+func _actor() -> void:
+	super._actor()
+	for i in range(patrol.size()):
+		var actor := patrol[i]
+		actor.visible = day.city!=null and day.city.staff[i].t.npc_room==day.t.room
+		patrol_shadows[i].visible = actor.visible
+		if actor.visible:
+			var observer := day.city.staff[i].t
+			var pt := Setting.at(observer.npc,0.034)
+			if actor_layer!=day.t.room or actor.position.distance_to(pt)>0.21:
+				actor.reset_motion(observer.npc_face)
+			actor.position = pt
+			patrol_shadows[i].position = pt+Vector3.UP*0.018
+	actor_layer = day.t.room
 
 
 func _inspect() -> void:
@@ -65,7 +126,7 @@ func _snapshot() -> Dictionary:
 func _changes() -> Array:
 	return [day.t.map.layer(day.t.room),day.now/60,day.iron,day.stashed,day.copper,
 		day.key,day.loaves,day.watch.witnessed_at,day.watch.witnessed,day.recoveries,hash(day.t.latched),
-		hash(hero.appearance.parts)]
+		hash(hero.appearance.parts),day.city.seen_at if day.city else -1]
 
 
 func _checkpoint() -> void:
@@ -103,6 +164,7 @@ func _load_slot(slot: String) -> void:
 		_panel.message = error
 		return
 	day = loaded.day
+	day.enable_city()
 	hud.state = day
 	world.travel = day.t
 	pending = ""
@@ -117,6 +179,7 @@ func _load_slot(slot: String) -> void:
 	zoom = loaded.zoom
 	last_layer = ""
 	last_smith = ""
+	actor_layer = ""
 	aimed_at = Vector2.INF
 	lit_darkness = -1.0
 	# Rebuild resets interior yaw on a normal door traversal, not on restore.
@@ -222,5 +285,15 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var before: Array[Vector3] = []
+	if day.city and not menu and not dressing.visible:
+		for actor in patrol:
+			before.append(actor.position)
 	super._physics_process(delta)
+	for i in range(before.size()):
+		var actor := patrol[i]
+		if actor.visible:
+			var travel := actor.position-before[i]
+			var step := Vector2(travel.x,travel.z) if travel.length()<0.3 else Vector2.ZERO
+			actor.advance(delta,step,day.city.staff[i].t.npc_face,false,false,false)
 	_checkpoint()

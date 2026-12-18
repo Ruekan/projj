@@ -4,6 +4,8 @@ const Travel := preload("res://game/travel.gd")
 const Watch := preload("res://game/watch.gd")
 const Map := Travel.Map
 const Site := Map.Site
+const City := preload("res://game/city.gd")
+var city: City
 const OPEN := 480
 const CLOSE := 1080
 const DAY := 1440
@@ -39,6 +41,11 @@ var trespass := false
 var last_incident := ""
 var recoveries := 0
 var relief_day := 0
+
+
+func enable_city() -> void:
+	if not city:
+		city = City.new(t,now)
 
 
 func minute() -> int:
@@ -90,8 +97,16 @@ func _shortfall(price: int) -> void:
 	reject("Dir fehlt 1 Kupfer." if missing == 1 else "Dir fehlen %d Kupfer." % missing)
 
 
-func _minute(rest: bool) -> void:
+func _minute(rest: bool, skip: bool = true) -> void:
 	now += 1
+	if city and minute()%30==0:
+		city.schedule(minute())
+		if t.room.begins_with("01.") and minute()==720:
+			tell("Mittagsglocke. Die Wache wechselt den Posten.",14)
+		if city.public_room(t.room,posmod(minute()-1,DAY)) and not city.public_room(t.room,minute()) and not trespass:
+			tell("Besuchszeit vorbei. Der Rückweg bleibt frei.",25)
+	if city and skip:
+		city.tick(1.0,now,darkness(),trespass)
 	if minute() == 0:
 		jobs = 0
 		hired_today = false
@@ -116,9 +131,9 @@ func _minute(rest: bool) -> void:
 		health = minf(100, health + 0.045)
 
 
-func advance(minutes: int, rest: bool = false) -> bool:
+func advance(minutes: int, rest: bool = false, skip: bool = true) -> bool:
 	for i in range(minutes):
-		_minute(rest)
+		_minute(rest,skip)
 		if health <= 0:
 			for j in range(180):
 				_minute(true)
@@ -129,6 +144,8 @@ func advance(minutes: int, rest: bool = false) -> bool:
 			t.room = Map.MARKET
 			t.foot = Map.START
 			watch.leave()
+			if city:
+				city.leave()
 			trespass = false
 			recoveries += 1
 			reject("Ohnmacht. Nach 3 Stunden am Brunnen erwacht.")
@@ -146,17 +163,24 @@ func tick(seconds: float, move: Vector2, quiet: bool, sprint: bool) -> void:
 		energy = maxf(0, energy - distance * 0.008)
 	if pace >= 16:
 		pace = fmod(pace, 16)
-		var wooden := t.room in [Map.STORE, Map.SHOP]
+		var wooden := t.map.floorboards(t.room)
 		var volume := (105 if running else (9 if quiet else 39)) + (14 if wooden else 0)
-		watch.sound(volume + (25 if loaded() else 0))
+		var radius := volume + (25 if loaded() else 0)
+		watch.sound(radius)
+		if city:
+			city.sound(radius)
 		if audio == 0 and not quiet:
 			audio = 12 if wooden else 10
 	fraction += seconds * (12 if fast else 1)
 	if fraction >= 1:
 		var whole := floori(fraction)
 		fraction -= whole
-		advance(whole)
+		advance(whole,false,false)
 	watch.tick(seconds, now, darkness())
+	if city:
+		var warning := city.tick(seconds,now,darkness(),trespass)
+		if warning:
+			reject(warning)
 	if trespass and watch.recognized and watch.witnessed.is_empty():
 		watch.incident("Zutritt", now)
 	if watch.witnessed != last_incident:
@@ -173,6 +197,8 @@ func _exit_route(p: Site.Passage) -> bool:
 func legal(p: Site.Passage) -> bool:
 	if t.room not in [p.a, p.b]:
 		return false
+	if city and not p.id.begins_with("05."):
+		return city.legal(p,minute())
 	if _exit_route(p):
 		return true
 	if not allowed("enter", t.map.other(t.room, p)):
@@ -186,9 +212,9 @@ func blocked(p: Site.Passage) -> bool:
 
 func label(id: String) -> String:
 	if not t.map.edges.has(id):
-		return Map.NAMES.get(id, "")
+		return t.map.title(id)
 	var p := t.map.edges[id]
-	var dest: String = Map.NAMES[t.map.other(t.room, p)]
+	var dest := city.sign(p) if city and not p.id.begins_with("05.") else t.map.title(t.map.other(t.room,p))
 	if blocked(p):
 		return dest + " - verriegelt"
 	if not legal(p):
@@ -197,13 +223,40 @@ func label(id: String) -> String:
 
 
 func _cross(p: Site.Passage) -> void:
+	var intruding := trespass
 	var authorized := legal(p)
 	var rattled: bool = t.latched.get(p.id, false)
 	if not t.cross(p.id, key):
+		if city and city.plan.locks.has(p.id) and rattled:
+			var source := city.sound(190)
+			var reason := "Verriegelt. "
+			if source:
+				reason += source+" hört das Rütteln."
+			else:
+				reason += "Schlossstufe %d. Kein passender Schlüssel." % p.lock_level
+			reject(reason,14)
+			return
 		reject("Verriegelt. Dir fehlt der passende Schlüssel." if blocked(p) else "Der Durchgang ist blockiert.", 14)
 		return
 	trespass = not authorized
 	watch.leave()
+	if city:
+		city.leave()
+		if not p.id.begins_with("05."):
+			if t.room==Map.WORK:
+				trespass = not allowed("enter",t.room)
+			elif city.public_room(t.room,minute()):
+				trespass = false
+			elif intruding or (t.map.rooms[t.room].zone!="public" and t.room!=City.Plan.MAIL):
+				trespass = true
+			var sound := city.sound(158 if rattled else (63 if p.kind=="door" else 15))
+			if sound:
+				tell(sound+" prüft das Geräusch.",25)
+			elif trespass:
+				tell("Privatbereich. Zutritt unerlaubt." if t.map.rooms[t.room].zone=="private" else "Dienstbereich. Unbefugter Zutritt.",25)
+			else:
+				tell(t.map.title(t.room),13 if p.kind=="door" else 11)
+			return
 	var heard := watch.sound(158 if rattled else (63 if p.kind == "door" else 15))
 	if trespass:
 		watch.incident("Zutritt", now)
@@ -212,7 +265,7 @@ func _cross(p: Site.Passage) -> void:
 	elif trespass:
 		tell("Zutritt unerlaubt - umkehren mit E", 25)
 	else:
-		tell(Map.NAMES[t.room], 13 if p.kind == "door" else 11)
+		tell(t.map.title(t.room), 13 if p.kind == "door" else 11)
 
 
 func options() -> Dictionary:
@@ -221,10 +274,10 @@ func options() -> Dictionary:
 	if t.map.edges.has(id):
 		var p := t.map.edges[id]
 		if blocked(p):
-			list.locked = "Schloss prüfen"
+			list.locked = "Am Schloss rütteln · laut" if city and id in city.plan.locks else "Schloss prüfen"
 		else:
 			list.cross = "Weiter - " + label(id)
-		if p.kind == "door" and t.free_exit(p):
+		if p.kind == "door" and p.lock_level>0 and t.free_exit(p) and (not city or city.plan.locks.get(id)!=6):
 			list.bolt = "Riegel lösen - laut" if t.latched[id] else "Verriegeln - laut"
 	match id:
 		"well":
@@ -235,10 +288,10 @@ func options() -> Dictionary:
 			list.work = "Kisten tragen - 2 Std. / +12 K"
 		"bread":
 			list.buy = "Brot kaufen - %d K / Vorrat %d" % [BREAD_PRICE, bread_stock]
-		"bed":
+		"bed", "19.bed":
 			list.sleep = "Bis 08.00 schlafen - frei"
 			list.rest = "Eine Stunde ruhen"
-			if iron in [Iron.OWN, Iron.STOLEN]:
+			if id=="bed" and iron in [Iron.OWN, Iron.STOLEN]:
 				list.stash = "Eisen wieder mitnehmen" if stashed else "Eisen am Stroh ablegen"
 		Map.DESK:
 			if not key:
@@ -283,6 +336,10 @@ func act(action: String) -> void:
 			_cross(t.map.edges[id])
 		"bolt":
 			if t.bolt(id):
+				if city and city.plan.locks.has(id):
+					var source := city.sound(190)
+					tell(source+" hört den Riegel und sucht." if source else "Der Riegel klirrt.",14)
+					return
 				var heard := watch.sound(190)
 				if t.latched[id] == false and id in [Map.INNER, Map.BACK] and not allowed("unlock", id):
 					watch.incident("Riegel geöffnet", now)

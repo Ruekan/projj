@@ -1,6 +1,6 @@
 # K01 · Die 25 Häuser
 
-[Zur Konzeptphase](K01.md) · Entwurfsstand vom 18.12.2026
+[Zur Konzeptphase](K01.md) · Entwurfsstand vom 18.12.2026 · [Spielbarer Stand und Abweichungen in P04](P04.md)
 
 Die Nummern entsprechen den letzten beiden Stellen der Katalog-ID `buildings_NN`. Die Namen dienen der Orientierung. Ein Haus braucht so viel Platz, wie sein Alltag und seine Entscheidungen verlangen. Der Schmied hat gute Gründe, Kunden, Lieferungen und Familie zu trennen. Wer in einer Kate lebt, teilt sich womöglich sogar den Schlafraum.
 

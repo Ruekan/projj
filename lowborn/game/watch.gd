@@ -20,6 +20,7 @@ var noise := 0.0
 var path := PackedVector2Array()
 var grid := AStarGrid2D.new()
 var turn := 0.0
+var patrolling := false
 
 
 func _init(travel: Travel) -> void:
@@ -28,6 +29,8 @@ func _init(travel: Travel) -> void:
 
 
 func _grid() -> void:
+	# Two rooms may have the same size but completely different furniture.
+	grid.clear()
 	grid.region = Rect2i(Vector2i.ZERO, Vector2i(t.map.size(t.npc_room) / 8))
 	grid.cell_size = Vector2(8, 8)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
@@ -71,11 +74,14 @@ func sound(radius: float) -> bool:
 	var origin := t.foot
 	if t.room != t.npc_room:
 		var connected := false
-		for edge in Map.SITE.passages:
+		for id in t.map.rooms[t.npc_room].passages:
+			var edge := t.map.edges[id]
 			if t.room not in [edge.a, edge.b] or t.map.other(t.room, edge) != t.npc_room:
 				continue
 			radius -= t.foot.distance_to(t.map.anchor(t.room, edge))
 			radius -= 48.0 if edge.kind == "door" else 12.0
+			if patrolling and t.latched.get(edge.id,false):
+				radius -= 32.0
 			origin = t.map.anchor(t.npc_room, edge)
 			connected = true
 			break
@@ -127,7 +133,7 @@ func tick(seconds: float, now: int, darkness: float) -> void:
 		t.yield_space()
 		if t.npc.distance_to(heard) > 1:
 			t.npc_face = t.npc.direction_to(heard)
-	else:
+	elif not patrolling:
 		turn += seconds
 		if turn >= 4:
 			turn -= 4

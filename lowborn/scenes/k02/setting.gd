@@ -95,8 +95,8 @@ func contact(p: Vector3, width: float, depth: float, parent: Node3D) -> MeshInst
 
 func _ground() -> void:
 	var size := at(map.size(room))
-	var outdoors := room == Map.MARKET
-	var floorboards := room in [Map.SHOP, Map.STORE]
+	var outdoors := map.outside(room)
+	var floorboards := map.floorboards(room)
 	var shape := Vector3(1.7, 0, 0.33) if floorboards else Vector3(0.68, 0, 0.42)
 	if style == 2 and not floorboards:
 		shape = Vector3(0.625, 0, 0.625)
@@ -112,11 +112,16 @@ func _ground() -> void:
 			if dx <= 0.05 or dz <= 0.05:
 				continue
 			var base: Color = Color("a76a44") if floorboards else STONE[style]
-			if outdoors or room == Map.YARD:
+			if outdoors or map.yard(room):
 				if not outdoors or (z < 16.1 and (x < 7 or x > 23 or x > 10 and x < 20)):
 					base = Color("9e7858") if style != 2 else Color("614858")
-				if outdoors and (z < 2.1 or z > 25.7 or x < 3 or x > 26):
+				if outdoors and (z < 2.1 or z > size.z-2.3 or x < 3 or x > size.x-4):
 					base = LEAF[style].darkened(0.27)
+				if outdoors and room!=Map.MARKET:
+					if room=="street.land":
+						base = Color("a58455") if absf(z-17)<2.5 or absf(z-4)<2.2 else LEAF[style]
+					elif z>14.3 and z<20:
+						base = STONE[style].lerp(Color("ac8571"),0.31)
 				if style == SELECTED:
 					var band := minf(absf(x-15.15),absf(x-14.47))
 					if outdoors and z>16.5 and z<21.5 and band<0.24:
@@ -259,13 +264,24 @@ func _door(p: Vector3, yaw: float, parent: Node3D, key: String, low: bool = fals
 	bolts[key] = flush(parent)
 
 
-func _house(parent: Node3D, pos: Vector3, width: float, depth: float, main: bool) -> void:
+func _house(parent: Node3D, pos: Vector3, width: float, depth: float, main: bool, estate: String = "") -> void:
 	var eave := 4.95 if main else 4.15
 	var rise := width * (0.49 if style == 1 else (0.43 if style == SELECTED else 0.39))
 	var side := width/2
 	var back := pos - Z*depth/2
 	var plaster: Color = PLASTER[style] if main else shade(PLASTER[style], 0.13)
 	var slate: Color = ROOF[style] if main else shade(ROOF[style], 0.24)
+	if estate in ["16","17","18","23","25"]:
+		slate = Color("a5814b").lerp(slate,0.2)
+		plaster = plaster.lerp(WOOD,0.43)
+		rise *= 0.81
+	elif estate in ["20","21","22","09"]:
+		plaster = STONE[style].lightened(0.13)
+		slate = slate.darkened(0.28)
+		eave = 4.65
+	elif estate in ["02","06","07","11","14","24"]:
+		slate = slate.lerp(Color("ab573c"),0.84)
+		plaster = plaster.lerp(Color("e5b678"),0.46)
 	box(back + Y*(eave*0.5), width, eave, depth, plaster)
 	box(back + Y*0.4, width+0.1, 0.8, depth+0.1, STONE[style])
 	for dir: int in [-1, 1]:
@@ -429,10 +445,15 @@ func _square() -> void:
 	flush(body)
 
 
+func _windows(width: float) -> Array[float]:
+	var result: Array[float] = [4.6,width-3.4]
+	return result
+
+
 func _inside() -> void:
 	var size := at(map.size(room))
 	var tint: Color = PLASTER[style].darkened(0.13)
-	var height := 1.4 if room == Map.YARD else 3.2
+	var height := 1.4 if map.yard(room) else 3.2
 	var mid := Vector3(size.x*0.5, 0, size.z*0.5)
 	box(mid - Y*0.32, size.x + 0.4, 0.56, size.z + 0.4, WOOD)
 	for s: int in [-1, 1]:
@@ -444,7 +465,7 @@ func _inside() -> void:
 		box(wall + Y*0.25, size.x+0.23, 0.22, 0.45, WOOD)
 		for j in range(int(size.x/2)+1):
 			box(Vector3(j*2.0, h*0.5, wall.z), 0.21, h+0.18, 0.46, WOOD)
-		for n in range(6):
+		for n in range(int(size.z/2)):
 			var side := Vector3(size.x*(0.5+0.5*s), 0, n*2+1)
 			var sh := 0.43 if n >= 3 else 1.18
 			box(side+Y*sh*0.5, 0.26, sh, 2.0, tint)
@@ -454,14 +475,17 @@ func _inside() -> void:
 	if room == Map.WORK and style == SELECTED:
 		_workshop()
 		flush(body)
-	if room != Map.YARD:
-		for x: float in [4.6, size.x-3.4]:
+	if not map.yard(room):
+		for x in _windows(size.x):
 			_window(Vector3(x, 1.98, 0.26), body, false)
 			_lamp(Vector3(x, 2.2, 0.82), 5, 1.65, body)
 	for p in map.points[room]:
 		if not map.edges.has(p):
 			continue
 		var center := at(map.points[room][p])
+		if map.edges[p].kind=="stairs":
+			_stairs(center,p)
+			continue
 		var yaw := 0.0
 		if center.x < 2:
 			yaw = PI/2
@@ -486,6 +510,10 @@ func _inside() -> void:
 			box(rug + Z*s*1.44+Y*0.014, 3.4, 0.01, 0.08, GOLD)
 		box(rug+Y*0.015, 1.25, 0.014, 1.25, GOLD, Basis(Y, PI/4))
 		box(rug+Y*0.024, 1.05, 0.014, 1.05, CLOTH[style], Basis(Y, PI/4))
+
+
+func _stairs(_center: Vector3, _id: String) -> void:
+	pass
 
 
 func _workshop() -> void:

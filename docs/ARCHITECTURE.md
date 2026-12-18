@@ -1,12 +1,16 @@
 # LOWBORN · Architektur und Zielbild
 
-## Laufender Stand P01 bis P03 und K02
+## Laufender Stand P01 bis P04 und K02
 
 [Markttag](P01-P02.md) bindet das Regelwerk aus P00 ein. In lowborn/game/ übersetzt smithy_map.gd die Anker in Pixel und enthält feste Hindernisse. travel.gd bewegt den Fußpunkt und hält Riegel und Positionen. day.gd verwaltet Minuten, Versorgung, Rechte, Transaktionen und die einzige Eisenmenge. watch.gd nutzt AStarGrid2D zur Suche und trennt gehörten Ort, letzte Sichtung und erkannte Tat. Die Skripte besitzen keine Szenenknoten. Unter lowborn/scenes/ bündelt day.gd Eingabe, Menüs und Ton. Die 2D-Fassung nutzt quarter.gd und day_hud.gd. Die [2,5D-Hauptszene](K02.md) verwendet k02/showcase.gd mit markttag_hud.gd und gemeinsamer Simulation. Nur k02.tscn aktiviert die Stil- und Lichtprobe. Die Raumgeometrie in k02/setting.gd entsteht beim ersten Besuch aus der Karte und wird bei der Rückkehr wiederverwendet. 16 Einheiten entsprechen einem Meter auf der XZ-Ebene. Kamera und Ausblendungen betreffen allein die Darstellung.
 
 [P03](P03.md) ergänzt scenes/markttag.gd als Steuerung für die Hauptszene. game/save_state.gd erfasst die Felder der Simulation, die Kamerawerte und die bestätigte Anprobe. Es prüft Typen, Grenzen, bekannte IDs, Rechte, begehbare Orte und Beobachtungszustand in einer getrennten Instanz. Das Suchgitter wird für den gespeicherten Raum rekonstruiert. Nur nach erfolgreicher Prüfung übernimmt die Szene den neuen Zustand und verbindet Welt, Figuren und Anzeige. Die Simulation nutzt bisher feste Zeitregeln und keinen Zufall.
 
 game/save_store.gd schreibt pro Platz zwei Generationen mit gemeinsamer fortlaufender Nummer für die Auswahl. Die Datei enthält die Kennung LOWBORN, eine SHA-256-Prüfsumme und UTF-8-JSON, begrenzt auf 128 KiB. Dezimale Zeitschritte und Messwerte der Simulation werden als acht Byte in Hexadezimalschreibweise erhalten, damit Schwellenwerte identisch bleiben. Format 2 enthält die Ansicht. Der Migrationsfall 1 ohne Ansicht ist ein Testformat und verwendet Standardwerte. Vor P03 gab es keine veröffentlichten Spielstände. Neuere Formate sperren den Platz für Schreibvorgänge. Temporäre Dateien werden nach dem Schreiben erneut geprüft. Bei einem Abbruch ignoriert die Auswahl übrig gebliebene temporäre Dateien.
+
+[P04](P04.md) aktiviert die Stadt in F5. game/city_plan.gd erweitert die Raumdefinitionen auf einer Kopie der Schmiede. Beide Straßenhälften am Markt bleiben auf einer gemeinsamen Fläche. Alle weiteren Wechsel benutzen paarige Anker. game/city.gd trennt Zeitfenster und Riegelstellung. game/civic_watch.gd führt je Person eine eigene Route und Wahrnehmung auf der gemeinsamen Karte. Die Bodenart gilt für Schritte und Darstellung. Die Szene hält maximal neun Bereiche im Speicher. Beim Verlassen bleibt der Zustand in der Simulation.
+
+Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen, Suche, individuellen Zeugeneinträgen und dem letzten bekannten Vorfall. Beim Laden älterer Formate ergänzt F5 die neuen Türen und Posten passend zur Spielzeit. Das Laden allein schreibt keine Datei. Die isolierten F6-Studien behalten ihren bisherigen Umfang.
 
 ## Ausbau
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.

@@ -2,7 +2,7 @@ extends RefCounted
 ## Pure, versioned data. Never load resources, script paths or object instances from disk.
 const Day := preload("res://game/day.gd")
 const Map := Day.Map
-const VERSION := 2
+const VERSION := 3
 const IRON := ["stock", "own", "loan", "stolen", "delivered"]
 const INCIDENTS := ["", "Zutritt", "Riegel geöffnet", "Diebstahl"]
 const CLOCK := ["now","fraction","copper","loaves","bread_stock","stashed","key","shift_end",
@@ -12,6 +12,9 @@ const TRAVEL := ["room","foot","face","moving","npc_room","npc","npc_face"]
 const WATCH := ["asleep","search","heard","last_seen","last_room","exposure","in_sight",
 	"recognized","event","event_left","witnessed","witnessed_at","witnessed_room","noise","turn"]
 const LIMIT := 2147483647
+const OFFICER := ["npc_room","npc","npc_face"]
+const DUTY := ["destination","gate","goal"]
+const CITY := ["incident","seen_at"]
 var day: Day
 var outfit: Array[int] = []
 var zoom := 1.0
@@ -46,10 +49,13 @@ static func capture(d: Day, parts: Array[int], scale: float, angle: int, facing:
 	# The first outdoor frame may still have the indoor camera's -1 turn.
 	if d.t.map.outside(d.t.room):
 		angle = posmod(angle,8)
-	return {"version":VERSION, "serial":0, "day":_fields(d,CLOCK), "iron":IRON[d.iron],
+	var snapshot := {"version":VERSION if d.city else 2, "serial":0, "day":_fields(d,CLOCK), "iron":IRON[d.iron],
 		"travel":_fields(d.t,TRAVEL), "doors":d.t.latched.duplicate(),
 		"watch":_fields(d.watch,WATCH), "path":path,
 		"view":{"outfit":parts.duplicate(),"zoom":scale,"turn":angle,"heading":facing}}
+	if d.city:
+		snapshot.city = _city_data(d.city)
+	return snapshot
 
 
 static func _number(x: Variant, lo: float, hi: float) -> bool:
@@ -125,7 +131,7 @@ func _valid_travel(d: Day, doors: Variant) -> bool:
 	var t := d.t
 	if not t.map.rooms.has(t.room) or t.face<0 or t.face>3 or not t.map.clear(t.room,t.foot):
 		return false
-	if t.map.outside(t.room) and (t.room==Map.LANE)!=(t.foot.y<190):
+	if t.map.old_street(t.room) and (t.room==Map.LANE)!=(t.foot.y<190):
 		return false
 	var workshop := d.minute()>=720 and d.minute()<840
 	if t.npc_room!=(Map.WORK if workshop else Map.STORE) or not t.map.clear(t.npc_room,t.npc):
@@ -141,17 +147,16 @@ func _valid_travel(d: Day, doors: Variant) -> bool:
 	return true
 
 
-func _valid_watch(d: Day, path: Variant) -> bool:
-	var w := d.watch
-	var t := d.t
+func _valid_watch(d: Day, path: Variant, w: Day.Watch, rooms: Array) -> bool:
+	var t := w.t
 	if w.event not in INCIDENTS or w.witnessed not in INCIDENTS or d.last_incident not in INCIDENTS:
 		return false
 	if w.witnessed=="":
 		if w.witnessed_room!="" or w.witnessed_at!=-1:
 			return false
-	elif w.witnessed_room not in [Map.STORE,Map.WORK] or w.witnessed_at<0 or w.witnessed_at>d.now:
+	elif w.witnessed_room not in rooms or w.witnessed_at<0 or w.witnessed_at>d.now:
 		return false
-	if w.last_room not in ["",Map.STORE,Map.WORK] or w.search>4.5 or w.event_left>1.15 or w.noise>190:
+	if (w.last_room!="" and w.last_room not in rooms) or w.search>4.5 or w.event_left>1.15 or w.noise>190:
 		return false
 	if w.in_sight and (t.room!=t.npc_room or w.asleep):
 		return false
@@ -165,13 +170,61 @@ func _valid_watch(d: Day, path: Variant) -> bool:
 		return false
 	# Rebuild the static navigation grid without rescheduling the observer.
 	w._grid()
+	return _restore_path(t,path,w.path)
+
+
+func _restore_path(t: Day.Travel, path: Variant, points: PackedVector2Array) -> bool:
+	if not path is Array or path.size()>1152:
+		return false
+	points.clear()
 	for pair: Variant in path:
 		if not _point(pair):
 			return false
 		var point := Vector2(pair[0],pair[1])
 		if not t.map.clear(t.npc_room,point) or point.snapped(Vector2(8,8))!=point:
 			return false
-		w.path.append(point)
+		points.append(point)
+	return true
+
+
+static func _city_data(city: Day.City) -> Dictionary:
+	var staff := []
+	for person in city.staff:
+		var data := {"body":_fields(person.t,OFFICER),"duty":_fields(person,DUTY),
+			"watch":_fields(person.sense,WATCH),"route":[],"path":[]}
+		for p in person.route:
+			data.route.append([p.x,p.y])
+		for p in person.sense.path:
+			data.path.append([p.x,p.y])
+		staff.append(data)
+	return {"event":_fields(city,CITY),"staff":staff}
+
+
+func _restore_city(d: Day, data: Variant) -> bool:
+	if not data is Dictionary or not data.get("staff") is Array or data.staff.size()!=d.city.staff.size():
+		return false
+	if not _apply(d.city,data.get("event"),CITY) or d.city.seen_at>d.now:
+		return false
+	if d.city.incident!="" and d.city.incident not in Day.City.Officer.NAMES:
+		return false
+	for i in range(d.city.staff.size()):
+		var person := d.city.staff[i]
+		var row: Variant = data.staff[i]
+		if not row is Dictionary or not _apply(person.t,row.get("body"),OFFICER) or not _apply(person,row.get("duty"),DUTY):
+			return false
+		person.sync(d.t)
+		var t := person.t
+		var rooms := [Day.City.Plan.MAIL,Day.City.Plan.CLERK] if i==2 else [Day.City.Plan.HALL,Day.City.Plan.GUARD,Day.City.Plan.DUTY]
+		if t.npc_room not in rooms or not t.map.clear(t.npc_room,t.npc) or not is_equal_approx(t.npc_face.length(),1.0):
+			return false
+		if person.gate and (person.gate not in Day.City.Officer.ROUTE or person.gate not in t.map.rooms[t.npc_room].passages):
+			return false
+		if person.destination and person.destination not in rooms:
+			return false
+		if not _apply(person.sense,row.get("watch"),WATCH) or not _valid_watch(d,row.get("path"),person.sense,rooms):
+			return false
+		if not _restore_path(t,row.get("route"),person.route):
+			return false
 	return true
 
 
@@ -214,10 +267,16 @@ func restore(data: Dictionary, options: Array, defaults: Array) -> bool:
 	if not _apply(candidate,data.get("day"),CLOCK) or not _valid_day(candidate):
 		return false
 	problem = "Ungültiger Ort oder Türzustand."
+	if data.version==3:
+		candidate.enable_city()
 	if not _apply(candidate.t,data.get("travel"),TRAVEL) or not _valid_travel(candidate,data.get("doors")):
 		return false
+	if candidate.city:
+		problem = "Ungültige Rathauswache."
+		if not _restore_city(candidate,data.get("city")):
+			return false
 	problem = "Ungültige Beobachtung oder Route."
-	if not _apply(candidate.watch,data.get("watch"),WATCH) or not _valid_watch(candidate,data.get("path")):
+	if not _apply(candidate.watch,data.get("watch"),WATCH) or not _valid_watch(candidate,data.get("path"),candidate.watch,[Map.STORE,Map.WORK]):
 		return false
 	problem = "Ungültige Kamera oder Kleidung."
 	if not _view(data.get("view"),options,candidate.t.map.outside(candidate.t.room)):
@@ -230,4 +289,4 @@ func restore(data: Dictionary, options: Array, defaults: Array) -> bool:
 
 func summary() -> String:
 	return "Tag %d   ·   %02d:%02d   ·   %s   ·   %d Kupfer" % [
-		day.number(),day.minute()/60,day.minute()%60,Map.NAMES[day.t.room],day.copper]
+		day.number(),day.minute()/60,day.minute()%60,day.t.map.title(day.t.room),day.copper]

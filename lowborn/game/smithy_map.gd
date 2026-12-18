@@ -34,6 +34,29 @@ var rooms: Dictionary[String, Site.Room] = {}
 var edges: Dictionary[String, Site.Passage] = {}
 var props: Dictionary[String, Array] = {}
 var points: Dictionary[String, Dictionary] = {}
+var titles := NAMES.duplicate()
+var building_titles: Dictionary[String,String] = {}
+var fronts: Dictionary[String,String] = {}
+var backs: Dictionary[String,String] = {}
+var room_art: Dictionary[String,String] = {}
+var street_signs: Dictionary[String,String] = {}
+
+
+func title(id: String) -> String:
+	return titles.get(id,"")
+
+
+func floorboards(id: String) -> bool:
+	return id in [SHOP,STORE] or (id in room_art and not outside(id) and not yard(id)
+		and ".ug." not in id and room_art[id] not in ["hall","jail","church","vault"])
+
+
+func yard(id: String) -> bool:
+	return id==YARD or room_art.get(id,"") in ["yard","garden","wash"]
+
+
+func old_street(id: String) -> bool:
+	return id in [MARKET,LANE]
 
 
 func _init() -> void:
@@ -56,21 +79,23 @@ func outside(id: String) -> bool:
 
 
 func layer(id: String) -> String:
-	return MARKET if outside(id) else id
+	return MARKET if old_street(id) else id
 
 
 func size(id: String) -> Vector2:
-	return STREET if outside(id) else Vector2(rooms[id].size) * 16
+	return STREET if old_street(id) else Vector2(rooms[id].size) * 16
 
 
 func bounds(id: String) -> Rect2:
-	if outside(id):
+	if old_street(id):
 		return Rect2(24, 44, STREET.x - 48, STREET.y - 72)
 	return Rect2(Vector2(10, 19), size(id) - Vector2(20, 27))
 
 
 func anchor(room: String, p: Site.Passage) -> Vector2:
 	var origin := Vector2.ZERO
+	if p.id.begins_with("road."):
+		return Vector2(p.anchor_a if room == p.a else p.anchor_b) * 16 + Vector2(8, 8)
 	if room == MARKET:
 		origin = Vector2(136, 256)
 	elif room == LANE:

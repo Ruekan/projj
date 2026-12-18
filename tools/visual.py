@@ -198,6 +198,15 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         if "VISUAL P03 OK 8" not in saves:
             raise RuntimeError("Visual P03 incomplete: " + saves[-800:])
         print("VISUAL P03 OK 8", flush=True)
+        town = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                     "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                     "--fixed-fps", "30", "--script", TOOLS / "capture_p04.gd",
+                     "--", out], game, env, render=True)
+        if "VISUAL P04 0 / " not in town or "Bilder 18" not in town or "118 Bereiche 290 Schwellen" not in town:
+            raise RuntimeError("Visual P04 incomplete: " + town[-800:])
+        for line in town.splitlines():
+            if line.startswith(("VISUAL Stadt ", "VISUAL P04 ")):
+                print(line, flush=True)
         for line in play.splitlines():
             if line.startswith("VISUAL Markttag "):
                 print(line, flush=True)

@@ -106,6 +106,10 @@ func _ready() -> void:
 	refresh()
 
 
+func _make_setting(layer: String, scene: Node3D) -> Setting:
+	return Setting.new(day.t.map, layer, style, scene)
+
+
 func _rebuild() -> void:
 	var begin := Time.get_ticks_usec()
 	if place:
@@ -118,7 +122,7 @@ func _rebuild() -> void:
 	if not cache.has(layer):
 		var scene := Node3D.new()
 		add_child(scene)
-		cache[layer] = Setting.new(day.t.map, layer, style, scene)
+		cache[layer] = _make_setting(layer,scene)
 	aimed_at = Vector2.INF
 	lit_darkness = -1.0
 	place = cache[layer]
@@ -141,7 +145,7 @@ func _rebuild() -> void:
 
 
 func _environment(dark: float, evening: bool) -> void:
-	var inside := place.room not in [Map.MARKET, Map.YARD]
+	var inside := not day.t.map.outside(place.room) and not day.t.map.yard(place.room)
 	var power := [0.85, 0.63, 0.55, 0.73][style] as float
 	sky.background_color = BG[style].lerp(Color("0e1020"),dark)
 	fill.visible = style == Setting.SELECTED
@@ -248,9 +252,10 @@ func _aim() -> void:
 		var chest := at + Vector3.UP*1.25
 		place.roof_group.visible = bounds.intersects_segment(feet,feet+ray*20)==null and \
 			eaves.intersects_segment(chest,chest+ray*20)==null
-		for house in place.neighbours:
-			house.visible = place.neighbours[house].intersects_segment(feet,feet+ray*20)==null
 		place.cutaway.visible = not place.roof_group.visible
+	for house in place.neighbours:
+		var chest := at+Vector3.UP*0.68
+		house.visible = place.neighbours[house].intersects_segment(chest,chest+ray*20)==null
 	for mesh in place.obstructions:
 		var box := mesh.get_aabb()
 		var feet := at + Vector3.UP*0.4
