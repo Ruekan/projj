@@ -40,9 +40,12 @@ func _shot(game: Game, label: String) -> bool:
 	var shot := root.get_texture().get_image()
 	if shot.get_size() != Game.SIZES[game.style]:
 		return false
-	if label == "Brunnen":
-		# Compare the actual projected torso with and without the player through the faded well.
-		var center := Vector2i(game.view.unproject_position(game.hero.position+Vector3.UP*1.25))
+	if label in ["Brunnen","D-Brunnen","D-Gasse","D-Nacht","D","D-Abend"]:
+		# Compare the actual projected torso with and without the player.
+		var chest := game.hero.position + Vector3.UP*1.25
+		if label == "D-Gasse":
+			chest = game.hero.chest.global_position + Vector3.UP*0.37
+		var center := Vector2i(game.view.unproject_position(chest))
 		game.hero.hide()
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
@@ -54,8 +57,8 @@ func _shot(game: Game, label: String) -> bool:
 				var diff := shot.get_pixel(x,y)-empty.get_pixel(x,y)
 				if maxf(absf(diff.r),maxf(absf(diff.g),absf(diff.b)))>0.08:
 					visible_pixels += 1
-		print("VISUAL K02 Brunnen pixels=",visible_pixels)
-		if visible_pixels<80:
+		print("VISUAL K02 ",label," pixels=",visible_pixels)
+		if visible_pixels < (80 if label == "Brunnen" else 200):
 			return false
 	var colors := {}
 	for y in range(4,shot.get_height(),12):
@@ -67,6 +70,45 @@ func _shot(game: Game, label: String) -> bool:
 		return false
 	seen[digest] = label
 	return shot.save_png(out.path_join("K02-"+label+".png")) == OK
+
+
+func _selected(game: Game) -> bool:
+	var t := game.day.t
+	game._key(KEY_4)
+	var views := {
+		"D-HUD":[Map.MARKET,Map.START,1.0], "D-Brunnen":[Map.MARKET,Vector2(214,322),1.0],
+		"D-Tor":[Map.MARKET,Vector2(243,303),0.62], "D-Laden":[Map.SHOP,Vector2(104,104),0.81],
+		"D-Feuer":[Map.WORK,Vector2(174,109),0.68], "D-Lager":[Map.STORE,Vector2(77,139),0.85],
+		"D-Hof":[Map.YARD,Vector2(97,86),0.92], "D-Gasse":[Map.LANE,Vector2(226,94),0.62]
+	}
+	for label: String in views:
+		t.room = views[label][0]
+		t.foot = views[label][1]
+		if not t.map.clear(t.room,t.foot):
+			push_error("Ungültiger Standpunkt " + label)
+			return false
+		game.zoom = views[label][2]
+		game.preview = label != "D-HUD"
+		game.dusk_test = label in ["D-Tor","D-Hof"]
+		game.night_test = label == "D-Gasse"
+		if label == "D-Feuer":
+			game.day.now = 12*60
+			game.day.watch.schedule(game.day.now)
+		if label == "D-Lager":
+			game.day.now = 15*60
+			game.day.watch.schedule(game.day.now)
+		var quiet := label == "D-Gasse"
+		if quiet:
+			game.hero.dress(Game.Look.new(2))
+		game.refresh()
+		var direction := Vector2(0.9,0.44) if quiet else Vector2.DOWN
+		game.hero.reset_motion(direction)
+		for j in range(23):
+			game.hero.advance(1.0/60,Vector2.RIGHT*0.036 if quiet else Vector2.ZERO,direction,quiet,false,false)
+		if not await _shot(game,label):
+			push_error("Ansicht " + label)
+			return false
+	return true
 
 
 func _run() -> void:
@@ -84,7 +126,7 @@ func _run() -> void:
 	root.add_child(game)
 	game.set_physics_process(false)
 	var t := game.day.t
-	for i in range(3):
+	for i in range(Game.Setting.NAMES.size()):
 		game.style = i
 		t.room = Map.MARKET
 		t.foot = MARKET_VIEW
@@ -100,6 +142,13 @@ func _run() -> void:
 			push_error("Markt " + label)
 			quit(1)
 			return
+		if i == Game.Setting.SELECTED:
+			game.dusk_test = true
+			if not await _shot(game,"D-Abend"):
+				push_error("Abend")
+				quit(1)
+				return
+			game.dusk_test = false
 		game.night_test = true
 		if not await _shot(game,label+"-Nacht"):
 			push_error("Nacht " + label)
@@ -127,5 +176,8 @@ func _run() -> void:
 			push_error("Ansicht " + label)
 			quit(1)
 			return
+	if not await _selected(game):
+		quit(1)
+		return
 	print("VISUAL K02 OK ",seen.size())
 	quit()

@@ -4,18 +4,20 @@ const Setting := preload("res://scenes/k02/setting.gd")
 const Actor := preload("res://scenes/k02/actor.gd")
 const Look := Actor.Look
 const Fitting := preload("res://scenes/k02/wardrobe.gd")
-const SIZES := [Vector2i(496,336), Vector2i(992,672), Vector2i(496,336)]
-const ANGLES := [30.0, 39.0, 34.0]
-const TURNS := [-14.0, 23.0, -30.0]
-const SPANS := [13.7, 15.3, 14.1]
-const SUN := [Color("ffdcad"), Color("fff3db"), Color("aebeff")]
-const SKY := [Color("a7b3d5"), Color("cfdbf9"), Color("8494ec")]
+const SIZES := [Vector2i(496,336), Vector2i(992,672), Vector2i(496,336), Vector2i(992,672)]
+const ANGLES := [30.0, 39.0, 34.0, 39.0]
+const TURNS := [-14.0, 23.0, -30.0, 23.0]
+const SPANS := [13.7, 15.3, 14.1, 15.3]
+const SUN := [Color("ffdcad"), Color("fff3db"), Color("aebeff"), Color("ffe6be")]
+const SKY := [Color("a7b3d5"), Color("cfdbf9"), Color("8494ec"), Color("c5d3fa")]
 const NIGHT := Color("6374bc")
-const BG := [Color("312339"), Color("63433c"), Color("17132e")]
-var style := 1
+const BG := [Color("312339"), Color("63433c"), Color("17132e"), Color("282232")]
+var style := Setting.SELECTED
 var zoom := 1.0
 var extra_turn := 0
 var night_test := false
+var dusk_test := false
+var fill := DirectionalLight3D.new()
 var view := Camera3D.new()
 var sun := DirectionalLight3D.new()
 var sky := Environment.new()
@@ -38,7 +40,7 @@ var preview := false
 
 
 func _ready() -> void:
-	get_window().title = "LOWBORN    /    K02    •    K Anprobe    1–3 Stil    Q/R Blick    Mausrad Zoom    T Lichtprobe    F4 Anzeige"
+	get_window().title = "LOWBORN    /    K02    •    1–4 Stil    K Anprobe    Q/R Blick    Mausrad Zoom    G Abend    T Nacht    F4 Anzeige"
 	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	sky.background_mode = Environment.BG_COLOR
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -55,6 +57,8 @@ func _ready() -> void:
 	sun.shadow_bias = 0.045
 	sun.shadow_normal_bias = 1.1
 	add_child(sun)
+	fill.light_cull_mask = 2
+	add_child(fill)
 	add_child(actors)
 	actors.add_child(hero)
 	actors.add_child(smith)
@@ -78,7 +82,7 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_outline_color", Color("110f1c"))
 	hud_layer.add_child(caption)
 	hud_layer.add_child(dressing)
-	day.tell("K Anprobe   1-3 Stil   Q/R Blick   H Hilfe", 0)
+	day.tell("1-4 Stil   K Anprobe   G Abend   T Nacht", 0)
 	refresh()
 
 
@@ -104,27 +108,48 @@ func _rebuild() -> void:
 		extra_turn = 0
 	var res: Vector2i = SIZES[style]
 	get_window().content_scale_size = res
-	get_viewport().msaa_3d = Viewport.MSAA_4X if style == 1 else Viewport.MSAA_DISABLED
+	get_viewport().msaa_3d = Viewport.MSAA_4X if style in [1,Setting.SELECTED] else Viewport.MSAA_DISABLED
 	var scale_factor := res.x / 248
 	hud.scale = Vector2.ONE * scale_factor
 	caption.add_theme_font_size_override("font_size", 5 * scale_factor)
 	caption.add_theme_constant_override("outline_size", scale_factor)
-	caption.position = Vector2(5, 33)*scale_factor
-	caption.text = "K02   /   " + Setting.TITLES[style] + "   " + Setting.NAMES[style] + "     ·     K  Anprobe"
+	caption.position = Vector2(5, 35)*scale_factor
 	last_style = style
 	build_us = Time.get_ticks_usec() - begin
 
 
 func _light() -> void:
 	var dark := 1.0 if night_test else day.darkness()
+	if dusk_test:
+		dark = 0.5
 	var inside := place.room not in [Map.MARKET, Map.YARD]
-	var power := [0.85, 0.63, 0.55][style] as float
-	sun.light_energy = (0.25 if inside else 0.73) * lerpf(power, 0.21, dark)
-	sun.light_color = SUN[style].lerp(NIGHT, dark)
+	var power := [0.85, 0.63, 0.55, 0.73][style] as float
 	sky.background_color = BG[style].lerp(Color("0e1020"),dark)
-	sky.ambient_light_color = SKY[style].lerp(NIGHT, dark)
-	sky.ambient_light_energy = lerpf(0.59 if style != 2 else 0.48, 0.38, dark)
-	var glow := maxf(dark, 0.88 if style == 2 else (0.75 if inside else 0.34))
+	var glow: float
+	fill.visible = style == Setting.SELECTED
+	if fill.visible:
+		# Sunset and moonlight are presentation only. The watch reads Day, never a lamp.
+		var dusk := sin(PI*dark) if dusk_test or day.minute() >= 12*60 else 0.0
+		var moon := smoothstep(0.55,1.0,dark)
+		sun.rotation_degrees = Vector3(-46+19*dusk,-33-23*dusk,0)
+		sun.light_color = SUN[style].lerp(Color("ff9c52"),dusk).lerp(Color("94adf2"),moon)
+		sun.light_energy = (0.24 if inside else 0.73) * lerpf(power+0.19*dusk,0.28,dark)
+		sky.ambient_light_color = SKY[style].lerp(Color("7d91d0"),dark)
+		sky.ambient_light_energy = lerpf(0.53,0.4,dark)-0.055*dusk
+		glow = (0.84 if inside else 0.31)+smoothstep(0.1,0.86,dark)*(0.44 if inside else 1.42)
+		if place.room == Map.WORK:
+			sky.ambient_light_energy *= 0.76
+			glow += 0.22
+		fill.basis = Basis.looking_at((-view.basis.z+view.basis.x*0.68).normalized(),Vector3.UP)
+		fill.light_color = Color("fff0da").lerp(Color("ccdfff"),dark)
+		fill.light_energy = 0.08+dark*0.33
+	else:
+		sun.rotation_degrees = Vector3(-46,-33,0)
+		sun.light_energy = (0.25 if inside else 0.73) * lerpf(power, 0.21, dark)
+		sun.light_color = SUN[style].lerp(NIGHT, dark)
+		sky.ambient_light_color = SKY[style].lerp(NIGHT, dark)
+		sky.ambient_light_energy = lerpf(0.59 if style != 2 else 0.48, 0.38, dark)
+		glow = maxf(dark, 0.88 if style == 2 else (0.75 if inside else 0.34))
 	for light in place.lanterns:
 		var strength: float = light.get_meta("power")
 		light.light_energy = strength * glow * (1.0 + 0.048*sin(9*world.anim + light.position.x))
@@ -203,6 +228,8 @@ func refresh() -> void:
 	_light()
 	# The P02 controller owns all game rules and menu choices.
 	super.refresh()
+	var probe := "   ·   Lichtprobe Nacht" if night_test else ("   ·   Lichtprobe Abend" if dusk_test else "")
+	caption.text = Setting.TITLES[style]+"   "+Setting.NAMES[style]+"    ·    K  Anprobe"+probe
 	caption.visible = menu.is_empty()
 	hud_layer.visible = not preview or menu != ""
 
@@ -266,15 +293,17 @@ func _key(k: Key) -> void:
 			hud.visible = false
 			caption.visible = false
 			dressing.open(hero.appearance)
-		KEY_F1, KEY_F2, KEY_F3, KEY_1, KEY_2, KEY_3:
+		KEY_F1, KEY_F2, KEY_F3, KEY_1, KEY_2, KEY_3, KEY_4:
 			style = k - KEY_F1 if k >= KEY_F1 else k - KEY_1
 			extra_turn = 0
 		KEY_Q, KEY_R:
 			var turn := extra_turn + (1 if k == KEY_Q else -1)
 			extra_turn = posmod(turn, 8) if day.t.map.outside(day.t.room) else clampi(turn, -1, 1)
-		KEY_T:
-			night_test = not night_test
-			day.tell("Lichtprobe - Uhr und Wahrnehmung unverändert" if night_test else "Tageslicht folgt Uhr", 0)
+		KEY_T, KEY_G:
+			night_test = k == KEY_T and not night_test
+			dusk_test = k == KEY_G and not dusk_test
+			var label := "Nacht" if night_test else "Abend"
+			day.tell(label+" nur zur Ansicht" if night_test or dusk_test else "Tageslicht folgt Uhr", 0)
 		KEY_F4:
 			preview = not preview
 		KEY_MINUS, KEY_KP_SUBTRACT:

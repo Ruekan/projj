@@ -39,6 +39,8 @@ func _init(outfit: Look) -> void:
 func _mount(parent: Node3D, origin: Vector3 = Vector3.ZERO) -> MeshInstance3D:
 	var part := g.flush(parent)
 	part.position = -origin
+	# Layer 2 receives the K02.3 fill light, normal scene lighting stays on layer 1.
+	part.set_layer_mask_value(2,true)
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	pivot = Vector3.ZERO
 	rot = Basis.IDENTITY

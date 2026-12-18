@@ -55,8 +55,10 @@ def _run(args, game, env, render=False):
 
 def k02_gallery(out: Path) -> None:
     from review_a05 import uri
-    names = [s + suffix for s in "ABC" for suffix in ("", "-Nacht", "-Werkstatt")]
+    names = [s + suffix for s in "ABCD" for suffix in ("", "-Nacht", "-Werkstatt")]
     names.extend(("HUD", "Brunnen", "Gasse", "Hof", "Laden", "Lager"))
+    names.extend("D-" + view for view in ("Abend", "HUD", "Brunnen", "Tor", "Laden", "Feuer",
+                                         "Lager", "Hof", "Gasse"))
     names.extend(("Wald", "Transport", "Lagerprobe", "Ranzen"))
     names.extend(prefix + str(i) for prefix in ("Anprobe", "Zyklus") for i in range(5))
     periods = json.loads((out / "K02-Zeiten.json").read_text("utf8"))
@@ -123,7 +125,7 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
                       "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
                       "--fixed-fps", "30", "--script", TOOLS / "capture_k02.gd",
                       "--", out], game, env, render=True)
-        if "VISUAL K02 OK 15" not in study:
+        if "VISUAL K02 OK 27" not in study:
             raise RuntimeError("Visual K02 incomplete: " + study[-800:])
         fitting = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
                         "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",

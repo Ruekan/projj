@@ -40,6 +40,72 @@ func approach(room: String, id: String) -> void:
 	game.refresh()
 
 
+func _direction() -> void:
+	var d := game.day
+	var t := d.t
+	var selected := Game.Setting.SELECTED
+	var sun := game.sun.light_color
+	var start := d.now
+	var foot := t.foot
+	var surface := game.place
+	var face := game.hero.appearance.parts.duplicate()
+	check(game.style==selected and surface.style==selected and game.fill.visible,"Start in D")
+	check(game.SIZES[selected]==game.SIZES[1] and root.content_scale_size==game.SIZES[1] and
+			root.msaa_3d==Viewport.MSAA_4X,"Auflösung und Kantenglättung")
+	check(game.ANGLES[selected]==game.ANGLES[1] and game.TURNS[selected]==game.TURNS[1] and
+			game.SPANS[selected]==game.SPANS[1],"Kamera wie B")
+	check(game.fill.light_cull_mask==2 and game.hero.cargo.layers==3 and
+			game.smith.cargo.layers==3,"Aufhellung nur für Figuren")
+	check(not _faded(), "Brunnen am Start vollständig")
+	t.foot = Vector2(214,322)
+	game.refresh()
+	check(_faded(),"Brunnen verdeckt sonst den Spieler")
+	t.foot = foot
+	game.refresh()
+	tap(KEY_G)
+	var evening := game.sun.light_color
+	check(game.dusk_test and not game.night_test and evening!=sun and evening.r>evening.b,"Abend")
+	tap(KEY_T)
+	var night := game.sun.light_color
+	check(not game.dusk_test and game.night_test and night.b>night.r and game.fill.light_energy>0.3,"Nacht")
+	tap(KEY_T)
+	check(not game.dusk_test and not game.night_test and game.sun.light_color==sun,"Zurück zur Uhr")
+	tap(KEY_G)
+	tap(KEY_G)
+	check(not game.dusk_test and game.sun.light_color==sun and game.place==surface,"Licht ohne Neuaufbau")
+	check(d.now==start and t.foot==foot and d.darkness()==0.0 and game.world.darkness==0.0 and
+			d.watch.exposure==0 and not d.watch.recognized,"Lichttest lässt Uhr und Wahrnehmung in Ruhe")
+	d.now = 1105
+	game.refresh()
+	check(game.sun.light_color.is_equal_approx(evening),"Automatisches Abendlicht")
+	d.now = 1170
+	game.refresh()
+	check(game.sun.light_color.is_equal_approx(night),"Automatisches Nachtlicht")
+	d.now = start
+	game.refresh()
+	tap(KEY_2)
+	check(not game.fill.visible and game.style==1,"Vergleich ohne Zusatzlicht")
+	tap(KEY_4)
+	tap(KEY_K)
+	tap(KEY_G)
+	tap(KEY_T)
+	tap(KEY_ESCAPE)
+	check(game.style==selected and not game.night_test and not game.dusk_test and
+			game.hero.appearance.parts==face and not game.dressing.visible,"Anprobe vor Lichtwechsel")
+	tap(KEY_H)
+	tap(KEY_1)
+	tap(KEY_G)
+	check(game.style==selected and game.menu!="" and not game.dusk_test,"Menü hat Vorrang")
+	tap(KEY_H)
+
+
+func _faded() -> bool:
+	for mesh in game.place.obstructions:
+		if mesh.material_override==game.place.faded:
+			return true
+	return false
+
+
 func _controls() -> void:
 	var t := game.day.t
 	var now := game.day.now
@@ -121,6 +187,9 @@ func _shift() -> void:
 	check(game.place == work and game.place.body.visible, "Werkstatt wiederverwendet")
 	tap(KEY_3)
 	check(d.iron == Iron.LOAN and d.shift() and d.copper == 12 and game.cache.size() == 1, "Wechsel mit Last")
+	tap(KEY_4)
+	check(game.style==Game.Setting.SELECTED and d.iron==Iron.LOAN and game.hero.cargo.visible and
+			game.place.room==Map.WORK and d.shift(),"Mit Barren nach D")
 	approach(Map.WORK,Map.ANVIL)
 	tap(KEY_E)
 	tap(KEY_1)
@@ -135,9 +204,14 @@ func _theft() -> void:
 	d.t.room = Map.LANE
 	approach(Map.LANE,Map.GATE)
 	check(game.place.cutaway.visible and not game.place.roof_group.visible, "Hintereingang")
+	tap(KEY_4)
+	tap(KEY_T)
+	check(game.style==Game.Setting.SELECTED and game.place.cutaway.visible and not game.smith.visible,"Liefergasse bei Nacht")
 	tap(KEY_E)
 	tap(KEY_1)
 	check(d.t.room == Map.YARD and d.trespass, "Unerlaubter Zutritt")
+	check(game.night_test and game.style==Game.Setting.SELECTED and d.darkness()==0 and not game.smith.visible,"Hof in D")
+	tap(KEY_T)
 	approach(Map.YARD,Map.BACK)
 	tap(KEY_E)
 	tap(KEY_1)
@@ -146,6 +220,7 @@ func _theft() -> void:
 	d.t.room = Map.STORE
 	approach(Map.STORE,Map.IRON)
 	check(game.smith.visible and game.place.iron.visible, "Schmied und Eisen")
+	tap(KEY_1)
 	tap(KEY_E)
 	tap(KEY_1)
 	tap(KEY_1)
@@ -165,6 +240,7 @@ func _run() -> void:
 	game.set_physics_process(false)
 	await process_frame
 	game._show()
+	_direction()
 	_controls()
 	_shift()
 	_theft()
