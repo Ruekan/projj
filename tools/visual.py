@@ -57,8 +57,14 @@ def k02_gallery(out: Path) -> None:
     from review_a05 import uri
     names = [s + suffix for s in "ABC" for suffix in ("", "-Nacht", "-Werkstatt")]
     names.extend(("HUD", "Brunnen", "Gasse", "Hof", "Laden", "Lager"))
+    names.extend(("Wald", "Transport", "Lagerprobe", "Ranzen"))
+    names.extend(prefix + str(i) for prefix in ("Anprobe", "Zyklus") for i in range(5))
+    periods = json.loads((out / "K02-Zeiten.json").read_text("utf8"))
+    if len(periods) != 5 or not all(0.1 < period < 3 for period in periods):
+        raise RuntimeError("Visual K02 invalid motion timing")
     shots = {name: uri((out / f"K02-{name}.png").read_bytes()) for name in names}
     page = (TOOLS / "review_k02.html").read_text("utf8")
+    page = page.replace("@PERIODS@", json.dumps(periods))
     (out / "LOWBORN_K02.html").write_text(page.replace("@IMAGES@", json.dumps(shots)), "utf8")
 
 
@@ -119,6 +125,13 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
                       "--", out], game, env, render=True)
         if "VISUAL K02 OK 15" not in study:
             raise RuntimeError("Visual K02 incomplete: " + study[-800:])
+        fitting = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                        "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                        "--fixed-fps", "30", "--script", TOOLS / "capture_fitting.gd",
+                        "--", out], game, env, render=True)
+        if "VISUAL ANPROBE OK 9 ZYKLEN 5" not in fitting:
+            raise RuntimeError("Visual Anprobe incomplete: " + fitting[-800:])
+        print("VISUAL ANPROBE OK 9 ZYKLEN 5", flush=True)
         k02_gallery(out)
         for line in study.splitlines():
             if line.startswith("VISUAL K02 "):

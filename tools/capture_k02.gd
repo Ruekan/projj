@@ -20,6 +20,8 @@ func _measure(game: Base, label: String) -> void:
 	var last := Time.get_ticks_usec()
 	for i in range(FRAMES):
 		game.world.anim += 1.0/30.0
+		if game is Game:
+			game.hero.advance(1.0/30.0,Vector2.ZERO,Vector2.ZERO,false,false,false)
 		game.refresh()
 		await RenderingServer.frame_post_draw
 		var now := Time.get_ticks_usec()
@@ -38,6 +40,23 @@ func _shot(game: Game, label: String) -> bool:
 	var shot := root.get_texture().get_image()
 	if shot.get_size() != Game.SIZES[game.style]:
 		return false
+	if label == "Brunnen":
+		# Compare the actual projected torso with and without the player through the faded well.
+		var center := Vector2i(game.view.unproject_position(game.hero.position+Vector3.UP*1.25))
+		game.hero.hide()
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		var empty := root.get_texture().get_image()
+		game.hero.show()
+		var visible_pixels := 0
+		for y in range(center.y-12,center.y+12):
+			for x in range(center.x-9,center.x+9):
+				var diff := shot.get_pixel(x,y)-empty.get_pixel(x,y)
+				if maxf(absf(diff.r),maxf(absf(diff.g),absf(diff.b)))>0.08:
+					visible_pixels += 1
+		print("VISUAL K02 Brunnen pixels=",visible_pixels)
+		if visible_pixels<80:
+			return false
 	var colors := {}
 	for y in range(4,shot.get_height(),12):
 		for x in range(4,shot.get_width(),12):

@@ -26,6 +26,14 @@ img{display:block;width:100%;height:auto;aspect-ratio:31/21}
 .photo:after{content:"⤢";position:absolute;bottom:10px;right:10px;background:#17141cdb;font-size:19px;width:32px;line-height:32px;border-radius:50%}
 p,footer{margin:8px 0 0;color:var(--dim);font-size:.93rem}
 h3 b{color:var(--gold);margin-right:12px;font:600 16px system-ui}
+#actors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#actors canvas{display:block;width:100%;height:auto}
+#actors p{text-align:center;margin-top:10px}
+#actors strong{display:block;color:#ffeed0;font-weight:600}
+#figures .row{margin-top:0}
+#wardrobe{margin-top:30px}
+#motion{border:1px solid var(--rule);padding:8px 18px;border-radius:4px;color:var(--gold)}
+@media(max-width:800px){#actors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 section{margin-top:42px;border-top:1px solid var(--rule);padding:24px 0}
 #other{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:20px;gap:14px}
 #other p{color:#e6dbc9}
@@ -39,7 +47,13 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 </style>
 <header><b>Lowborn</b><small>K02 &nbsp; / &nbsp; 2,5D-Studie</small></header>
 <main>
-<div class="row"><h1>Markt und Schmiede</h1>
+<section id="figures" style="border-top:0;margin-top:10px">
+<div class="row"><h1>Figuren und Kleidung</h1><button id="motion">Bewegung pausieren</button></div>
+<div id="actors"></div>
+<p>In Godot die Szene k02.tscn mit F6 starten. K öffnet die Anprobe. Mit Tab wechselst du die Vorlage und mit der Leertaste die Bewegung.</p>
+<div class="grid" id="wardrobe"></div>
+</section>
+<div class="row"><h2>Markt und Schmiede</h2>
 <nav aria-label="Ansicht"><button aria-pressed="true">Markt</button><button aria-pressed="false">Nacht</button><button aria-pressed="false">Werkstatt</button></nav>
 </div>
 <div class="grid" id="styles" aria-live="polite"></div>
@@ -48,7 +62,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px}
 <div class="grid" id="other"></div>
 </section>
 </main>
-<footer><span>15 Aufnahmen aus Godot 4.8 · Zum Vergrößern ein Bild anklicken</span><span>In Godot die Szene k02.tscn mit F6 starten und mit 1, 2 oder 3 wechseln.</span></footer>
+<footer><span>24 Aufnahmen und fünf Bewegungen aus Godot 4.8 · Zum Vergrößern ein Bild anklicken</span><span>In Godot die Szene k02.tscn mit F6 starten und mit 1, 2 oder 3 wechseln.</span></footer>
 <dialog aria-labelledby="title"><img id="full" alt=""><div class="row"><span id="title"></span><button id="close" autofocus>Schließen</button></div></dialog>
 <script>
 const shots = @IMAGES@;
@@ -58,6 +72,8 @@ const styles = [
  ["C","Kupfernacht","Kühle Schatten, gestufte Dächer und kräftige Lichtakzente. 496 × 336 Pixel."]
 ];
 const details = {HUD:"Spielansicht",Brunnen:"Sicht am Brunnen",Gasse:"Liefergasse",Hof:"Hinterhof",Laden:"Verkauf",Lager:"Eisenlager"};
+const figures = {Anprobe0:"Wanderer · Stand",Anprobe1:"Waldläufer · Gehen",Anprobe2:"Schmied · Rennen",Anprobe3:"Stadtwache · Schleichen",Anprobe4:"Tagelöhner · Tragen",Ranzen:"Eigene Auswahl · Ranzen",Wald:"Auf dem Markt",Transport:"Eisen tragen",Lagerprobe:"Beim Schmied"};
+const periods = @PERIODS@;
 const tabs = Array.from(document.querySelectorAll("nav button"));
 const modal = document.querySelector("dialog");
 function photo(id,label){
@@ -87,14 +103,57 @@ function show(index){
 }
 tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
 show(0);
-for(const [id,title] of Object.entries(details)){
+for(const [id,title] of Object.entries({...details,...figures})){
  const card = document.createElement("div");
  const caption = document.createElement("p");
  caption.textContent = title;
  card.append(photo(id,title),caption);
- document.getElementById("other").append(card);
+ document.getElementById(id in figures ? "wardrobe" : "other").append(card);
 }
 document.getElementById("close").onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal) modal.close()};
+const toggle = document.getElementById("motion");
+const players = periods.map((period,i)=>{
+ const title = figures["Anprobe"+i];
+ const canvas = document.createElement("canvas");
+ canvas.width=288;
+ canvas.height=396;
+ canvas.setAttribute("aria-label",title);
+ const context=canvas.getContext("2d");
+ const box=document.createElement("div");
+ const caption=document.createElement("p");
+ const [name,action]=title.split(" · ");
+ const label=document.createElement("strong");
+ label.textContent=name;
+ caption.append(label,action);
+ box.append(canvas,caption);
+ document.getElementById("actors").append(box);
+ const sheet=new Image();
+ sheet.src=shots["Zyklus"+i];
+ let last=-1;
+ return time=>{
+  const frame=Math.floor(24*time/(period*1000))%24;
+  if(frame!==last && sheet.naturalWidth){
+   context.drawImage(sheet,frame%6*288,Math.floor(frame/6)*396,288,396,0,0,288,396);
+   last=frame;
+  }
+ };
+});
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+let elapsed=0, previous=0, animation=0;
+function tick(now){
+ if(playing && previous) elapsed+=Math.min(now-previous,80);
+ previous=now;
+ for(const draw of players) draw(elapsed);
+ if(playing) animation=requestAnimationFrame(tick);
+}
+function display(){
+ cancelAnimationFrame(animation);
+ toggle.textContent=playing?"Bewegung pausieren":"Bewegung abspielen";
+ previous=0;
+ if(playing) animation=requestAnimationFrame(tick);
+}
+toggle.onclick=()=>{playing=!playing; display()};
+window.addEventListener("load",()=>{for(const draw of players) draw(0); display()});
 </script>
 </html>

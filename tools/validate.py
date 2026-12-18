@@ -84,7 +84,8 @@ def engine(exe,game,env):
                      ("A05",["--script",ROOT/"tools/check_a05.gd","--",OUT/"visual"]),
                      ("P01",["--script","res://tests/p01.gd"]),
                      ("P02",["--fixed-fps","60","--script","res://tests/p02.gd"]),
-                     ("K02",["--fixed-fps","60","--script","res://tests/k02.gd"])]:
+                     ("K02",["--fixed-fps","60","--script","res://tests/k02.gd"]),
+                     ("Figur",["--fixed-fps","60","--script","res://tests/fitting.gd"])]:
         result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,
                     capture_output=True,timeout=100,text=True,encoding="utf8",errors="replace")
         output = result.stdout+result.stderr

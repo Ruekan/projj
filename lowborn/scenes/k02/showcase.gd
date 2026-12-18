@@ -1,6 +1,9 @@
 extends "res://scenes/day.gd"
 ## F6 only. Shares P02 state, commands, sounds and HUD. No project settings written.
 const Setting := preload("res://scenes/k02/setting.gd")
+const Actor := preload("res://scenes/k02/actor.gd")
+const Look := Actor.Look
+const Fitting := preload("res://scenes/k02/wardrobe.gd")
 const SIZES := [Vector2i(496,336), Vector2i(992,672), Vector2i(496,336)]
 const ANGLES := [30.0, 39.0, 34.0]
 const TURNS := [-14.0, 23.0, -30.0]
@@ -9,7 +12,7 @@ const SUN := [Color("ffdcad"), Color("fff3db"), Color("aebeff")]
 const SKY := [Color("a7b3d5"), Color("cfdbf9"), Color("8494ec")]
 const NIGHT := Color("6374bc")
 const BG := [Color("312339"), Color("63433c"), Color("17132e")]
-var style := 0
+var style := 1
 var zoom := 1.0
 var extra_turn := 0
 var night_test := false
@@ -19,8 +22,11 @@ var sky := Environment.new()
 var cache: Dictionary[String, Setting] = {}
 var place: Setting
 var actors := Node3D.new()
-var hero := Sprite3D.new()
-var smith := Sprite3D.new()
+var hero := Actor.new()
+var smith := Actor.new()
+var dressing := Fitting.new()
+var last_layer := ""
+var last_smith := ""
 var hero_shadow: MeshInstance3D
 var smith_shadow: MeshInstance3D
 var marker := MeshInstance3D.new()
@@ -32,7 +38,7 @@ var preview := false
 
 
 func _ready() -> void:
-	get_window().title = "LOWBORN    /    K02    •    F1–F3 Stil    Q/R Blick    Mausrad Zoom    T Lichtprobe    F4 Anzeige"
+	get_window().title = "LOWBORN    /    K02    •    K Anprobe    1–3 Stil    Q/R Blick    Mausrad Zoom    T Lichtprobe    F4 Anzeige"
 	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	sky.background_mode = Environment.BG_COLOR
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -50,18 +56,10 @@ func _ready() -> void:
 	sun.shadow_normal_bias = 1.1
 	add_child(sun)
 	add_child(actors)
-	for actor: Sprite3D in [hero, smith]:
-		actor.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		actor.pixel_size = 0.062
-		actor.offset = Vector2(0,16)
-		actor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		actor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-		actor.double_sided = true
-		actors.add_child(actor)
-	# Draw only the player through unavoidable foreground overlaps.
-	hero.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-	hero.no_depth_test = true
-	hero.render_priority = 2
+	actors.add_child(hero)
+	actors.add_child(smith)
+	hero.dress(Look.new(1))
+	smith.dress(Look.new(3))
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = Color("ffc059")
@@ -70,7 +68,7 @@ func _ready() -> void:
 	needle.size = Vector3(0.24,0.12,0.3)
 	marker.mesh = needle
 	add_child(marker)
-	# Let P02 create its input, audio and HUD state. Only use the 2D world for textures.
+	# Let P02 create its input, audio and HUD state. Hide its 2D presentation.
 	super._ready()
 	world.visible = false
 	world.camera.enabled = false
@@ -79,7 +77,8 @@ func _ready() -> void:
 	caption.add_theme_color_override("font_color", Color("ffe6bb"))
 	caption.add_theme_color_override("font_outline_color", Color("110f1c"))
 	hud_layer.add_child(caption)
-	day.tell("1-3 Stil   Q/R drehen   T Licht   H Hilfe", 0)
+	hud_layer.add_child(dressing)
+	day.tell("K Anprobe   1-3 Stil   Q/R Blick   H Hilfe", 0)
 	refresh()
 
 
@@ -99,7 +98,7 @@ func _rebuild() -> void:
 	place = cache[layer]
 	place.body.visible = true
 	if not hero_shadow:
-		hero_shadow = place.contact(Vector3.ZERO, 1.14, 0.63, actors)
+		hero_shadow = place.contact(Vector3.ZERO, 0.88, 0.52, actors)
 		smith_shadow = place.contact(Vector3.ZERO, 1.14, 0.63, actors)
 	if not day.t.map.outside(layer):
 		extra_turn = 0
@@ -111,7 +110,7 @@ func _rebuild() -> void:
 	caption.add_theme_font_size_override("font_size", 5 * scale_factor)
 	caption.add_theme_constant_override("outline_size", scale_factor)
 	caption.position = Vector2(5, 33)*scale_factor
-	caption.text = "K02   /   " + Setting.TITLES[style] + "   " + Setting.NAMES[style]
+	caption.text = "K02   /   " + Setting.TITLES[style] + "   " + Setting.NAMES[style] + "     ·     K  Anprobe"
 	last_style = style
 	build_us = Time.get_ticks_usec() - begin
 
@@ -137,42 +136,29 @@ func _light() -> void:
 		ember.scale = Vector3.ONE * (1-t)
 		ember.rotation.y = t*2+i
 		ember.visible = not place.roof_group or place.roof_group.visible
-	hero.modulate = Color.WHITE.lerp(Color("b4b1df"), dark*0.54)
-	smith.modulate = hero.modulate
 
 
 func _actor() -> void:
 	var t := day.t
 	var pos := Setting.at(t.foot)
-	hero.position = pos + Vector3.UP*0.08
+	hero.position = pos + Vector3.UP*0.034
 	hero_shadow.position = pos + Vector3.UP*0.052
-	var face := t.face
-	var dir: Vector2 = [Vector2.DOWN,Vector2.RIGHT,Vector2.UP,Vector2.LEFT][face]
-	var dx := Vector3(dir.x,0,dir.y).dot(view.basis.x)
-	var dy := Vector3(dir.x,0,dir.y).dot(view.basis.z) / cos(view.rotation.x)
-	face = (1 if dx>0 else 3) if absf(dx)>absf(dy) else (0 if dy>0 else 2)
-	if day.loaded():
-		var frame := int(world.anim*6)%4 if t.moving else 0
-		hero.region_enabled = false
-		hero.texture = world.tex("actions_01", frame, face)
-	else:
-		var index := 1
-		if t.moving:
-			index = 4 if day.sneak else (3 if day.running else 2)
-		var pic := world.tex("motion_%02d" % index)
-		var f := int(world.anim*[0,2,9,13,6][index]) % (pic.get_width()/32)
-		hero.texture = pic
-		hero.region_enabled = true
-		hero.region_rect = Rect2(f*32, face*40, 32,40)
+	if place.room != last_layer:
+		var facing: Vector2 = [Vector2.DOWN,Vector2.RIGHT,Vector2.UP,Vector2.LEFT][t.face]
+		hero.reset_motion(facing,day.loaded())
+		last_layer = place.room
+	hero.set_load(day.loaded())
 	smith.visible = t.room == t.npc_room
 	smith_shadow.visible = smith.visible
 	marker.visible = smith.visible and not day.watch.asleep
 	if smith.visible:
-		smith.texture = world.tex("people_02")
-		smith.position = Setting.at(t.npc,0.08)
+		if last_smith != t.npc_room:
+			smith.reset_motion(t.npc_face)
+		smith.position = Setting.at(t.npc,0.034)
 		smith_shadow.position = Setting.at(t.npc,0.052)
 		marker.position = Setting.at(t.npc+t.npc_face*12,0.16)
 		marker.rotation.y = atan2(t.npc_face.x, t.npc_face.y)
+	last_smith = t.npc_room if smith.visible else ""
 	if place.iron:
 		place.iron.visible = day.iron == Day.Iron.STOCK
 	for id in place.bolts:
@@ -185,11 +171,11 @@ func _aim() -> void:
 	var yaw := deg_to_rad(TURNS[style] + extra_turn*(45 if outside else 22))
 	var ray := Vector3(sin(yaw)*cos(angle), sin(angle), cos(yaw)*cos(angle))
 	var at := Setting.at(day.t.foot)
-	var focus := at + Vector3.UP*(3.48 if outside else 1.2)
+	var focus := at + Vector3.UP*(1.12 + 2.36*clampf((zoom-0.31)/0.69,0,1) if outside else 1.2)
 	if not outside:
 		var center := Setting.at(day.t.map.size(day.t.room)*0.5)
-		focus.x = lerpf(at.x, center.x, 0.19)
-		focus.z = lerpf(at.z, center.z, 0.31)
+		focus.x = lerpf(at.x, center.x, 0.19*minf(zoom,1))
+		focus.z = lerpf(at.z, center.z, 0.31*minf(zoom,1))
 	view.size = (SPANS[style] if outside else 12.0)*zoom
 	view.position = focus + ray*36
 	view.look_at(focus)
@@ -208,7 +194,7 @@ func _aim() -> void:
 
 
 func refresh() -> void:
-	if not hud_layer:
+	if not hud_layer or dressing.visible:
 		return
 	if style != last_style or not place or place.room != day.t.map.layer(day.t.room):
 		_rebuild()
@@ -222,23 +208,64 @@ func refresh() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dressing.visible:
+		dressing.advance(delta)
+		return
 	if menu:
 		return
 	var dir := Vector2(_held(KEY_D,KEY_RIGHT)-_held(KEY_A,KEY_LEFT),_held(KEY_S,KEY_DOWN)-_held(KEY_W,KEY_UP))
 	var step := Vector2(view.basis.x.x,view.basis.x.z)
 	var motion := step*dir.x + Vector2(-step.y,step.x)*dir.y
+	var t := day.t
+	var start := t.foot
+	var npc_start := t.npc
 	day.tick(delta, motion, Input.is_key_pressed(KEY_CTRL), Input.is_key_pressed(KEY_SHIFT))
 	if absf(motion.y) > absf(motion.x):
 		day.t.face = 0 if motion.y > 0 else 2
+	var moved := (t.foot-start)/16.0
+	if moved.length() > 7.0*delta:
+		# Recovery or a teleport is not a step.
+		last_layer = ""
+	else:
+		hero.advance(delta,moved,moved if t.moving else motion,day.sneak,day.running,day.loaded())
+	if t.npc_room == t.room:
+		var step_npc := (t.npc-npc_start)/16.0
+		if step_npc.length() > 2.0*delta:
+			step_npc = Vector2.ZERO
+		smith.advance(delta,step_npc,t.npc_face,false,false,false,day.watch.asleep)
 	world.anim += delta
 	refresh()
 
 
+func _fitting_key(k: Key) -> void:
+	if k in [KEY_ESCAPE,KEY_K,KEY_ENTER,KEY_KP_ENTER]:
+		if k in [KEY_ENTER,KEY_KP_ENTER]:
+			hero.dress(dressing.draft)
+			day.tell("Anprobe übernommen - K zum Ändern", 0)
+		dressing.close()
+		if menu:
+			_show()
+		get_window().content_scale_size = SIZES[style]
+		hud.visible = true
+		refresh()
+	else:
+		dressing.key(k)
+
+
 func _key(k: Key) -> void:
+	if dressing.visible:
+		_fitting_key(k)
+		return
 	if menu:
 		super._key(k)
 		return
 	match k:
+		KEY_K:
+			get_window().content_scale_size = Fitting.SIZE
+			hud_layer.visible = true
+			hud.visible = false
+			caption.visible = false
+			dressing.open(hero.appearance)
 		KEY_F1, KEY_F2, KEY_F3, KEY_1, KEY_2, KEY_3:
 			style = k - KEY_F1 if k >= KEY_F1 else k - KEY_1
 			extra_turn = 0
@@ -253,12 +280,23 @@ func _key(k: Key) -> void:
 		KEY_MINUS, KEY_KP_SUBTRACT:
 			zoom = minf(1.48,zoom+0.11)
 		KEY_PLUS, KEY_KP_ADD, KEY_EQUAL:
-			zoom = maxf(0.62,zoom-0.11)
+			zoom = maxf(0.31,zoom-0.11)
 		_:
 			super._key(k)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and dressing.visible:
+		dressing.dragging = false
+
+
 func _input(event: InputEvent) -> void:
+	if dressing.visible:
+		if event is InputEventKey and event.pressed and not event.echo:
+			_fitting_key(event.keycode)
+		elif event is InputEventMouse:
+			_fitting_key(dressing.mouse(event))
+		return
 	if event is InputEventMouseButton and event.pressed and not menu:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			_key(KEY_PLUS if event.button_index == MOUSE_BUTTON_WHEEL_UP else KEY_MINUS)

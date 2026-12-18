@@ -78,7 +78,8 @@ func _controls() -> void:
 	for mesh in game.place.obstructions:
 		if mesh.material_override == game.place.faded:
 			faded = true
-	check(faded and game.hero.no_depth_test, "Brunnen wird transparent")
+	check(faded and game.place.faded.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA and
+			game.place.faded.albedo_color.a<0.25 and game.hero.rig.is_visible_in_tree(), "Brunnen wird transparent")
 	t.foot = Map.START
 	tap(KEY_E)
 	var mouse := InputEventMouseButton.new()
@@ -113,7 +114,7 @@ func _shift() -> void:
 	check(game.place.room == Map.STORE and game.place.iron.visible, "Lagerbestand")
 	tap(KEY_E)
 	tap(KEY_1)
-	check(d.iron == Iron.LOAN and not game.place.iron.visible and not game.hero.region_enabled, "Last")
+	check(d.iron == Iron.LOAN and not game.place.iron.visible and game.hero.cargo.is_visible_in_tree(), "Last")
 	approach(Map.STORE,Map.INNER)
 	tap(KEY_E)
 	tap(KEY_1)
@@ -153,7 +154,8 @@ func _theft() -> void:
 	tap(KEY_1)
 	tap(KEY_2)
 	tap(KEY_1)
-	check(game.style == 0 and d.iron == Iron.STOLEN and not game.place.iron.visible, "Bestätigte Entnahme")
+	check(game.style == 0 and d.iron == Iron.STOLEN and not game.place.iron.visible and
+			game.hero.cargo.is_visible_in_tree(), "Bestätigte Entnahme")
 
 
 func _run() -> void:
