@@ -191,6 +191,13 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
         if "VISUAL Markttag OK 16" not in play:
             raise RuntimeError("Visual Markttag incomplete: " + play[-800:])
         market_gallery(out)
+        saves = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                      "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                      "--fixed-fps", "30", "--script", TOOLS / "capture_p03.gd",
+                      "--", out], game, env, render=True)
+        if "VISUAL P03 OK 8" not in saves:
+            raise RuntimeError("Visual P03 incomplete: " + saves[-800:])
+        print("VISUAL P03 OK 8", flush=True)
         for line in play.splitlines():
             if line.startswith("VISUAL Markttag "):
                 print(line, flush=True)

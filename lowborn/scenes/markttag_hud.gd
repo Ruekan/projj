@@ -5,6 +5,19 @@ const RIM := Color("ad865b")
 const SOFT := Color("c9c4c0")
 const TINT := [GOLD, ICE, Color("b6d681"), Color("ef8174")]
 const MID := 496
+const BOOK_BUTTON := Rect2(536,116,249,42)
+var manual := ""
+var automatic := ""
+var manual_ok := false
+var manual_present := false
+var auto_ok := false
+var manual_alert := false
+var auto_alert := false
+var latest_auto := false
+var write_ok := true
+var has_files := false
+var message := ""
+var saved_at := -10.0
 var font := ThemeDB.fallback_font
 var previous: Array = []
 
@@ -16,7 +29,7 @@ func update_display() -> void:
 		state.energy,state.health,state.loaves,state.key,state.shift(),state.iron,state.stashed,
 		state.fast,state.sneak,state.running,state.trespass,state.notice,state.notice_failed,state.timeout>0,
 		w.in_sight,w.exposure,w.noise,w.recognized,w.asleep,w.search>0,w.witnessed,
-		state.t.npc_room,menu,choices,selection,state.t.latched.duplicate()]
+		state.t.npc_room,menu,choices,selection,state.t.latched.duplicate(),world.anim-saved_at<1.6]
 	if current != previous:
 		previous = current
 		queue_redraw()
@@ -118,8 +131,11 @@ func _footer() -> void:
 		bread += "    ·    " + mode
 	_panel(18,614,_width(bread,15)+30,40)
 	_line(33,640,bread,ICE if mode else LIGHT,15)
-	_panel(770,614,204,40)
-	_line(786,640,"K   Anprobe     H   Hilfe",LIGHT,15)
+	_panel(724,614,250,40)
+	_line(737,640,"K  Anprobe    P  Spielstände    H  Hilfe",LIGHT,13)
+	if world.anim-saved_at<1.6:
+		_panel(785,566,189,34)
+		_line(798,588,"✓   Automatisch gesichert",ICE,13)
 	if target:
 		var action := state.label(target)
 		var width := _width(action,18)+64
@@ -140,6 +156,14 @@ func _footer() -> void:
 
 
 func _slot(i: int) -> Rect2:
+	if menu in ["Spielstände","Fortsetzen"]:
+		var start := menu=="Fortsetzen"
+		var offset := i if start else i-1
+		if offset<0:
+			return Rect2(196,206,600,56)
+		if offset<2:
+			return Rect2(196,278+offset*93,600,82)
+		return Rect2(196,470,600,52)
 	return Rect2(256,322-choices.size()*22+i*44,480,41)
 
 
@@ -153,7 +177,10 @@ func row(point: Vector2) -> int:
 func _help() -> void:
 	_panel(173,104,646,464)
 	_line(205,147,"Markttag",GOLD,25)
-	_line(696,145,"PAUSE",SOFT,16)
+	_line(365,145,"PAUSE",SOFT,15)
+	draw_rect(BOOK_BUTTON,Color("344458"))
+	draw_rect(BOOK_BUTTON,RIM,false,1)
+	_line(565,143,"P     Speichern und laden",GOLD,16)
 	var rows := [
 		["WASD / Pfeile","Gehen"],["E / Klick","Benutzen"],["Strg / Shift","Schleichen / Rennen"],
 		["B","Brot essen"],["Q / R","Drehen"],["Rad / + / −","Zoom"],["K","Anprobe"],["Leertaste","Zeit ×12"],
@@ -174,15 +201,59 @@ func _help() -> void:
 	_line(205,527,"Schmiede im Norden. Rückgabekasten rechts am Eingang.")
 
 
+func _book() -> void:
+	var start := menu=="Fortsetzen"
+	_panel(170,85,652,502)
+	_line(203,123,"LOWBORN    /    MARKTTAG",ICE,13)
+	_line(201,166,"Fortsetzen" if start else "Spielstände",GOLD,30)
+	_line(202,189,"Wähle einen Spielstand oder beginne neu." if start else "Die Spielzeit steht still.",SOFT,15)
+	if start:
+		_line(202,241,"Der manuelle Spielstand bleibt beim Neustart erhalten.",LIGHT,16)
+	for i in range(choices.size()):
+		var id: String = choices.keys()[i]
+		var bounds := _slot(i)
+		var y := int(bounds.position.y)
+		var active := i==selection
+		draw_rect(bounds,Color("344458") if active else Color("262636"))
+		if active:
+			draw_rect(Rect2(196,y,4,bounds.size.y),GOLD)
+		_line(215,y+33,str(i+1),GOLD,17)
+		if id in ["auto","manual"]:
+			var auto := id=="auto"
+			var ok := auto_ok if auto else manual_ok
+			var fallback := auto_alert if auto else manual_alert
+			var name := "Automatischer Spielstand" if auto else "Manueller Spielstand"
+			_line(252,y+31,name,LIGHT if ok else SOFT,18)
+			if ok and fallback:
+				_line(631,y+30,"SICHERUNG",GOLD,13)
+			elif ok and latest_auto==auto:
+				_line(631,y+30,"NEUESTER",ICE,13)
+			if ok:
+				_line(725,y+30,"Laden",GOLD if active else LIGHT,15)
+			var detail := automatic if auto else manual
+			_line(252,y+61,detail,ICE if ok else (SOFT if detail=="Noch kein Spielstand." else RED),15)
+		else:
+			_line(252,y+34,"Manuell speichern" if id=="save" else choices[id],LIGHT,18)
+	if message:
+		_line(202,550,message,RED,15)
+	_line(202,574,"W / S   Auswahl      E   Bestätigen      Ziffer oder Klick" + ("" if start else "      Esc   Zurück"),SOFT,14)
+
+
 func _menu() -> void:
 	draw_rect(Rect2(0,0,992,672),Color("0e0e1e78"))
+	if menu in ["Spielstände","Fortsetzen"]:
+		_book()
+		return
 	if choices.is_empty():
 		_help()
 		return
 	var y := int(_slot(0).position.y)-68
 	var h := 120+44*choices.size()
 	_panel(234,y,524,h)
-	_line(264,y+44,menu,RED if choices.has("confirm") else GOLD,22)
+	if menu=="Bestätigen":
+		_line(253,y+41,message,GOLD,14)
+	else:
+		_line(264,y+44,menu,RED if choices.has("confirm") else GOLD,22)
 	for i in range(choices.size()):
 		var key: String = choices.keys()[i]
 		var r := _slot(i)

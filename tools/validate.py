@@ -86,7 +86,10 @@ def engine(exe,game,env):
                      ("P02",["--fixed-fps","60","--script","res://tests/p02.gd"]),
                      ("K02",["--fixed-fps","60","--script","res://tests/k02.gd"]),
                      ("Figur",["--fixed-fps","60","--script","res://tests/fitting.gd"]),
-                     ("Markttag",["--fixed-fps","60","--script","res://tests/markttag.gd"])]:
+                     ("Markttag",["--fixed-fps","60","--script","res://tests/markttag.gd"]),
+                     ("P03",["--fixed-fps","60","--script","res://tests/p03.gd"]),
+                     ("P03-Speichern",["--script","res://tests/p03.gd","--","write03",game.parent/"restart03"]),
+                     ("P03-Laden",["--script","res://tests/p03.gd","--","read03",game.parent/"restart03"])]:
         result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,
                     capture_output=True,timeout=100,text=True,encoding="utf8",errors="replace")
         output = result.stdout+result.stderr
