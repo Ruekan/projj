@@ -325,11 +325,11 @@ func _run() -> void:
 	_ownership()
 	_stealth()
 	var start: String = ProjectSettings.get_setting("application/run/main_scene")
-	check(start == "res://scenes/day.tscn", "Startszene")
+	check(start == "res://scenes/markttag.tscn", "Startszene K02.4")
 	if errors:
 		quit(1)
 		return
-	var game: Game = (load(start) as PackedScene).instantiate()
+	var game: Game = preload("res://scenes/day.tscn").instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)
 	await process_frame

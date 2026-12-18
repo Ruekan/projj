@@ -70,6 +70,55 @@ def k02_gallery(out: Path) -> None:
     (out / "LOWBORN_K02.html").write_text(page.replace("@IMAGES@", json.dumps(shots)), "utf8")
 
 
+def market_gallery(out: Path) -> None:
+    from review_a05 import uri
+    views = {"Start": "Am Brunnen", "Brot": "Brotstand", "Stroh": "Strohlager",
+             "Tor": "Vor der Schmiede", "Verkauf": "Am Tresen", "Esse": "Beim Schmied",
+             "Schliff": "Schleifstein", "Kohle": "Kohlen und Werkzeug", "Hof": "Lieferhof",
+             "Eisen": "Im Blickfeld", "Warnung": "Fremdes Eisen", "Last": "Erkannt",
+             "Abend": "Abendlicht", "Gasse": "Hintereingang", "Nacht": "Nach Feierabend",
+             "Hilfe": "Tasten und Inventar"}
+    html = """<!doctype html><html lang="de"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOWBORN · Markttag</title><style>
+* { box-sizing:border-box } body { background:#15141f;color:#fceacb;margin:4%;font:16px system-ui }
+header, main { margin:auto;max-width:1800px } small { color:#9fd7c9;letter-spacing:.18em }
+h1 { margin:.2em 0;font:clamp(34px,4vw,70px) Georgia } p { color:#cec3bd;line-height:1.55 }
+main { display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr)) }
+figure { margin:0;cursor:zoom-in } img { display:block;width:100%;border:1px solid #8e6d50 }
+figcaption { padding:.6em 0 } b { color:#edb766;padding-right:1em }
+figure:focus,figure:hover { color:#edb766;outline:1px solid #edb766;outline-offset:6px }
+dialog { background:#181824;color:#fdeacc;border:1px solid #edb766;padding:10px;cursor:zoom-out }
+dialog img { width:auto;max-width:86vw;max-height:80vh } dialog::backdrop { background:#07060deb }
+</style><header><small>LOWBORN &nbsp; / &nbsp; MARKTTAG</small><h1>Schiefer &amp; Glut</h1>
+<p>16 Aufnahmen aus Godot. Die Bilder zeigen ausgewählte Spielsituationen.
+<br>Bild anklicken zum Vergrößern. Mit den Pfeiltasten blättern und mit Esc schließen.</p></header>
+<main>"""
+    for i, (name, title) in enumerate(views.items(), 1):
+        src = uri((out / f"Markttag-{name}.png").read_bytes())
+        html += (f'<figure tabindex="0" role="button"><img src="{src}" alt="{title}">'
+                 f'<figcaption><b>{i:02}</b>{title}</figcaption></figure>')
+    html += """</main><dialog aria-label="Bildansicht"></dialog><script>
+const items=[...document.querySelectorAll('figure')],panel=document.querySelector('dialog')
+let current=0
+function show(i){
+  current=(i+items.length)%items.length
+  panel.replaceChildren(...Array.from(items[current].children,c=>c.cloneNode(true)))
+  if(!panel.open)panel.showModal()
+}
+items.forEach((f,i)=>{
+  f.onclick=()=>show(i)
+  f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}}
+})
+panel.onclick=()=>panel.close()
+panel.onkeydown=e=>{
+  if(e.key==='ArrowRight')show(current+1)
+  if(e.key==='ArrowLeft')show(current-1)
+}
+</script></html>"""
+    (out / "LOWBORN_Markttag.html").write_text(html, "utf8")
+
+
 def run(exe: Path, game: Path, env: dict, out: Path) -> None:
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -135,6 +184,16 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
             raise RuntimeError("Visual Anprobe incomplete: " + fitting[-800:])
         print("VISUAL ANPROBE OK 9 ZYKLEN 5", flush=True)
         k02_gallery(out)
+        play = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                     "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                     "--fixed-fps", "30", "--script", TOOLS / "capture_play.gd",
+                     "--", out], game, env, render=True)
+        if "VISUAL Markttag OK 16" not in play:
+            raise RuntimeError("Visual Markttag incomplete: " + play[-800:])
+        market_gallery(out)
+        for line in play.splitlines():
+            if line.startswith("VISUAL Markttag "):
+                print(line, flush=True)
         for line in study.splitlines():
             if line.startswith("VISUAL K02 "):
                 print(line, flush=True)

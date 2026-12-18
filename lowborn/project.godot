@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Lowborn"
-run/main_scene="res://scenes/day.tscn"
+run/main_scene="res://scenes/markttag.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -1,5 +1,5 @@
 # Reihenfolge und Abnahme
-A00 bis A05, Q00, K01, P00 bis P02 und die K02-Studie bis einschließlich K02.3 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und K01-Wegeprobe offen.
+A00 bis A05, Q00, K01, P00 bis P02 und K02 bis einschließlich K02.6 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und K01-Wegeprobe offen.
 - A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
 - A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
 - A04 Katalog nach Priorität abarbeiten, Varianten automatisch testen und in Godot prüfen. A05 Vollständigkeit, Lizenzen, Übergänge, Bewegung, Import und Gesamtübersicht abnehmen.
@@ -16,7 +16,10 @@ A00 bis A05, Q00, K01, P00 bis P02 und die K02-Studie bis einschließlich K02.3 
 | [K02](K02.md) | Drei spielbare 2,5D-Stile für Markt und Schmiede geprüft. Ansicht, Bildzeiten und Aufwand verglichen. Zusammenführung in K02.3. |
 | [K02.1](K02.md) | In der F6-Probe umgesetzt und geprüft. Spieler und Schmied teilen das 3D-Modell. Stand, Gehen, Rennen, Schleichen und Tragen mit Gelenken und Last geprüft. |
 | [K02.2](K02.md) | Anprobe mit fünf Vorlagen und zehn Merkmalen umgesetzt und geprüft. Freie Kombinationen sind rein optisch. Die positive Rückmeldung zur Figur ist in K02.3 berücksichtigt. |
-| [K02.3](K02.md) | D · Schiefer & Glut als Standard für F6 umgesetzt und geprüft. Vergleich am Markt bei Tag, Abend und Nacht sowie in Werkstatt und Gasse. Persönliche Abnahme von D und Umstellung von F5 bleiben offen. |
+| [K02.3](K02.md) | D · Schiefer & Glut als Standard für F6 umgesetzt und geprüft. Vergleich am Markt bei Tag, Abend und Nacht sowie in Werkstatt und Gasse. Positive Rückmeldung zur Stilrichtung. |
+| [K02.4](K02.md) | F5 startet den 2,5D-Markttag mit eigener Anzeige, Kamerasteuerung und Anprobe. 2D und Stilprobe über F6 erhalten. |
+| [K02.5](K02.md) | Markt, Gasse und vier Bereiche der Schmiede in D ausgestattet. Spielbare Figur, Schmied und Handlungen an P02 angebunden. |
+| [K02.6](K02.md) | Geometrie reduziert, Aufbau und Bildabstände gemessen. Eingaben, 151 Sichtvergleiche und 16 Aufnahmen der Hauptszene geprüft. Persönliche Wegeprobe offen. |
 | P03 | Speichern, Sicherung und Diagnose. Vor und nach Türwechsel, Schichtende und Beobachtung laden. Gleiche Zeit, Bestände, Schlüssel, Rechte und Reaktionen wie im durchgehenden Lauf. |
 | P04 | Zuerst Rathaus mit zwei Wegen, Wachwechsel und Treppe prüfen. Vor dem Ausbau klären, ob die zweite Route ohne Marker auffindbar und die Reaktion verständlich ist. Anschließend für alle 25 Häuser die vereinbarten Straßen-, Raum- und Etagenverbindungen in beide Richtungen prüfen. |
 | P05 | 40 namentlich zugeordnete NPCs mit Schlafplatz, Beziehungen und Tagesplan. Wege für Arbeit, Lieferung, Besuch, Pause und Heimkehr samt blockierter Tür und Zeitsprung testen. |

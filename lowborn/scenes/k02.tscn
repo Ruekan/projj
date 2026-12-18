@@ -4,3 +4,4 @@
 
 [node name="K02" type="Node"]
 script = ExtResource("1")
+study = true

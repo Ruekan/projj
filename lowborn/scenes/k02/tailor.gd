@@ -201,8 +201,13 @@ func arm(upper: Node3D, fore: Node3D) -> void:
 
 func _apron() -> void:
 	for s: int in [-1,1]:
+		# Crossed leather straps and copper fasteners make the smith readable from behind.
+		_strap(Vector3(s*0.142,1.505,-0.146),Vector3(-s*0.172,1.055,-0.194),0.055,_ink(10),0.045)
+		_strap(Vector3(s*0.142,1.505,-0.146),Vector3(s*0.143,1.505,0.11),0.056,_ink(11),0.058)
+		_box(Vector3(-s*0.17,1.068,-0.219),0.047,0.05,0.034,_ink(35))
 		_strap(Vector3(s*0.143,1.505,0.11),Vector3(s*0.119,1.306,0.239),0.049,_ink(10),0.036)
 		_box(Vector3(s*0.124,1.317,0.251),0.037,0.034,0.028,_ink(35))
+	_box(Vector3(0,1.269,-0.225),0.077,0.077,0.04,_ink(13),Basis(Z,PI/4))
 	_box(Vector3(0,1.162,0.217),0.358,0.345,0.049,_ink(11))
 	_box(Vector3(0,0.907,0.302),0.499,0.366,0.055,_ink(10),Basis(X,-0.36))
 	_box(Vector3(0,0.904,0.341),0.338,0.152,0.033,_ink(11),Basis(X,-0.36))

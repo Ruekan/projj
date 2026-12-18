@@ -1,5 +1,7 @@
 extends "res://scenes/day.gd"
-## F6 only. Shares P02 state, commands, sounds and HUD. No project settings written.
+## Shared 2.5D view. Only the F6 study opts into style and lighting overrides.
+const MarketHud := preload("res://scenes/markttag_hud.gd")
+@export var study := false
 const Setting := preload("res://scenes/k02/setting.gd")
 const Actor := preload("res://scenes/k02/actor.gd")
 const Look := Actor.Look
@@ -37,10 +39,24 @@ var hud_layer: CanvasLayer
 var last_style := -1
 var build_us := 0
 var preview := false
+var aimed_at := Vector2.INF
+var aimed_turn := 0
+var aimed_zoom := -1.0
+var lit_darkness := -1.0
+var lit_evening := false
+var lit_turn := -1
+var lamp_gain := 0.0
+
+
+func _make_hud() -> PanelView:
+	return PanelView.new() if study else MarketHud.new()
 
 
 func _ready() -> void:
-	get_window().title = "LOWBORN    /    K02    •    1–4 Stil    K Anprobe    Q/R Blick    Mausrad Zoom    G Abend    T Nacht    F4 Anzeige"
+	if study:
+		get_window().title = "LOWBORN    /    K02    •    1–4 Stil    K Anprobe    Q/R Blick    Mausrad Zoom    G Abend    T Nacht    F4 Anzeige"
+	else:
+		get_window().title = "LOWBORN    /    Schiefer & Glut"
 	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	sky.background_mode = Environment.BG_COLOR
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -73,16 +89,20 @@ func _ready() -> void:
 	marker.mesh = needle
 	add_child(marker)
 	# Let P02 create its input, audio and HUD state. Hide its 2D presentation.
-	super._ready()
 	world.visible = false
 	world.camera.enabled = false
 	world.light.visible = false
+	super._ready()
 	hud_layer = hud.get_parent() as CanvasLayer
 	caption.add_theme_color_override("font_color", Color("ffe6bb"))
 	caption.add_theme_color_override("font_outline_color", Color("110f1c"))
 	hud_layer.add_child(caption)
 	hud_layer.add_child(dressing)
-	day.tell("1-4 Stil   K Anprobe   G Abend   T Nacht", 0)
+	caption.visible = study
+	if study:
+		day.tell("1-4 Stil   K Anprobe   G Abend   T Nacht", 0)
+	else:
+		day.tell("WASD  Gehen     Q / R  Drehen     Mausrad  Zoom", 0)
 	refresh()
 
 
@@ -99,6 +119,8 @@ func _rebuild() -> void:
 		var scene := Node3D.new()
 		add_child(scene)
 		cache[layer] = Setting.new(day.t.map, layer, style, scene)
+	aimed_at = Vector2.INF
+	lit_darkness = -1.0
 	place = cache[layer]
 	place.body.visible = true
 	if not hero_shadow:
@@ -110,7 +132,7 @@ func _rebuild() -> void:
 	get_window().content_scale_size = res
 	get_viewport().msaa_3d = Viewport.MSAA_4X if style in [1,Setting.SELECTED] else Viewport.MSAA_DISABLED
 	var scale_factor := res.x / 248
-	hud.scale = Vector2.ONE * scale_factor
+	hud.scale = Vector2.ONE * scale_factor if study else Vector2.ONE
 	caption.add_theme_font_size_override("font_size", 5 * scale_factor)
 	caption.add_theme_constant_override("outline_size", scale_factor)
 	caption.position = Vector2(5, 35)*scale_factor
@@ -118,28 +140,24 @@ func _rebuild() -> void:
 	build_us = Time.get_ticks_usec() - begin
 
 
-func _light() -> void:
-	var dark := 1.0 if night_test else day.darkness()
-	if dusk_test:
-		dark = 0.5
+func _environment(dark: float, evening: bool) -> void:
 	var inside := place.room not in [Map.MARKET, Map.YARD]
 	var power := [0.85, 0.63, 0.55, 0.73][style] as float
 	sky.background_color = BG[style].lerp(Color("0e1020"),dark)
-	var glow: float
 	fill.visible = style == Setting.SELECTED
 	if fill.visible:
 		# Sunset and moonlight are presentation only. The watch reads Day, never a lamp.
-		var dusk := sin(PI*dark) if dusk_test or day.minute() >= 12*60 else 0.0
+		var dusk := sin(PI*dark) if evening else 0.0
 		var moon := smoothstep(0.55,1.0,dark)
 		sun.rotation_degrees = Vector3(-46+19*dusk,-33-23*dusk,0)
 		sun.light_color = SUN[style].lerp(Color("ff9c52"),dusk).lerp(Color("94adf2"),moon)
 		sun.light_energy = (0.24 if inside else 0.73) * lerpf(power+0.19*dusk,0.28,dark)
 		sky.ambient_light_color = SKY[style].lerp(Color("7d91d0"),dark)
 		sky.ambient_light_energy = lerpf(0.53,0.4,dark)-0.055*dusk
-		glow = (0.84 if inside else 0.31)+smoothstep(0.1,0.86,dark)*(0.44 if inside else 1.42)
+		lamp_gain = (0.84 if inside else 0.31)+smoothstep(0.1,0.86,dark)*(0.44 if inside else 1.42)
 		if place.room == Map.WORK:
 			sky.ambient_light_energy *= 0.76
-			glow += 0.22
+			lamp_gain += 0.22
 		fill.basis = Basis.looking_at((-view.basis.z+view.basis.x*0.68).normalized(),Vector3.UP)
 		fill.light_color = Color("fff0da").lerp(Color("ccdfff"),dark)
 		fill.light_energy = 0.08+dark*0.33
@@ -149,10 +167,22 @@ func _light() -> void:
 		sun.light_color = SUN[style].lerp(NIGHT, dark)
 		sky.ambient_light_color = SKY[style].lerp(NIGHT, dark)
 		sky.ambient_light_energy = lerpf(0.59 if style != 2 else 0.48, 0.38, dark)
-		glow = maxf(dark, 0.88 if style == 2 else (0.75 if inside else 0.34))
+		lamp_gain = maxf(dark, 0.88 if style == 2 else (0.75 if inside else 0.34))
+
+
+func _light() -> void:
+	var dark := 1.0 if night_test else day.darkness()
+	if dusk_test:
+		dark = 0.5
+	var evening := dusk_test or day.minute() >= 12*60
+	if dark != lit_darkness or evening != lit_evening or extra_turn != lit_turn:
+		_environment(dark, evening)
+		lit_darkness = dark
+		lit_turn = extra_turn
+		lit_evening = evening
 	for light in place.lanterns:
 		var strength: float = light.get_meta("power")
-		light.light_energy = strength * glow * (1.0 + 0.048*sin(9*world.anim + light.position.x))
+		light.light_energy = strength * lamp_gain * (1.0 + 0.048*sin(9*world.anim + light.position.x))
 	for i in range(place.embers.size()):
 		var ember := place.embers[i]
 		var at: Vector3 = ember.get_meta("start")
@@ -181,6 +211,8 @@ func _actor() -> void:
 			smith.reset_motion(t.npc_face)
 		smith.position = Setting.at(t.npc,0.034)
 		smith_shadow.position = Setting.at(t.npc,0.052)
+		var marker_mat := marker.material_override as StandardMaterial3D
+		marker_mat.albedo_color = Color("fc6846") if day.watch.recognized else Color("ffc059")
 		marker.position = Setting.at(t.npc+t.npc_face*12,0.16)
 		marker.rotation.y = atan2(t.npc_face.x, t.npc_face.y)
 	last_smith = t.npc_room if smith.visible else ""
@@ -191,6 +223,11 @@ func _actor() -> void:
 
 
 func _aim() -> void:
+	if aimed_at == day.t.foot and aimed_turn == extra_turn and aimed_zoom == zoom:
+		return
+	aimed_at = day.t.foot
+	aimed_turn = extra_turn
+	aimed_zoom = zoom
 	var outside := day.t.map.outside(day.t.room)
 	var angle := deg_to_rad(ANGLES[style] if outside else 42.0)
 	var yaw := deg_to_rad(TURNS[style] + extra_turn*(45 if outside else 22))
@@ -207,7 +244,12 @@ func _aim() -> void:
 	if place.roof_group:
 		var bounds := AABB(Vector3(11.07,0,7.51), Vector3(8.86,8.7,9.05))
 		var feet := at + Vector3.UP*0.68
-		place.roof_group.visible = bounds.intersects_segment(feet, feet + ray*20) == null
+		var eaves := AABB(Vector3(10.43,2.38,6.87),Vector3(10.14,6.64,10.94))
+		var chest := at + Vector3.UP*1.25
+		place.roof_group.visible = bounds.intersects_segment(feet,feet+ray*20)==null and \
+			eaves.intersects_segment(chest,chest+ray*20)==null
+		for house in place.neighbours:
+			house.visible = place.neighbours[house].intersects_segment(feet,feet+ray*20)==null
 		place.cutaway.visible = not place.roof_group.visible
 	for mesh in place.obstructions:
 		var box := mesh.get_aabb()
@@ -215,7 +257,8 @@ func _aim() -> void:
 		var eye := at + Vector3.UP*1.68
 		var fade := box.intersects_segment(feet, feet + ray*13) != null
 		fade = fade or box.intersects_segment(eye, eye + ray*13) != null
-		mesh.material_override = place.faded if fade else place.material
+		var transparent := place.leaves if place.trees.has(mesh) else place.faded
+		mesh.material_override = transparent if fade else place.material
 
 
 func refresh() -> void:
@@ -228,9 +271,10 @@ func refresh() -> void:
 	_light()
 	# The P02 controller owns all game rules and menu choices.
 	super.refresh()
-	var probe := "   ·   Lichtprobe Nacht" if night_test else ("   ·   Lichtprobe Abend" if dusk_test else "")
-	caption.text = Setting.TITLES[style]+"   "+Setting.NAMES[style]+"    ·    K  Anprobe"+probe
-	caption.visible = menu.is_empty()
+	if study:
+		var probe := "   ·   Lichtprobe Nacht" if night_test else ("   ·   Lichtprobe Abend" if dusk_test else "")
+		caption.text = Setting.TITLES[style]+"   "+Setting.NAMES[style]+"    ·    K  Anprobe"+probe
+		caption.visible = menu.is_empty()
 	hud_layer.visible = not preview or menu != ""
 
 
@@ -294,12 +338,16 @@ func _key(k: Key) -> void:
 			caption.visible = false
 			dressing.open(hero.appearance)
 		KEY_F1, KEY_F2, KEY_F3, KEY_1, KEY_2, KEY_3, KEY_4:
+			if not study:
+				return
 			style = k - KEY_F1 if k >= KEY_F1 else k - KEY_1
 			extra_turn = 0
 		KEY_Q, KEY_R:
 			var turn := extra_turn + (1 if k == KEY_Q else -1)
 			extra_turn = posmod(turn, 8) if day.t.map.outside(day.t.room) else clampi(turn, -1, 1)
 		KEY_T, KEY_G:
+			if not study:
+				return
 			night_test = k == KEY_T and not night_test
 			dusk_test = k == KEY_G and not dusk_test
 			var label := "Nacht" if night_test else "Abend"

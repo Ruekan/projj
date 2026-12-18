@@ -1,8 +1,8 @@
 # LOWBORN · Architektur und Zielbild
 
-## Laufender Stand P01 und P02
+## Laufender Stand P01, P02 und K02
 
-[Markttag](P01-P02.md) bindet das Regelwerk aus P00 ein. In lowborn/game/ übersetzt smithy_map.gd die Anker in Pixel und enthält feste Hindernisse. travel.gd bewegt den Fußpunkt und hält Riegel und Positionen. day.gd verwaltet Minuten, Versorgung, Rechte, Transaktionen und die einzige Eisenmenge. watch.gd nutzt AStarGrid2D zur Suche und trennt gehörten Ort, letzte Sichtung und erkannte Tat. Die Skripte besitzen keine Szenenknoten. Szenen in lowborn/scenes/ übernehmen Eingabe und Ton in day.gd, Kamera und Zeichnung in quarter.gd sowie Anzeige in day_hud.gd. Alles wird pro Spielstart aufgebaut. Zustand über Raumwechsel bleibt im Speicher. Persistenz ist für P03 geplant.
+[Markttag](P01-P02.md) bindet das Regelwerk aus P00 ein. In lowborn/game/ übersetzt smithy_map.gd die Anker in Pixel und enthält feste Hindernisse. travel.gd bewegt den Fußpunkt und hält Riegel und Positionen. day.gd verwaltet Minuten, Versorgung, Rechte, Transaktionen und die einzige Eisenmenge. watch.gd nutzt AStarGrid2D zur Suche und trennt gehörten Ort, letzte Sichtung und erkannte Tat. Die Skripte besitzen keine Szenenknoten. Unter lowborn/scenes/ bündelt day.gd Eingabe, Menüs und Ton. Die 2D-Fassung nutzt quarter.gd und day_hud.gd. Die [2,5D-Hauptszene](K02.md) verwendet k02/showcase.gd mit markttag_hud.gd und gemeinsamer Simulation. Nur k02.tscn aktiviert die Stil- und Lichtprobe. Die Raumgeometrie in k02/setting.gd entsteht beim ersten Besuch aus der Karte. 16 Einheiten entsprechen einem Meter auf der XZ-Ebene. Kamera und Ausblendungen betreffen allein die Darstellung. Alles wird pro Spielstart aufgebaut. Zustand über Raumwechsel bleibt im Speicher. Persistenz ist für P03 geplant.
 
 ## Ausbau
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.

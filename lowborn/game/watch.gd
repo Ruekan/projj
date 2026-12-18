@@ -107,6 +107,10 @@ func _record(now: int) -> void:
 		event_left = 0
 
 
+func recognition_time(darkness: float) -> float:
+	return 0.18 if t.npc.distance_to(t.foot) < 35 else 0.58 + darkness * 0.9
+
+
 func tick(seconds: float, now: int, darkness: float) -> void:
 	noise = maxf(0, noise - seconds * 110)
 	event_left = maxf(0, event_left - seconds)
@@ -139,5 +143,5 @@ func tick(seconds: float, now: int, darkness: float) -> void:
 	else:
 		exposure = 0
 		event_left = 0
-	recognized = exposure >= (0.18 if distance < 35 else 0.58 + darkness * 0.9)
+	recognized = exposure >= recognition_time(darkness)
 	_record(now)

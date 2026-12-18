@@ -1,8 +1,8 @@
 # LOWBORN · Grafik
 
-## K02.3 · Schiefer & Glut
+## K02.3 bis K02.6 · Schiefer & Glut
 
-Stil D ist die Arbeitsgrundlage für die [spielbare 2,5D-Probe](K02.md). Die drei früheren Stile bleiben als Vergleich erhalten. Die Freigabe zur Übernahme in die Hauptszene steht aus.
+D ist der Stil des [2,5D-Markttags](K02.md) und die Vorgabe für den weiteren Ausbau. F6 in der Vergleichsszene erhält die drei älteren Varianten.
 
 - **Kamera und Maßstab** · Orthografisch bei 992 × 672, vierfache Kantenglättung, 39° Neigung außen, 42° innen, 23° Grunddrehung. Die Kameragröße bei normalem Zoom beträgt außen 15,3 m und innen 12 m. 16 Einheiten der bisherigen Karte entsprechen einem Meter am Boden. Türen, Handlungen und Augenhöhe im Spiel bleiben an die vorhandenen Regeln gebunden.
 - **Figuren** · Die gemeinsame Gelenkfigur und die fünf Vorlagen aus K02.1 und K02.2 weiterverwenden. Der Wanderer trägt eine blaue Tunika und den roten Schal. Die Kapuze des Waldläufers muss auch im Schatten von der Umgebung zu unterscheiden sein. Anprobe und Spiel zeigen dasselbe Modell. Der Bezug zu OpenPixel ist die Palette aus `art/a04/motion/motion_01.openpixel`.
@@ -10,7 +10,7 @@ Stil D ist die Arbeitsgrundlage für die [spielbare 2,5D-Probe](K02.md). Die dre
 - **Licht** · Warmes Abendlicht, kühlere Schatten und kleine helle Fenster. Feuer und Laternen beleuchten das direkte Umfeld. Figuren erhalten zusätzlich gerichtetes Licht, damit Gesicht, Hände und Umriss auch bei Nacht lesbar bleiben. Die Beobachtung durch NPCs richtet sich nach der Simulation.
 - **Sichtprobe** · Start am Brunnen, Blick durch das Brunnendach, Türen im Hof, Schmied am Amboss, Kapuze beim Schleichen in der Gasse. Auch mit Last prüfen. Pflaster, Brunnenkörper und Dach getrennt behandeln.
 
-Die folgenden Angaben zu Pixelmaßen und dem 2D-Zeichensatz gelten für die bisherigen Originale und das 2D-Hauptspiel.
+Die folgenden Angaben zu Pixelmaßen und dem 2D-Zeichensatz gelten für die bisherigen Originale und die weiterhin spielbare 2D-Fassung.
 
 ## K01 · Räume für unterschiedliche Spielweisen
 

@@ -81,6 +81,10 @@ func _iron() -> String:
 	return text + " im Stroh" if state.stashed else text
 
 
+func update_display() -> void:
+	queue_redraw()
+
+
 func _draw() -> void:
 	var t := state.t
 	_box(3, 3, 242, 16)

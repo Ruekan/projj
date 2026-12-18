@@ -6,7 +6,7 @@ const Day := preload("res://game/day.gd")
 const Map := Day.Map
 var day := Day.new()
 var world := Quarter.new()
-var hud := PanelView.new()
+var hud: PanelView
 var menu := ""
 var choices := {}
 var selection := 0
@@ -16,7 +16,12 @@ var channel := 0
 var sounds: Dictionary[int, AudioStream] = {}
 
 
+func _make_hud() -> PanelView:
+	return PanelView.new()
+
+
 func _ready() -> void:
+	hud = _make_hud()
 	world.travel = day.t
 	add_child(world)
 	var layer := CanvasLayer.new()
@@ -40,11 +45,12 @@ func refresh() -> void:
 	world.darkness = day.darkness()
 	world.investigating = day.watch.search > 0
 	world.sleeping = day.watch.asleep
-	world.refresh()
+	if world.visible:
+		world.refresh()
 	hud.menu = menu
 	hud.choices = choices
 	hud.selection = selection
-	hud.queue_redraw()
+	hud.update_display()
 	if day.audio:
 		var id := day.audio
 		day.audio = 0

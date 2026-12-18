@@ -11,18 +11,23 @@ const IRON := Color("384058")
 const METAL := Color("9ba5ab")
 const GOLD := Color("da993d")
 const LIT := Color("ffce72")
+const ICE_WATER := Color("79d5c7")
 const SEA := Color("218487")
 const PLASTER := [Color("e9bc85"), Color("edc9a2"), Color("a6959a"), Color("e4c398")]
 const ROOF := [Color("3c5976"), Color("c85534"), Color("287778"), Color("394e69")]
 const STONE := [Color("85818a"), Color("bc9b82"), Color("636782"), Color("a0968d")]
 const LEAF := [Color("689042"), Color("e78b24"), Color("226869"), Color("748344")]
 const CLOTH := [Color("b73d39"), Color("15868b"), Color("a73158"), Color("a33636")]
+var rendered := 0
 var style: int
 var room: String
 var body: Node3D
 var roof_group: Node3D
 var cutaway: Node3D
 var faded: StandardMaterial3D
+var leaves: StandardMaterial3D
+var trees: Dictionary[MeshInstance3D, bool] = {}
+var neighbours: Dictionary[Node3D, AABB] = {}
 var obstructions: Array[MeshInstance3D] = []
 var lanterns: Array[OmniLight3D] = []
 var flames: Array[Vector3] = []
@@ -43,6 +48,9 @@ func _init(layout: Map, id: String, look: int, parent: Node3D) -> void:
 	faded = material.duplicate()
 	faded.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	faded.albedo_color = Color(1,1,1,0.19)
+	# Many layers of foliage overlap. A wall's opacity would still hide the actor.
+	leaves = faded.duplicate()
+	leaves.albedo_color = Color(1,1,1,0.036)
 	shadow = StandardMaterial3D.new()
 	shadow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	shadow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -55,7 +63,12 @@ func _init(layout: Map, id: String, look: int, parent: Node3D) -> void:
 		_inside()
 	flush(body)
 	for item: Map.Prop in map.props[room]:
+		var before := triangles*3+indices.size()
 		_prop(item)
+		if triangles*3+indices.size() > before or (item.art == "buildings_05" and roof_group):
+			rendered += 1
+		else:
+			push_error("Kein Modell für " + item.art)
 	flush(body)
 	_scatter()
 
@@ -124,7 +137,15 @@ func _ground() -> void:
 				col = col.darkened((1.0-ao)*0.34)
 			var p := Vector3(x0 + dx*0.5, 0, z + dz*0.5)
 			var gap := 0.013 if floorboards else (0.024 if style == SELECTED else 0.016)
-			box(p - Y*0.026, dx-gap, 0.095 + rng.randf_range(-0.013, 0.013), dz-gap, col)
+			var height := 0.095 + rng.randf_range(-0.013, 0.013)
+			if style == SELECTED:
+				# The continuous dark foundation fills the joints at every camera angle.
+				var top := p + Y*(height*0.5-0.026)
+				var a := X*(dx-gap)*0.5
+				var c := Z*(dz-gap)*0.5
+				quad(top-a+c,top+a+c,top+a-c,top-a-c,Y,col)
+			else:
+				box(p - Y*0.026, dx-gap, height, dz-gap, col)
 			if floorboards:
 				box(p + Vector3(-dx*0.36, 0.028, 0), 0.04, 0.006, 0.04, DARK)
 			elif rng.randf() < 0.28:
@@ -213,6 +234,13 @@ func _door(p: Vector3, yaw: float, parent: Node3D, key: String, low: bool = fals
 		box(p + r*side*0.92 + Y*h*0.5, 0.19, h+0.2, 0.35, WOOD, rotation)
 		box(p + Y*(h*(0.5+side*0.3)) + f*0.14, 1.5, 0.1, 0.05, IRON, rotation)
 	box(p + Y*(h+0.04), 2.2, 0.17, 0.34, DARK, rotation)
+	if style == SELECTED and low:
+		for side: int in [-1,1]:
+			var post := p+r*0.92*side
+			box(post+Y*0.51,0.23,1.01,0.36,WOOD,rotation)
+			box(post+Y*0.85,0.262,0.19,0.39,IRON,rotation)
+			box(post+Y*1.04,0.291,0.105,0.412,HONEY,rotation)
+			box(post+Y*0.856+f*0.21,0.067,0.067,0.043,GOLD,rotation)
 	if style == SELECTED and not low:
 		for edge: int in [-1,1]:
 			for i in range(5):
@@ -344,6 +372,13 @@ func _sign(p: Vector3) -> void:
 	box(p + Vector3(0.07,-0.45,0.13), 0.71, 0.12, 0.035, LIT)
 
 
+func _neighbour(pos: Vector3, w: float, depth: float) -> void:
+	var house := Node3D.new()
+	body.add_child(house)
+	_house(house,pos,w,depth,false)
+	neighbours[house] = AABB(pos-Vector3(w/2,0,depth), Vector3(w,7.5,depth)).grow(0.52)
+
+
 func _square() -> void:
 	roof_group = Node3D.new()
 	body.add_child(roof_group)
@@ -375,10 +410,10 @@ func _square() -> void:
 	flush(cutaway)
 	_door(Vector3(15,0,7.34),PI,body,Map.GATE,true)
 	for x: float in [3.4, 11.1, 19.5, 27.1]:
-		_house(body, Vector3(x, 0, -0.1), 7.1, 5, false)
+		_neighbour(Vector3(x,0,-0.1),7.1,5)
 	for x: float in [-3.6, 33.6]:
 		for z: float in [9.0, 16.0, 23.0, 30.0]:
-			_house(body, Vector3(x, 0, z), 6.7, 6.8, false)
+			_neighbour(Vector3(x,0,z),6.7,6.32)
 	for pos: Vector3 in [Vector3(10.2,3.8,17.1), Vector3(20.9,3.8,17.1)]:
 		var s := -1.0 if pos.x < 15 else 1.0
 		var a := pos + X*s*6.6 - Y*0.36 - Z*4
@@ -576,7 +611,7 @@ func _rack(p: Vector3, w: float) -> void:
 		box(rack, w+0.09, 0.12, 0.77, WOOD)
 		if i == 3:
 			break
-		if room in [Map.STORE, Map.WORK]:
+		if room in [Map.STORE, Map.WORK] or (style == SELECTED and room == Map.SHOP):
 			if i == 2:
 				for side: int in [-1,1]:
 					_hammer(rack + Vector3(side*0.53,0.16,0.34), 0.07*side)
@@ -659,6 +694,109 @@ func _tree(p: Vector3) -> void:
 	foliage(p+Y*4.86, 1.66, 1.34, LEAF[style].lightened(0.11))
 
 
+func _grindstone(p: Vector3) -> void:
+	var hub := p+Y*0.93
+	for side: int in [-1,1]:
+		var post := p+Z*side*0.37
+		box(post+Y*0.13,1.79,0.22,0.21,WOOD)
+		for s: int in [-1,1]:
+			beam(post+X*s*0.69,post+Y*0.94,0.16,HONEY)
+		box(post+Y*0.93,0.42,0.18,0.22,DARK)
+	for i in range(18):
+		var axis := Basis(Z,i*TAU/18)
+		box(hub+axis.y*0.33,0.244,0.66,0.46,Color("988376"),axis)
+		box(hub+axis.y*0.66,0.243,0.065,0.49,Color("c4b8a7"),axis)
+	box(hub,0.16,0.16,1.27,IRON)
+	box(hub+Vector3(0.13,0,0.63),0.38,0.1,0.1,METAL)
+	box(hub+Vector3(0.32,0,0.72),0.11,0.11,0.27,HONEY)
+
+
+func _bellows(p: Vector3, w: float) -> void:
+	_table(p,w,0.58)
+	for i in range(6):
+		var v := p+Vector3(-0.49,0.71+0.072*i,0)
+		var c := HONEY if i in [0,5] else (DARK if i%2 else WOOD)
+		drum(v,0.43,0.076,c,9)
+		for j in range(5):
+			box(v+X*(0.1+0.22*j),0.235,0.076,0.845-0.16*j,c)
+	for side: int in [-1,1]:
+		box(p+Vector3(-0.96,0.89+0.174*side,0),0.62,0.089,0.12,WOOD,Basis(Z,-side*0.16))
+	box(p+Vector3(1.13,0.94,0),0.73,0.143,0.15,IRON)
+	for i in range(6):
+		var a := PI*i/5
+		box(p+Vector3(-0.49+0.36*cos(a),1.173,0.36*sin(a)),0.052,0.027,0.052,GOLD)
+
+
+func _supply(p: Vector3, id: String, w: float) -> bool:
+	match id:
+		"forge_03":
+			_bellows(p,w)
+		"forge_04":
+			_barrel(p,0.74,0.83)
+			drum(p+Y*0.875,0.563,0.024,SEA,12)
+			for i in range(3):
+				box(p+Vector3(0.18*i-0.19,0.9,0.17*i-0.15),0.32,0.015,0.034,ICE_WATER)
+			beam(p+Vector3(-0.42,0.85,0.18),p+Vector3(0.69,1.06,0.26),0.08,IRON)
+		"forge_07":
+			_grindstone(p)
+		"forge_08":
+			for s: int in [-1,1]:
+				box(p+Y*0.11+Z*s*0.54,w,0.23,0.096,WOOD)
+				box(p+Y*0.11+X*s*(w/2-0.048),0.096,0.23,1.08,WOOD)
+			for i in range(34):
+				var r := sqrt(i/34.0)
+				var at_coal := p+Vector3(0.89*r*cos(i*2.4),0.16+0.49*(1-r),0.39*r*sin(i*2.4))
+				box(at_coal,0.38,0.31,0.32,Color("242034").lightened(0.035*(i%4)),Basis(Z,i)*Basis(Y,i*1.52))
+		"furniture_10":
+			_table(p,w,0.89)
+			_hammer(p+Y*1.08+Z*0.15,-0.23)
+			for i in range(4):
+				box(p+Vector3(-0.57+0.11*i,0.99,-0.19),0.055,0.062,0.47,METAL)
+			box(p+Vector3(0.81,0.9,0.5),0.39,0.57,0.23,IRON)
+			box(p+Vector3(0.81,0.82,0.65),0.105,0.75,0.074,METAL,Basis(Z,0.63))
+		"furniture_07":
+			box(p+Y*1.06,w,2.1,0.69,DARK)
+			for s: int in [-1,1]:
+				for i in range(4):
+					box(p+Vector3(s*(i+0.52)*w/8,1.1,0.36),w/8-0.023,1.89,0.064,WOOD.lightened(0.033*(i%3)))
+				for h: float in [0.46,1.73]:
+					box(p+Vector3(s*w*0.25,h,0.42),w*0.46,0.107,0.085,IRON)
+				box(p+Vector3(s*0.143,1.1,0.46),0.087,0.22,0.09,GOLD)
+			box(p+Y*2.15,w+0.17,0.14,0.94,HONEY)
+		"street_02":
+			box(p+Y*0.33,w,0.62,1.06,STONE[style])
+			box(p+Y*0.65,w-0.16,0.038,0.9,SEA)
+			for s: int in [-1,1]:
+				box(p+Y*0.65+Z*s*0.47,w+0.025,0.19,0.145,Color("cbb593"))
+				box(p+Y*0.65+X*s*(w/2-0.07),0.16,0.19,0.86,Color("cbb593"))
+				box(p+Y*0.672+Z*s*0.21+X*s*0.3,0.53,0.01,0.04,ICE_WATER)
+		"street_09":
+			drum(p,w*0.38,0.53,HONEY,9,w*0.5)
+			for i in range(4):
+				drum(p+Y*(0.08+0.14*i),w*(0.414+i*0.033),0.044,WOOD,9)
+			for s: int in [-1,1]:
+				var sack := p+Vector3(0.21*s,0.5,0.08*s)
+				drum(sack,0.234,0.33,Color("dbc38f"),7,0.093)
+				drum(sack+Y*0.33,0.094,0.055,DARK,7)
+				drum(sack+Y*0.38,0.078,0.093,Color("ffe2aa"),7,0.144)
+		"decor_02":
+			drum(p+Y*0.96,0.17,0.053,GOLD)
+			drum(p+Y*1.01,0.099,0.33,Color("ffefb6"))
+			drum(p+Y*1.34,0.064,0.19,LIT,6,0.0)
+		"decor_11":
+			var jug := p+Y*0.956
+			drum(jug,0.16,0.21,HONEY,9,0.235)
+			drum(jug+Y*0.21,0.235,0.21,WOOD,9,0.102)
+			drum(jug+Y*0.42,0.136,0.072,GOLD)
+			drum(jug+Y*0.49,0.106,0.01,DARK)
+			for i in range(7):
+				var a := PI*i/6
+				box(jug+Vector3(0.15+0.19*sin(a),0.265+0.137*cos(a),0),0.107,0.06,0.065,HONEY,Basis(Z,-a))
+		_:
+			return false
+	return true
+
+
 func _prop(item: Map.Prop) -> void:
 	var p := at(item.base.get_center() if item.base.has_area() else item.foot, 0.034)
 	var w := item.base.size.x / 16.0
@@ -678,6 +816,8 @@ func _prop(item: Map.Prop) -> void:
 		flush(body)
 		group = Node3D.new()
 		body.add_child(group)
+	if style == SELECTED and _supply(p,item.art,w):
+		return
 	match item.art:
 		"wood_01", "wood_02":
 			_tree(p)
@@ -724,6 +864,13 @@ func _prop(item: Map.Prop) -> void:
 					box(p+Vector3(cos(i)*0.41, 0.85, sin(i)*0.31), 0.31, 0.21, 0.3, shade(IRON), Basis(Z, i*0.34))
 		"street_08", "storage_01", "street_02":
 			_case(p, w, 0.8 if item.art == "storage_01" else 1.03)
+			if style == SELECTED and room == Map.MARKET and item.art == "storage_01":
+				box(p+Y*0.906,1.23,0.048,0.229,DARK)
+				box(p+Y*0.92,1.07,0.042,0.116,IRON)
+				box(p+Vector3(0,0.43,0.411),1.05,0.51,0.06,SEA)
+				box(p+Vector3(0,0.43,0.46),0.59,0.11,0.08,LIT)
+				for s: int in [-1,1]:
+					box(p+Vector3(0.16,0.43+0.084*s,0.46),0.36,0.11,0.082,LIT,Basis(Z,-s*0.59))
 			if room == Map.STORE and item.art == "storage_01":
 				flush(body)
 				box(p+Y*1.02, 0.97, 0.27, 0.43, METAL, Basis(Y, 0.23))
@@ -746,6 +893,13 @@ func _prop(item: Map.Prop) -> void:
 			box(p+Y*0.31, 2.22, 0.22, 1.02, Color("e6b951"))
 			box(p+Vector3(0.35,0.44,0), 1.34, 0.17, 1.11, SEA)
 			box(p+Vector3(-0.75,0.47,0), 0.5, 0.14, 0.8, Color("fff0c1"))
+			if style == SELECTED:
+				for i in range(22):
+					var straw := p+Vector3(-1.06+i*0.1,0.32+0.064*cos(i),0.533)
+					box(straw,0.37,0.044,0.039,GOLD if i%2 else LIT,Basis(Z,sin(i)*0.36))
+				for side: int in [-1,1]:
+					box(p+Vector3(0.35+0.51*side,0.532,0),0.053,0.023,1.097,LIT)
+					box(p+Vector3(0.35+0.51*side,0.435,0.56),0.053,0.174,0.023,GOLD)
 		"street_06":
 			_table(p, w, 0.59)
 			_case(p+Y*0.66, w, 0.55)
@@ -795,6 +949,8 @@ func _prop(item: Map.Prop) -> void:
 		for child in group.get_children():
 			if child is MeshInstance3D and child.material_override == material:
 				obstructions.append(child)
+				if item.art in ["wood_01","wood_02"]:
+					trees[child as MeshInstance3D] = true
 
 
 func _scatter() -> void:

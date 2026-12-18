@@ -16,7 +16,7 @@ func check(ok: bool, label: String) -> void:
 	count += 1
 	if not ok:
 		errors += 1
-		printerr("K02 ", label)
+		printerr("K02 " if not game or game.study else "Markttag ", label)
 
 
 func key(code: Key, down: bool) -> void:
@@ -234,7 +234,7 @@ func _theft() -> void:
 
 
 func _run() -> void:
-	check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/day.tscn","F5 unverändert")
+	check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/markttag.tscn","F5 Markttag")
 	game = preload("res://scenes/k02.tscn").instantiate()
 	root.add_child(game)
 	game.set_physics_process(false)
