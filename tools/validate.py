@@ -19,7 +19,7 @@ import git_qa
 from check_a01 import require, ROOT, GAME
 
 OUT = ROOT / "local-backup/qa"
-NAMES = ("quick","assets","godot","visual","mcp","selftest")
+NAMES = ("quick","assets","rules","godot","visual","mcp","selftest")
 
 
 def structure():
@@ -62,6 +62,19 @@ def isolated(binary):
         yield exe,game,env
 
 
+def check_rules(exe, game, env):
+    result = subprocess.run([exe, "--headless", "--path", game, "--script", "res://tests/p00.gd"],
+                            cwd=game, env=env, capture_output=True, timeout=30, text=True,
+                            encoding="utf8", errors="replace")
+    log = result.stdout + result.stderr
+    print(log)
+    errors = [line for line in log.splitlines() if "ERROR:" in line or "P00 Fehler " in line]
+    require(result.returncode == 0 and re.search(r"^Godot Engine v4\.8\.", log, re.M)
+            and errors == ["P00 Fehler 0"]
+            and re.search(r"^P00 Prüfungen [1-9]\d*$", log, re.M),
+            "P00 " + " ".join(errors[:3] or log.splitlines()[-4:]))
+
+
 def engine(exe,game,env):
     (OUT/'visual').mkdir(parents=True,exist_ok=True)
     for name,cmd in [("import",["--import"]),("A01",["--script","res://tests/a01.gd"]),
@@ -99,6 +112,8 @@ def main():
         checks.add("quick")
     if "visual" in checks:
         checks.add("godot")
+    if "godot" in checks:
+        checks.add("rules")
     OUT.mkdir(exist_ok=True,parents=True)
     results = {}
     def run(name,fn):
@@ -133,21 +148,25 @@ def main():
         def controls():
             env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
             result = subprocess.run([sys.executable,ROOT/"tools/test_quality.py"],cwd=ROOT,
-                    env=dict(env,PYTHONUTF8="1"),timeout=120,capture_output=True,
+                    env=dict(env,PYTHONUTF8="1",GODOT_BIN=str(args.godot_bin.resolve())),
+                    timeout=150,capture_output=True,
                     text=True,encoding="utf8",errors="replace")
             print(result.stdout+result.stderr)
             require(not result.returncode,(result.stdout+result.stderr)[-380:])
         run("selftest",controls)
-    if "godot" in checks:
+    if "godot" in checks or "rules" in checks:
         with contextlib.ExitStack() as stack:
-            def test():
+            def context_for_test():
                 nonlocal context
                 if not args.godot_bin.is_file():
                     raise Blocked("Godot fehlt, --godot-bin setzen")
-                context = stack.enter_context(isolated(args.godot_bin.resolve()))
-                engine(*context)
+                if context is None:
+                    context = stack.enter_context(isolated(args.godot_bin.resolve()))
+                return context
             context = None
-            if run("godot",test) and "visual" in checks:
+            run("rules", lambda: check_rules(*context_for_test()))
+            engine_ok = "godot" in checks and run("godot", lambda: engine(*context_for_test()))
+            if engine_ok and "visual" in checks:
                 def render():
                     import visual
                     try:

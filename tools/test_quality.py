@@ -76,6 +76,8 @@ class Checks(unittest.TestCase):
 
     def test_selection_and_filters(self):
         self.assertEqual(git_qa.areas(["docs/STATE.md"]),{"quick"})
+        for path in ["lowborn/rules/sites/smithy.tres", "lowborn/rules/validator.gd", "lowborn/tests/p00.gd"]:
+            self.assertTrue({"rules", "godot"} <= git_qa.areas([path]))
         self.assertTrue({"visual","assets","godot"} <= git_qa.areas(["lowborn/assets/example.png"]))
         for path in ["lowborn/.mcp.json","lowborn/.godot/x","local-backup/test.json",".env"]:
             with self.assertRaises(ValueError):
@@ -102,8 +104,11 @@ class Checks(unittest.TestCase):
             git("config","user.name","QA")
             git("config","user.email","qa@example.invalid")
             git("config","core.hooksPath",".githooks")
-            for sub in ("tools","assets",".githooks","art/a01","art/a04","lowborn/assets","lowborn/data","lowborn/audio"):
+            for sub in ("tools","assets",".githooks","art/a01","art/a04","lowborn/assets","lowborn/data","lowborn/audio","lowborn/rules"):
                 shutil.copytree(ROOT/sub,d/sub,ignore=shutil.ignore_patterns("__pycache__"))
+            (d/"lowborn/tests").mkdir()
+            shutil.copyfile(ROOT/"lowborn/tests/p00.gd", d/"lowborn/tests/p00.gd")
+            (d/"lowborn/project.godot").write_text('config_version=5\n[application]\nconfig/name="P00"\n', encoding="utf8")
             git("add","--","tools","assets/catalog.json","assets/production.json",".githooks",
                 "art/a01","art/a04","lowborn/assets","lowborn/data","lowborn/audio")
             git("update-index","--chmod=+x",".githooks/pre-commit",".githooks/pre-push")
@@ -120,6 +125,15 @@ class Checks(unittest.TestCase):
             probe.write_text("{",encoding="utf8")
             git("commit","-qm","valid snapshot")
             self.assertEqual(git("show","HEAD:probe.json"),b"{}")
+            # A local repair must not hide an invalid staged rule.
+            site = d/"lowborn/rules/sites/smithy.tres"
+            original = site.read_text("utf8")
+            site.write_text(original.replace('b = "05.eg.lager"', 'b = "missing"'), encoding="utf8")
+            git("add", "--", "lowborn/rules", "lowborn/tests/p00.gd", "lowborn/project.godot")
+            site.write_text(original, encoding="utf8")
+            git("commit", "-qm", "broken rules", fail="MISSING_ROOM")
+            git("add", "--", "lowborn/rules/sites/smithy.tres")
+            git("commit", "-qm", "valid rules")
             # Establish a local receiver at the first commit, then exercise the actual push hook.
             git("--git-dir="+str(remote),"fetch","-q",str(d),"main:refs/heads/main")
             probe.write_text("{}",encoding="utf8")

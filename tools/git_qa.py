@@ -101,9 +101,14 @@ def extract(tree,dest=None,seen=None):
             f.write(data)
 
 
+RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
+
+
 def areas(names):
     result = {'quick'}
     for path in names:
+        if path.startswith(RULE_PATHS):
+            result.add('rules')
         if path.startswith(('.githooks/', 'tools/test_quality', 'tools/git_qa', 'tools/validate')):
             result.add('selftest')
         if path.startswith(('art/','assets/','lowborn/assets/','lowborn/data/','lowborn/audio/',
@@ -168,7 +173,7 @@ def pre_push(lines):
         if not int(sha,16):
             raise ValueError("Löschen von Remote-Refs ist nicht Teil dieses Ablaufs")
         if not int(old,16):
-            checks = {"quick","assets","godot","visual","mcp","selftest"}
+            checks = {"quick","assets","rules","godot","visual","mcp","selftest"}
             revisions = [sha]
         else:
             git("merge-base","--is-ancestor",old,sha)
@@ -184,7 +189,11 @@ def pre_push(lines):
 if __name__=="__main__":
     try:
         if sys.argv[1:] == ["pre-commit"]:
-            snapshot(git("write-tree").decode().strip(),{"quick"})
+            checks = {"quick"}
+            staged = paths(git("diff","--cached","--name-only","--no-renames","-z"))
+            if any(path.startswith(RULE_PATHS) for path in staged):
+                checks.add("rules")
+            snapshot(git("write-tree").decode().strip(),checks)
         elif sys.argv[1:] == ["pre-push"]:
             pre_push(sys.stdin)
         else:

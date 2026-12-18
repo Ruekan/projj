@@ -7,7 +7,7 @@ Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Sz
 
 ## K01 · Anforderungen an die P-Phasen
 
-Die folgenden Beispiele beschreiben die benötigte Information. Konkrete Resource-Typen und Datenformate werden in P00 entschieden. Die beiden [Gebäudeproben](K01.md) setzen dieselben Schnittstellen voraus.
+Die beiden [Gebäudeproben](K01.md) setzen dieselben Schnittstellen voraus. [P00](P00.md) führt für die statischen Daten typisierte Godot-Ressourcen unter lowborn/rules/ ein. Site hält Room, Passage, Station und Grant in einer Textressource je Standort zusammen. Der Validator arbeitet ohne Szene und schreibt keine Zustände. Die folgenden veränderlichen Daten sind weiterhin geplant.
 
 | Bereich | Stabile Definition | Veränderlicher Zustand |
 | --- | --- | --- |

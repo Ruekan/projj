@@ -9,10 +9,11 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 | --quick | Struktur und Syntax, Dateifilter, A00 und Katalogreferenzen |
 | --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen, A04-Modelle und Varianten gegen Pixelpläne, Abhängigkeiten, Galerie sowie A05 mit Herkunft, Import-IDs, Kanten und Posen |
 | --progress | Zusätzlich Stückzahlen pro Kategorie |
-| --godot | Frischer Import und A01 bis A05 in temporärer Kopie einschließlich Galerie, Montagegrenzen, Türphasen, Animationszyklen, Audiodekodierung und Schleifen |
+| --rules | [P00](P00.md) mit Gebäudedaten und positiven sowie negativen Beispielen unter Godot 4.8 ohne Grafikimport |
+| --godot | Einschließlich --rules, frischer Import und A01 bis A05 in temporärer Kopie einschließlich Galerie, Montagegrenzen, Türphasen, Animationszyklen, Audiodekodierung und Schleifen |
 | --visual | Einschließlich --godot, A01/A02-Referenzabgleich, A03-Helligkeit, Sichtbarkeit, A04-Galerie mit neun Rendervergleichen und Kontaktbögen sowie [A05-Übersicht](A05.md) als eigenständige HTML-Datei |
 | --mcp | Isolierter Projektclient mit lokaler lowborn/.mcp.json |
-| --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel |
+| --selftest | Kontrollierte Fehler und Git-Hooks ohne externes Ziel einschließlich fehlerhafter vorgemerkter Gebäudedaten. Benötigt Godot 4.8. |
 | --changed | Arbeitsbaum, Index und neue Dateien, passende Bereiche vereinigt |
 | --all | Alle implementierten Bereiche einmal |
 
@@ -28,6 +29,8 @@ Optional animation mit cell [Breite,Höhe], anchor [x,y], counts (belegte Zellen
 
 ## Git und Desktop
 
+Änderungen unter lowborn/rules/ und am Test lowborn/tests/p00.gd aktivieren beim Commit zusätzlich --rules auf dem vorgemerkten Stand. Bei --changed und vor dem Push kommt die vollständige Godot-Prüfung hinzu. Bei Problemen mit der Installation GODOT_BIN auf die ausführbare Datei setzen. Der GUT-Vergleich ist separat und bleibt außerhalb von --all.
+
 Im normalen beschreibbaren Checkout einmal `git config --local core.hooksPath .githooks` nach Prüfung vorhandener lokaler Hooks. Git-Hooks arbeiten mit dem vorgemerkten Baum bzw. der übertragenen Revision. pre-commit prüft schnell einschließlich Dateifilter und Katalog. pre-push prüft Änderungen gegenüber dem Remote-Stand, bei neuer Referenz vollständig. Bei fehlendem Vergleichsobjekt zuerst fetch. Keine globalen Hooks. pre-push nutzt den letzten erfolgreich geprüften Commit höchstens acht Stunden erneut, solange die geforderten Bereiche abgedeckt sind und sich die lokale Prüfkonfiguration nicht geändert hat. Bei Toolwechsel neu prüfen. Ein Pattern-Filter ersetzt keine Diff- und Lizenzprüfung.
 
 Projektbezogene Vorlagen unter tools/codex. Standardorte laut [Skills](https://developers.openai.com/codex/skills/) und [Subagents](https://developers.openai.com/codex/subagents/) sind .agents/skills und .codex/agents. Benutzerrechte werden vererbt. Lesender Auftrag ist eine Arbeitsanweisung. In geschützten Arbeitsbereichen keine Rechte verändern. Bei ausbleibender Erkennung in einem regulären Checkout Client neu öffnen und Verfügbarkeit erneut prüfen.
@@ -36,6 +39,6 @@ Projektbezogene Vorlagen unter tools/codex. Standardorte laut [Skills](https://d
 
 ## Spätere Testbereiche
 
-In P00 zuerst GUT unter 4.8 in einer Kopie bewerten, alternativ GdUnit4. Höchstens ein zusätzliches Framework bei belegtem Nutzen. Spätere Szenarien nutzen GDScript mit denselben produktiven Regeln für Unit-, Integrations-, Savegame-, NPC- und Langzeittests. Python startet Läufe und aggregiert Ergebnisse. Vergleichsdatensatz je Lauf mit Revision, Regelversion, Profil, Startzustand, Seed, Dauer, Tagesdaten und erstem Fehler. Bei Save-Tests Zustand nach Laden und identischer Eingabefolge vergleichen.
+Der [isolierte GUT-Vergleich](P00.md) ist abgeschlossen. Höchstens ein zusätzliches Framework bei belegtem Nutzen. Spätere Szenarien nutzen GDScript mit denselben produktiven Regeln für Unit-, Integrations-, Savegame-, NPC- und Langzeittests. Python startet Läufe und aggregiert Ergebnisse. Vergleichsdatensatz je Lauf mit Revision, Regelversion, Profil, Startzustand, Seed, Dauer, Tagesdaten und erstem Fehler. Bei Save-Tests Zustand nach Laden und identischer Eingabefolge vergleichen.
 
 Wirtschaft über 7/30/100/365 Spieltage, mehrere feste Seeds je Profil. Tagelöhner, Karriere, Handel, Diebstahl, Mischweg, Sparer, Verschwender, Exploit-Suche, passiver Spieler und vollständige Armut. Messe Tage bis Unterkunft und Hauskauf, Nettoeinkommen, Vermögen, Lebenshaltungskosten, Verfügbarkeit, Preise, Karriere, illegale Gewinne, Verhaftungen und Softlocks. Nicht erreichte Meilensteine separat zählen. Buchungsfehler und Vervielfältigung sind Fehler, Zielwerte für Balancing getrennt bewerten. Keine zweite Wirtschaftssimulation.

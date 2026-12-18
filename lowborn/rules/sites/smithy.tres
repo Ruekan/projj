@@ -1,0 +1,201 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://rules/site.gd" id="1"]
+[ext_resource type="Script" path="res://rules/room.gd" id="2"]
+[ext_resource type="Script" path="res://rules/passage.gd" id="3"]
+[ext_resource type="Script" path="res://rules/station.gd" id="4"]
+[ext_resource type="Script" path="res://rules/grant.gd" id="5"]
+
+[sub_resource type="Resource" id="market"]
+script = ExtResource("2")
+id = "05.market"
+zone = "street"
+size = Vector2i(12, 3)
+passages = PackedStringArray("05.front")
+
+[sub_resource type="Resource" id="lane"]
+script = ExtResource("2")
+id = "05.lane"
+zone = "street"
+size = Vector2i(12, 4)
+passages = PackedStringArray("05.gate")
+
+[sub_resource type="Resource" id="shop"]
+script = ExtResource("2")
+id = "05.eg.shop"
+zone = "public"
+size = Vector2i(12, 12)
+owner = "betrieb.05"
+passages = PackedStringArray("05.front", "05.shop_work")
+
+[sub_resource type="Resource" id="work"]
+script = ExtResource("2")
+id = "05.eg.work"
+zone = "work"
+size = Vector2i(24, 12)
+owner = "betrieb.05"
+passages = PackedStringArray("05.shop_work", "05.work_lager", "05.hof_work")
+
+[sub_resource type="Resource" id="courtyard"]
+script = ExtResource("2")
+id = "05.eg.hof"
+zone = "work"
+size = Vector2i(12, 12)
+owner = "betrieb.05"
+passages = PackedStringArray("05.gate", "05.hof_lager", "05.hof_work")
+
+[sub_resource type="Resource" id="store"]
+script = ExtResource("2")
+id = "05.eg.lager"
+zone = "secure"
+size = Vector2i(12, 12)
+owner = "betrieb.05"
+passages = PackedStringArray("05.hof_lager", "05.work_lager")
+
+[sub_resource type="Resource" id="front"]
+script = ExtResource("3")
+id = "05.front"
+kind = "door"
+a = "05.market"
+b = "05.eg.shop"
+anchor_a = Vector2i(6, 1)
+anchor_b = Vector2i(6, 10)
+lock_level = 1
+lock_group = "05.front_key"
+free_from_b = true
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("3")
+id = "05.gate"
+kind = "door"
+a = "05.lane"
+b = "05.eg.hof"
+anchor_a = Vector2i(6, 2)
+anchor_b = Vector2i(6, 1)
+lock_level = 1
+lock_group = "05.hof_key"
+free_from_b = true
+
+[sub_resource type="Resource" id="counter"]
+script = ExtResource("3")
+id = "05.shop_work"
+kind = "open"
+a = "05.eg.shop"
+b = "05.eg.work"
+anchor_a = Vector2i(1, 6)
+anchor_b = Vector2i(22, 6)
+free_from_a = true
+free_from_b = true
+
+[sub_resource type="Resource" id="side"]
+script = ExtResource("3")
+id = "05.hof_work"
+kind = "open"
+a = "05.eg.hof"
+b = "05.eg.work"
+anchor_a = Vector2i(6, 10)
+anchor_b = Vector2i(6, 1)
+free_from_a = true
+free_from_b = true
+
+[sub_resource type="Resource" id="delivery"]
+script = ExtResource("3")
+id = "05.hof_lager"
+kind = "door"
+a = "05.eg.hof"
+b = "05.eg.lager"
+anchor_a = Vector2i(10, 6)
+anchor_b = Vector2i(1, 6)
+lock_level = 2
+lock_group = "05.lager_key"
+free_from_b = true
+
+[sub_resource type="Resource" id="material"]
+script = ExtResource("3")
+id = "05.work_lager"
+kind = "door"
+a = "05.eg.work"
+b = "05.eg.lager"
+anchor_a = Vector2i(18, 1)
+anchor_b = Vector2i(6, 10)
+lock_level = 2
+lock_group = "05.lager_key"
+free_from_b = true
+
+[sub_resource type="Resource" id="iron"]
+script = ExtResource("4")
+id = "05.lager.eisen"
+room = "05.eg.lager"
+owner = "betrieb.05"
+kind = "storage"
+
+[sub_resource type="Resource" id="anvil"]
+script = ExtResource("4")
+id = "05.amboss"
+room = "05.eg.work"
+owner = "betrieb.05"
+kind = "workbench"
+
+[sub_resource type="Resource" id="sales"]
+script = ExtResource("4")
+id = "05.tresen"
+room = "05.eg.shop"
+owner = "betrieb.05"
+kind = "counter"
+
+[sub_resource type="Resource" id="visit"]
+script = ExtResource("5")
+role = "visitor"
+action = "enter"
+target = "05.eg.shop"
+
+[sub_resource type="Resource" id="buy"]
+script = ExtResource("5")
+role = "visitor"
+action = "use"
+target = "05.tresen"
+
+[sub_resource type="Resource" id="deliver"]
+script = ExtResource("5")
+role = "supplier"
+action = "enter"
+target = "05.eg.hof"
+
+[sub_resource type="Resource" id="shift"]
+script = ExtResource("5")
+role = "worker"
+action = "enter"
+target = "05.eg.work"
+
+[sub_resource type="Resource" id="smith"]
+script = ExtResource("5")
+role = "worker"
+action = "use"
+target = "05.amboss"
+
+[sub_resource type="Resource" id="stock"]
+script = ExtResource("5")
+role = "worker"
+action = "enter"
+target = "05.eg.lager"
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("5")
+role = "worker"
+action = "unlock"
+target = "05.work_lager"
+
+[sub_resource type="Resource" id="carry"]
+script = ExtResource("5")
+role = "worker"
+action = "carry"
+target = "05.lager.eisen"
+
+[resource]
+script = ExtResource("1")
+id = "buildings_05"
+owners = PackedStringArray("betrieb.05")
+rooms = Array[ExtResource("2")]([SubResource("market"), SubResource("lane"), SubResource("shop"), SubResource("work"), SubResource("courtyard"), SubResource("store")])
+passages = Array[ExtResource("3")]([SubResource("front"), SubResource("gate"), SubResource("counter"), SubResource("side"), SubResource("delivery"), SubResource("material")])
+stations = Array[ExtResource("4")]([SubResource("iron"), SubResource("anvil"), SubResource("sales")])
+grants = Array[ExtResource("5")]([SubResource("visit"), SubResource("buy"), SubResource("deliver"), SubResource("shift"), SubResource("smith"), SubResource("stock"), SubResource("unlock"), SubResource("carry")])
