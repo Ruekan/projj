@@ -1,5 +1,9 @@
 extends RefCounted
-## Pixel coordinates denote feet. The two street sectors share an exterior.
+## Pixel coordinates denote feet. With a world loaded all districts share the exterior.
+const Land := preload("res://game/overland.gd")
+var land: Land
+var surroundings: Array[Prop] = []
+var spatial: Dictionary[Vector2i,Array] = {}
 const Site := preload("res://rules/site.gd")
 const SITE: Site = preload("res://rules/sites/smithy.tres")
 const MARKET := "05.market"
@@ -79,20 +83,26 @@ func outside(id: String) -> bool:
 
 
 func layer(id: String) -> String:
-	return MARKET if old_street(id) else id
+	return MARKET if old_street(id) or (land and outside(id)) else id
 
 
 func size(id: String) -> Vector2:
+	if land and outside(id):
+		return Land.EXTENT.size*16
 	return STREET if old_street(id) else Vector2(rooms[id].size) * 16
 
 
 func bounds(id: String) -> Rect2:
+	if land and outside(id):
+		return Rect2(Land.EXTENT.position*16,Land.EXTENT.size*16)
 	if old_street(id):
 		return Rect2(24, 44, STREET.x - 48, STREET.y - 72)
 	return Rect2(Vector2(10, 19), size(id) - Vector2(20, 27))
 
 
 func anchor(room: String, p: Site.Passage) -> Vector2:
+	if land and outside(room):
+		return points[room][p.id]
 	var origin := Vector2.ZERO
 	if p.id.begins_with("road."):
 		return Vector2(p.anchor_a if room == p.a else p.anchor_b) * 16 + Vector2(8, 8)
@@ -182,18 +192,46 @@ func _inside() -> void:
 	_prop(STORE, "forge_06", 152, 152, 32, 15)
 
 
+func _block(pos: Vector2) -> Vector2i:
+	return Vector2i((pos/96).floor())
+
+
+func _index() -> void:
+	for item: Prop in props[MARKET]+surroundings:
+		if not item.base.has_area():
+			continue
+		var lo := _block(item.base.position-Vector2(26,26))
+		var hi := _block(item.base.end+Vector2(26,26))
+		for y in range(lo.y,hi.y+1):
+			for x in range(lo.x,hi.x+1):
+				var tile := Vector2i(x,y)
+				if not spatial.has(tile):
+					spatial[tile] = []
+				spatial[tile].append(item)
+
+
 func clear(room: String, at: Vector2) -> bool:
+	if land and outside(room) and not Land.ground(at/16):
+		return false
+	return clear_props(room,at)
+
+
+func clear_props(room: String, at: Vector2) -> bool:
 	var feet := Rect2(at - Vector2(5, 3), Vector2(10, 6))
 	if not bounds(room).encloses(feet):
 		return false
-	for item: Prop in props[layer(room)]:
+	var nearby: Array = spatial.get(_block(at),[]) if land and outside(room) else props[layer(room)]
+	for item: Prop in nearby:
 		if item.base.has_area() and item.base.intersects(feet):
 			return false
 	return true
 
 
 func visible(room: String, start: Vector2, end: Vector2) -> bool:
-	for item: Prop in props[layer(room)]:
+	var nearby: Array = props[layer(room)]
+	if land and outside(room):
+		nearby = spatial.get(_block(start),[]) if start.distance_to(end)<=25 else nearby+surroundings
+	for item: Prop in nearby:
 		if not item.high:
 			continue
 		var box := AABB(Vector3(item.base.position.x, item.base.position.y, 0),

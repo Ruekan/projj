@@ -371,3 +371,149 @@ func _furnish(room: String, art: String) -> void:
 		var y := 72 if i<2 else 148
 		var width := 22 if stock[i] in ["street_09","street_07"] else 43
 		map._prop(room,stock[i],x,y,width,17,high)
+
+
+# Convert the P04 layouts once. Keep the old coordinates available for save migration.
+const Land := Map.Land
+var old_doors: Dictionary[String,Vector2] = {}
+
+
+func join_streets() -> void:
+	var land := Land.new()
+	map.land = land
+	var outdoors := map.props[Map.MARKET]
+	for item: Map.Prop in outdoors.duplicate():
+		if not item.base.has_area():
+			outdoors.erase(item)
+	var original := outdoors.size()
+	for p in site.passages.duplicate():
+		if not p.id.begins_with("road."):
+			continue
+		for room: String in [p.a,p.b]:
+			var exits := map.rooms[room].passages
+			exits.remove_at(exits.find(p.id))
+			map.rooms[room].passages = exits
+			map.points[room].erase(p.id)
+			signs.erase(room+p.id)
+		map.edges.erase(p.id)
+		site.passages.erase(p)
+	for street: String in streets:
+		for item: Map.Prop in map.props[street]:
+			if not item.art.begins_with("buildings_"):
+				continue
+			var id := item.art.right(2)
+			var offset: Vector2 = Land.OFFSETS[street]+Land.SHIFTS.get(id,Vector2.ZERO)
+			item.foot += offset*16
+			item.base.position += offset*16
+			outdoors.append(item)
+			land.pins[id] = item.base.get_center()/16
+			land.districts[id] = street
+			var doors: Array[String] = [id+".front"]
+			if id in map.backs:
+				doors.append(id+".back")
+			for key in doors:
+				var entry: Vector2 = map.points[street][key]
+				old_doors[key] = entry
+				map.points[street][key] = entry+offset*16
+				var start := entry/16+offset
+				var dir := 1.0 if key==doors[0] else -1.0
+				land.path(start-Vector2(0,dir),start+Vector2(0,dir*3.1),1.86)
+		map.props[street].clear()
+	land.pins["05"] = Vector2(15.5,12)
+	land.districts["05"] = Map.MARKET
+	_details()
+	map.surroundings.assign(outdoors.slice(original))
+	outdoors.resize(original)
+	map._index()
+
+
+func _details() -> void:
+	var land := map.land
+	for p: Vector2 in [Vector2(106,32),Vector2(125,47),Vector2(106,-12)]:
+		map._prop(Map.MARKET,"hay",int(p.x*16),int(p.y*16)+8,38,16,true)
+	for f in land.fences:
+		map._prop(Map.MARKET,"fence",roundi(f.get_center().x*16),roundi(f.end.y*16),
+			roundi(f.size.x*16),roundi(f.size.y*16))
+	for i in range(land.signs.size()):
+		var row := land.signs[i]
+		map._prop(Map.MARKET,"guide_"+str(i),roundi(row[0]*16),roundi(row[1]*16)+2,5,4)
+	for pos: Vector2 in [Vector2(-24.4,15),Vector2(-7.3,15),Vector2(-40,20),Vector2(-39,27),
+			Vector2(33,18),Vector2(44,14),Vector2(57,15),Vector2(73,21),Vector2(73,26),
+			Vector2(-11,-9),Vector2(5,-9),Vector2(19,-8),Vector2(30,-8),Vector2(48,-10),
+			Vector2(-11,40),Vector2(2,42),Vector2(16,43),Vector2(31,40),Vector2(44,42),Vector2(59,42),
+			Vector2(-30,12),Vector2(69,43),Vector2(16,62),Vector2(42,61),Vector2(59,65)]:
+		map._prop(Map.MARKET,"street_04",roundi(pos.x*16),roundi(pos.y*16),9,7)
+	for row: Array in [
+		["street_06",-29,9,38,21],["street_08",-26,9,22,12],["street_03",-22,20,55,13],
+		["street_03",-10,20,55,13],["town_03",42,20,70,26],["street_09",45,20,20,10],
+		["street_06",63,18,37,22],["street_08",66,18,25,11],["wood_08",15,-7,44,16],
+		["street_07",6,-9,16,12],["street_06",41,-9,38,21],["street_08",34,-10,28,12],
+		["street_03",5,43,42,12],["street_03",14,44,46,12],["street_02",-20,43,28,14],
+		["street_09",37,62,20,10],["wood_08",57,64,42,16],["street_06",99,19,40,22],
+		["street_09",116,13,22,12],["street_09",118,13,22,12],["wood_08",133,18,44,16],
+		["street_03",49,44,45,13],["street_07",57,40,18,12],["street_03",25,-31,47,12]]:
+		map._prop(Map.MARKET,row[0],row[1]*16,row[2]*16,row[3],row[4],row[0] in ["street_06","town_03"])
+	for pos: Vector2 in [Vector2(-24,17),Vector2(-8,18),Vector2(5,-3),Vector2(36,20),
+			Vector2(70,18),Vector2(-34,28),Vector2(-35,43),Vector2(-25,49),Vector2(18,38),
+			Vector2(23,36),Vector2(60,37),Vector2(31,51),Vector2(33,62),Vector2(63,57),
+			Vector2(38,-30),Vector2(6,-32),Vector2(51,-32),Vector2(-20,-14),Vector2(-29,-26),
+			Vector2(-31,5),Vector2(56,-15),Vector2(71,5),Vector2(93,18),Vector2(103,14),
+			Vector2(124,19),Vector2(132,27),Vector2(103,57),Vector2(100,27),Vector2(131,-2)]:
+		map._prop(Map.MARKET,"wood_01",int(pos.x*16),int(pos.y*16),15,11,true)
+	# Woods are seeded, with a clear verge on both sides of the actual trail.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4193
+	var trees: Array[Vector2] = []
+	for i in range(465):
+		var pos := Vector2(rng.randf_range(-84,143),rng.randf_range(-72,107))
+		if i>=280 and not trees.is_empty():
+			var source := trees[rng.randi_range(0,trees.size()-1)]
+			pos = source+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(2.4,6.0)
+		if not Land.EXTENT.grow(-1).has_point(pos):
+			continue
+		if Rect2(-53,-49,141,128).has_point(pos) or Rect2(88,-35,55,107).has_point(pos):
+			continue
+		var away := true
+		for line in land.paths:
+			if Geometry2D.get_closest_point_to_segment(pos,Vector2(line.x,line.y),Vector2(line.z,line.w)).distance_squared_to(pos)<10:
+				away = false
+				break
+		if away:
+			for existing in trees:
+				if existing.distance_squared_to(pos)<4:
+					away = false
+					break
+		if away:
+			trees.append(pos)
+			if i%6==0:
+				map._prop(Map.MARKET,"rocks",roundi(pos.x*16),roundi(pos.y*16),22,17)
+			else:
+				map._prop(Map.MARKET,"grove",roundi(pos.x*16),roundi(pos.y*16),11,9,true)
+
+
+func from_legacy(room: String, foot: Vector2) -> Vector2:
+	if map.old_street(room):
+		if map.clear(room,foot):
+			return foot
+		# A signpost can occupy a previously valid position on the market.
+		for radius in range(4,36,4):
+			for i in range(8):
+				var free := foot+Vector2.from_angle(i*PI/4)*radius
+				if map.clear(room,free) and map.land.district(free)==room:
+					return free
+		return Map.START
+	var around := foot+Vector2(Land.OFFSETS[room])*16
+	var best := INF
+	var fallback := Map.START
+	for id: String in map.points[room]:
+		var delta: Vector2 = foot-old_doors[id]
+		if delta.length_squared()<best:
+			best = delta.length_squared()
+			fallback = map.points[room][id]
+			around = fallback+delta
+	# On a changed parcel preserve the nearest door, including the side of the wall.
+	for i in range(13):
+		var pos := around.lerp(fallback,i/12.0)
+		if map.clear(room,pos) and map.land.district(pos)==room:
+			return pos
+	return fallback

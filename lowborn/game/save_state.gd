@@ -2,7 +2,7 @@ extends RefCounted
 ## Pure, versioned data. Never load resources, script paths or object instances from disk.
 const Day := preload("res://game/day.gd")
 const Map := Day.Map
-const VERSION := 3
+const VERSION := 4
 const IRON := ["stock", "own", "loan", "stolen", "delivered"]
 const INCIDENTS := ["", "Zutritt", "Riegel geöffnet", "Diebstahl"]
 const CLOCK := ["now","fraction","copper","loaves","bread_stock","stashed","key","shift_end",
@@ -49,12 +49,15 @@ static func capture(d: Day, parts: Array[int], scale: float, angle: int, facing:
 	# The first outdoor frame may still have the indoor camera's -1 turn.
 	if d.t.map.outside(d.t.room):
 		angle = posmod(angle,8)
-	var snapshot := {"version":VERSION if d.city else 2, "serial":0, "day":_fields(d,CLOCK), "iron":IRON[d.iron],
+	var version := VERSION if d.t.map.land else (3 if d.city else 2)
+	var snapshot := {"version":version, "serial":0, "day":_fields(d,CLOCK), "iron":IRON[d.iron],
 		"travel":_fields(d.t,TRAVEL), "doors":d.t.latched.duplicate(),
 		"watch":_fields(d.watch,WATCH), "path":path,
 		"view":{"outfit":parts.duplicate(),"zoom":scale,"turn":angle,"heading":facing}}
 	if d.city:
 		snapshot.city = _city_data(d.city)
+	if d.t.map.land:
+		snapshot.elevated = d.t.elevated
 	return snapshot
 
 
@@ -129,9 +132,17 @@ func _valid_day(d: Day) -> bool:
 
 func _valid_travel(d: Day, doors: Variant) -> bool:
 	var t := d.t
-	if not t.map.rooms.has(t.room) or t.face<0 or t.face>3 or not t.map.clear(t.room,t.foot):
+	if not t.map.rooms.has(t.room) or t.face<0 or t.face>3:
 		return false
-	if t.map.old_street(t.room) and (t.room==Map.LANE)!=(t.foot.y<190):
+	if t.elevated:
+		if not t.map.land or not t.map.outside(t.room) or not Map.Land.ring(t.foot/16) or not t.map.clear_props(t.room,t.foot):
+			return false
+	elif not t.map.clear(t.room,t.foot):
+		return false
+	if t.map.land and t.map.outside(t.room):
+		if t.room!=t.map.land.district(t.foot):
+			return false
+	elif t.map.old_street(t.room) and (t.room==Map.LANE)!=(t.foot.y<190):
 		return false
 	var workshop := d.minute()>=720 and d.minute()<840
 	if t.npc_room!=(Map.WORK if workshop else Map.STORE) or not t.map.clear(t.npc_room,t.npc):
@@ -267,7 +278,12 @@ func restore(data: Dictionary, options: Array, defaults: Array) -> bool:
 	if not _apply(candidate,data.get("day"),CLOCK) or not _valid_day(candidate):
 		return false
 	problem = "Ungültiger Ort oder Türzustand."
-	if data.version==3:
+	if data.version==VERSION:
+		if not data.get("elevated") is bool:
+			return false
+		candidate.enable_world()
+		candidate.t.elevated = data.elevated
+	elif data.version==3:
 		candidate.enable_city()
 	if not _apply(candidate.t,data.get("travel"),TRAVEL) or not _valid_travel(candidate,data.get("doors")):
 		return false

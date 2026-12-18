@@ -55,6 +55,10 @@ func _init(layout: Map, id: String, look: int, parent: Node3D) -> void:
 	shadow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	shadow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	shadow.albedo_color = Color("1e152838")
+	_build()
+
+
+func _build() -> void:
 	_ground()
 	flush(body)
 	if room == Map.MARKET:
@@ -425,11 +429,12 @@ func _square() -> void:
 	box(Vector3(15.5,1.15,12.6),8.86,0.12,0.33,DARK)
 	flush(cutaway)
 	_door(Vector3(15,0,7.34),PI,body,Map.GATE,true)
-	for x: float in [3.4, 11.1, 19.5, 27.1]:
-		_neighbour(Vector3(x,0,-0.1),7.1,5)
-	for x: float in [-3.6, 33.6]:
-		for z: float in [9.0, 16.0, 23.0, 30.0]:
-			_neighbour(Vector3(x,0,z),6.7,6.32)
+	if not map.land:
+		for x: float in [3.4, 11.1, 19.5, 27.1]:
+			_neighbour(Vector3(x,0,-0.1),7.1,5)
+		for x: float in [-3.6, 33.6]:
+			for z: float in [9.0, 16.0, 23.0, 30.0]:
+				_neighbour(Vector3(x,0,z),6.7,6.32)
 	for pos: Vector3 in [Vector3(10.2,3.8,17.1), Vector3(20.9,3.8,17.1)]:
 		var s := -1.0 if pos.x < 15 else 1.0
 		var a := pos + X*s*6.6 - Y*0.36 - Z*4
@@ -982,7 +987,7 @@ func _prop(item: Map.Prop) -> void:
 
 
 func _scatter() -> void:
-	if room == Map.MARKET:
+	if room == Map.MARKET and not map.land:
 		for x in range(14):
 			_tree(Vector3(x*2.7-2,0,34.2+rng.randf()))
 		box(Vector3(15,-0.23,35), 45,0.42,5.0,LEAF[style].darkened(0.43))

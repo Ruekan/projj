@@ -134,6 +134,7 @@ func _carry() -> void:
 func _break_in() -> void:
 	# Second day fixture. From the market, walk the delivery route at the opening of the back gate.
 	game.day = Game.Day.new()
+	game.day.enable_world()
 	var d := game.day
 	game.hud.state = d
 	game.world.travel = d.t
@@ -181,6 +182,7 @@ func _break_in() -> void:
 
 func _feedback() -> void:
 	var d := Game.Day.new()
+	d.enable_world()
 	game.day = d
 	game.hud.state = d
 	game.world.travel = d.t

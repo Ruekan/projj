@@ -148,6 +148,7 @@ func _run() -> void:
 	for label: String in places:
 		if label == "Abend":
 			d = Game.Day.new()
+			d.enable_world()
 			t = d.t
 			game.day = d
 			game.hud.state = d

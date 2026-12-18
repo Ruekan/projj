@@ -199,7 +199,7 @@ func _light() -> void:
 
 func _actor() -> void:
 	var t := day.t
-	var pos := Setting.at(t.foot)
+	var pos := Setting.at(t.foot,_altitude())
 	hero.position = pos + Vector3.UP*0.034
 	hero_shadow.position = pos + Vector3.UP*0.052
 	if place.room != last_layer:
@@ -226,6 +226,11 @@ func _actor() -> void:
 		place.bolts[id].visible = t.latched.get(id, false)
 
 
+func _altitude() -> float:
+	var t := day.t
+	return Map.Land.height(t.foot,t.elevated) if t.map.land and t.map.outside(t.room) else 0.0
+
+
 func _aim() -> void:
 	if aimed_at == day.t.foot and aimed_turn == extra_turn and aimed_zoom == zoom:
 		return
@@ -236,7 +241,7 @@ func _aim() -> void:
 	var angle := deg_to_rad(ANGLES[style] if outside else 42.0)
 	var yaw := deg_to_rad(TURNS[style] + extra_turn*(45 if outside else 22))
 	var ray := Vector3(sin(yaw)*cos(angle), sin(angle), cos(yaw)*cos(angle))
-	var at := Setting.at(day.t.foot)
+	var at := Setting.at(day.t.foot,_altitude())
 	var focus := at + Vector3.UP*(1.12 + 2.36*clampf((zoom-0.31)/0.69,0,1) if outside else 1.2)
 	if not outside:
 		var center := Setting.at(day.t.map.size(day.t.room)*0.5)

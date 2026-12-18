@@ -2,6 +2,8 @@ extends "res://scenes/k02/showcase.gd"
 ## Persistence belongs to F5. The F6 studies and embedded previews do not write saves.
 const Store := preload("res://game/save_store.gd")
 const CitySetting := preload("res://scenes/city_setting.gd")
+const Landscape := preload("res://scenes/landscape.gd")
+var landscape: Landscape
 var patrol: Array[Actor] = []
 var patrol_shadows: Array[MeshInstance3D] = []
 var actor_layer := ""
@@ -17,7 +19,7 @@ var _stamp: Array = []
 
 
 func _ready() -> void:
-	day.enable_city()
+	day.enable_world()
 	super._ready()
 	for i in range(3):
 		var officer := Actor.new()
@@ -44,7 +46,20 @@ func _ready() -> void:
 
 
 func _make_setting(layer: String, scene: Node3D) -> Setting:
-	return CitySetting.new(day.t.map, layer, style, scene)
+	var local := CitySetting.new(day.t.map, layer, style, scene)
+	if layer==Map.MARKET and day.t.map.land:
+		var region := Node3D.new()
+		scene.add_child(region)
+		landscape = Landscape.new(day.t.map,layer,style,region)
+		local.neighbours.merge(landscape.neighbours)
+		local.foundations.merge(landscape.foundations)
+		local.bolts.merge(landscape.bolts)
+		local.obstructions.append_array(landscape.obstructions)
+		local.trees.merge(landscape.trees)
+		local.lanterns.append_array(landscape.lanterns)
+		local.hour_hand = landscape.hour_hand
+		local.minute_hand = landscape.minute_hand
+	return local
 
 
 func _rebuild() -> void:
@@ -57,8 +72,8 @@ func _rebuild() -> void:
 				cache.erase(key)
 				break
 	super._rebuild()
-	if day.t.map.outside(next) and not day.t.map.old_street(next):
-		extra_turn = 0
+	if day.t.map.outside(next):
+		extra_turn = posmod(extra_turn,8)
 
 
 func _aim() -> void:
@@ -66,6 +81,8 @@ func _aim() -> void:
 	if place is CitySetting:
 		var city_place := place as CitySetting
 		city_place.set_time(day.minute())
+		if landscape and place.room==Map.MARKET:
+			landscape.focus(day.t.foot/16)
 		for house in city_place.foundations:
 			city_place.foundations[house].visible = not house.visible
 
@@ -124,7 +141,7 @@ func _snapshot() -> Dictionary:
 
 
 func _changes() -> Array:
-	return [day.t.map.layer(day.t.room),day.now/60,day.iron,day.stashed,day.copper,
+	return [day.t.map.layer(day.t.room),day.t.elevated,day.now/60,day.iron,day.stashed,day.copper,
 		day.key,day.loaves,day.watch.witnessed_at,day.watch.witnessed,day.recoveries,hash(day.t.latched),
 		hash(hero.appearance.parts),day.city.seen_at if day.city else -1]
 
@@ -164,7 +181,7 @@ func _load_slot(slot: String) -> void:
 		_panel.message = error
 		return
 	day = loaded.day
-	day.enable_city()
+	day.enable_world()
 	hud.state = day
 	world.travel = day.t
 	pending = ""

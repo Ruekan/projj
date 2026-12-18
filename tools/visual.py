@@ -202,8 +202,17 @@ def run(exe: Path, game: Path, env: dict, out: Path) -> None:
                      "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
                      "--fixed-fps", "30", "--script", TOOLS / "capture_p04.gd",
                      "--", out], game, env, render=True)
-        if "VISUAL P04 0 / " not in town or "Bilder 18" not in town or "118 Bereiche 290 Schwellen" not in town:
+        if "VISUAL P04 0 / " not in town or "Bilder 18" not in town or "118 Bereiche 258 Schwellen" not in town:
             raise RuntimeError("Visual P04 incomplete: " + town[-800:])
+        world = _run([exe, "--path", game, "--audio-driver", "Dummy", "--rendering-driver",
+                      "opengl3_angle", "--position", "-32000,-32000", "--disable-vsync",
+                      "--fixed-fps", "30", "--script", TOOLS / "capture_world.gd",
+                      "--", out], game, env, render=True)
+        if "VISUAL Welt 0 / " not in world or "Bilder 12" not in world:
+            raise RuntimeError("Visual Welt incomplete: " + world[-800:])
+        for line in world.splitlines():
+            if line.startswith("VISUAL Welt "):
+                print(line, flush=True)
         for line in town.splitlines():
             if line.startswith(("VISUAL Stadt ", "VISUAL P04 ")):
                 print(line, flush=True)

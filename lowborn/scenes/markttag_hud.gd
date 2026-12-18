@@ -28,7 +28,7 @@ func update_display() -> void:
 	var observer := state.city.visible_observer() if state.city else null
 	if observer:
 		w = observer.sense
-	var current := [state.now,state.copper,state.t.room,state.t.near(),state.food,state.water,
+	var current := [state.now,state.copper,state.t.room,state.t.elevated,state.t.near(),state.food,state.water,
 		state.energy,state.health,state.loaves,state.key,state.shift(),state.iron,state.stashed,
 		state.fast,state.sneak,state.running,state.trespass,state.notice,state.notice_failed,state.timeout>0,
 		w.in_sight,w.exposure,w.noise,w.recognized,w.asleep,w.search>0,w.witnessed,
@@ -66,7 +66,7 @@ func _meter(x: int, y: int, value: float, color: Color) -> void:
 
 
 func _header() -> void:
-	var title := state.t.map.title(state.t.room)
+	var title := "Wehrgang" if state.t.elevated else state.t.map.title(state.t.room)
 	var clock := "Tag %d   ·   %02d:%02d" % [state.number(),state.minute()/60,state.minute()%60]
 	var cash := "%d Kupfer" % state.copper
 	var split := 44+_width(title,18)
@@ -213,7 +213,7 @@ func _help() -> void:
 	draw_rect(Rect2(205,433,580,1),RIM)
 	_line(205,467,"Markt von 8 bis 18 Uhr. Tagelohn am Brett beim Brunnen.")
 	_line(205,497,"Brot am Stand im Westen, freies Strohlager im Osten.")
-	_line(205,527,"Schmiede im Norden. Wegweiser am Südrand führen durch die Stadt.")
+	_line(205,527,"Rathaus im Westen, Handel im Osten. Folge der Straße zu Fuß.")
 
 
 func _book() -> void:

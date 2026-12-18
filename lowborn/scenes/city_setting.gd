@@ -57,8 +57,16 @@ func _roads(area: String) -> void:
 		neighbours[group] = AABB(post-Vector3(1.65,0,0.24),Vector3(3.3,2.45,0.48))
 
 
+func _ground() -> void:
+	# The continuous outdoor terrain also supplies the ground beneath the old square.
+	if not (map.land and map.outside(room)):
+		super._ground()
+
+
 func _square() -> void:
 	super._square()
+	if map.land:
+		return
 	_roads(Map.MARKET)
 	_roads(Map.LANE)
 
@@ -217,6 +225,7 @@ func _facade(item: Map.Prop) -> void:
 	var front := at(item.foot)
 	var w := item.base.size.x/16.0
 	var depth := item.base.size.y/16.0
+	var street := map.fronts[id]
 	var rear := front-Z*depth
 	_house(group,front,w,depth,false,id)
 	neighbours[group] = AABB(front-Vector3(w/2,0,depth),Vector3(w,10.5,depth)).grow(0.61)
@@ -233,7 +242,7 @@ func _facade(item: Map.Prop) -> void:
 		_lamp(front+Vector3(1.46,2.46,0.97),6,1.7,group)
 		_lamp(front+Vector3(-1.46,2.46,0.97),6,1.7,group)
 		for z in range(11):
-			var pt := Vector3(8.9,0.039,15.46-z*1.03)
+			var pt := front+Vector3(-6.6,0.039,0.96-z*1.03)
 			box(pt,0.73,0.018,0.78,shade(Color("c3a47a")))
 			box(pt+X*0.436,0.08,0.022,0.75,STONE[style])
 		for i in range(3):
@@ -243,10 +252,10 @@ func _facade(item: Map.Prop) -> void:
 		_detail(id,front,group)
 	if id in map.backs:
 		var key := map.backs[id]
-		var p := at(map.points[room][key])
+		var p := at(map.points[street][key])
 		p.z = rear.z-0.23
 		if map.edges[key].kind=="stairs":
-			_stairs(at(map.points[room][key]),key)
+			_stairs(at(map.points[street][key]),key)
 		else:
 			_door(p,PI,group,key)
 		_lamp(p+Vector3(-1.26,2.16,-0.67),5,1.46,group)
@@ -268,7 +277,7 @@ func _facade(item: Map.Prop) -> void:
 	box(front-Z*depth/2+Y*0.69,w,1.3,0.22,PLASTER[style])
 	box(front-Z*depth/2+Y*1.39,w,0.12,0.34,DARK)
 	if id in map.backs:
-		var entry := at(map.points[room][map.backs[id]])+Z*1.15
+		var entry := at(map.points[street][map.backs[id]])+Z*1.15
 		for s: int in [-1,1]:
 			box(entry+X*s*1.14+Y*0.62,0.23,1.2,0.23,WOOD)
 			box(entry+X*s*1.14+Y*1.31,0.23,0.27,0.23,LIT)

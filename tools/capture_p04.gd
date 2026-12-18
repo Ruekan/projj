@@ -38,9 +38,12 @@ func _town() -> void:
 	var d := game.day
 	_walk(234,366)
 	_walk(104,369)
-	_walk_to("road.rat")
+	var surface := game.place
+	_walk(92,379)
 	await _shot("Wegweiser")
-	_enter(Plan.SQUARE)
+	_walk(7,369)
+	_walk(-248,372)
+	check(d.t.room==Plan.SQUARE and surface==game.place and not game.menu,"Rathaus zu Fuß")
 	await _shot("Rathaus")
 	var clock := game.place as CitySetting
 	check(is_equal_approx(clock.minute_hand.rotation.z,-TAU*(d.minute()%60)/60.0),"Rathausuhr")
@@ -82,14 +85,14 @@ func _town() -> void:
 	_walk_to(Plan.POST)
 	_enter(Plan.SQUARE)
 	await _shot("Seitengasse")
-	_walk(146,71)
-	_walk(146,246)
-	_walk(206,254)
+	_walk(-350,71)
+	_walk(-350,246)
+	_walk(-290,254)
 	_walk_to(Plan.CITY_HALL)
 	await _shot("Eingang")
-	_walk(145,251)
-	_walk(145,70)
-	_walk(204,70)
+	_walk(-351,251)
+	_walk(-351,70)
+	_walk(-292,70)
 	_walk_to(Plan.POST)
 	_enter(Plan.MAIL)
 	_walk(116,34)
@@ -140,12 +143,12 @@ func _view(room: String, pos: Vector2, label: String, scale: float = 1.0) -> voi
 
 
 func _districts() -> void:
-	await _view(Plan.TRADE,Vector2(198,308),"Handel",1.33)
+	await _view(Plan.TRADE,Vector2(648,366),"Handel",1.33)
 	await _view("06.eg.1",Vector2(111,118),"Backstube")
 	await _view("12.og.0",Vector2(108,105),"Mietshaus")
-	await _view(Plan.SHRINE,Vector2(529,307),"Kirchplatz",1.42)
-	await _view(Plan.WALL,Vector2(113,291),"Tor",1.39)
-	await _view(Plan.LAND,Vector2(361,321),"Umland",1.46)
+	await _view(Plan.SHRINE,Vector2(52,753),"Kirchplatz",1.42)
+	await _view(Plan.WALL,Vector2(-678,380),"Tor",1.39)
+	await _view(Plan.LAND,Vector2(1824,311),"Umland",1.46)
 
 
 func _all_rooms() -> void:
@@ -166,6 +169,8 @@ func _all_rooms() -> void:
 			worst = room
 		check(game.place.room==t.map.layer(room) and game.cache.size()<=9,"Raumwechsel "+room)
 		check(game.place.rendered==t.map.props[game.place.room].size(),"Ausstattung "+room)
+		if t.map.outside(room):
+			check(game.get("landscape").rendered==t.map.surroundings.size(),"Außenmodelle "+room)
 		await RenderingServer.frame_post_draw
 		rendered += 1
 		game.preview = true

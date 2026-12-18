@@ -7,6 +7,7 @@ var room := Map.MARKET
 var foot := Map.START
 var face := 0
 var moving := false
+var elevated := false
 var latched: Dictionary[String, bool] = {Map.FRONT:false, Map.GATE:false, Map.INNER:true, Map.BACK:true}
 var npc_room := Map.STORE
 var npc := Vector2(49, 74)
@@ -18,7 +19,7 @@ func _init(layout: Map = null) -> void:
 
 
 func near() -> String:
-	return map.nearest(room, foot)
+	return "" if elevated else map.nearest(room, foot)
 
 
 func walk(direction: Vector2, seconds: float, loaded: bool, sneak: bool, run: bool, tired: bool) -> float:
@@ -38,9 +39,17 @@ func walk(direction: Vector2, seconds: float, loaded: bool, sneak: bool, run: bo
 		for axis in range(2):
 			var next := foot
 			next[axis] += offset[axis] / steps
-			if map.clear(room, next):
+			if map.land and map.outside(room):
+				var a := foot/16
+				var b := next/16
+				if Map.Land.step(a,b,elevated) and map.clear_props(room,next):
+					elevated = Map.Land.ring(b) and (elevated or Map.Land.ramp(a)>0.95)
+					foot = next
+			elif map.clear(room, next):
 				foot = next
-	if map.old_street(room):
+	if map.land and map.outside(room):
+		room = map.land.district(foot)
+	elif map.old_street(room):
 		room = Map.LANE if foot.y < 190 else Map.MARKET
 	yield_space()
 	moving = foot != start

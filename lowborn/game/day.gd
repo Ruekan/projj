@@ -48,6 +48,17 @@ func enable_city() -> void:
 		city = City.new(t,now)
 
 
+func enable_world() -> void:
+	enable_city()
+	if not t.map.land:
+		city.plan.join_streets()
+		if t.map.outside(t.room):
+			t.foot = city.plan.from_legacy(t.room,t.foot)
+			t.room = t.map.land.district(t.foot)
+		for observer in city.staff:
+			observer.sync(t)
+
+
 func minute() -> int:
 	return now % DAY
 
@@ -143,6 +154,7 @@ func advance(minutes: int, rest: bool = false, skip: bool = true) -> bool:
 			water = maxf(water, 24)
 			t.room = Map.MARKET
 			t.foot = Map.START
+			t.elevated = false
 			watch.leave()
 			if city:
 				city.leave()
