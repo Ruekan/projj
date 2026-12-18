@@ -14,6 +14,28 @@ from check_a01 import ROOT
 
 
 class Checks(unittest.TestCase):
+    def test_project_skills(self):
+        import validate
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)/"skills"
+            shutil.copytree(ROOT/"tools/codex/skills",folder)
+            validate.check_skills(folder)
+            for role in ("crime-stealth","npc-perception","crime-justice"):
+                name = "lowborn-"+role
+                path = folder/name/"SKILL.md"
+                original = path.read_text("utf8")
+                path.unlink()
+                with self.assertRaisesRegex(RuntimeError,name):
+                    validate.check_skills(folder)
+                path.write_text(original.replace("name: "+name,"name: other"),encoding="utf8")
+                with self.assertRaisesRegex(RuntimeError,name):
+                    validate.check_skills(folder)
+                path.write_text(original.split("\n---\n",1)[0]+"\n---\n  \n",encoding="utf8")
+                with self.assertRaisesRegex(RuntimeError,name):
+                    validate.check_skills(folder)
+                path.write_text(original,encoding="utf8")
+            validate.check_skills(folder)
+
     def test_a05(self):
         blank, road = [0]*16, [1]*16
         open_edge = blank[:3] + road[3:13] + blank[13:]

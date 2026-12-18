@@ -22,15 +22,24 @@ OUT = ROOT / "local-backup/qa"
 NAMES = ("quick","assets","rules","godot","visual","mcp","selftest")
 
 
+SKILLS = ("game-design","godot","pixelart","playtesting","qa","economy",
+          "crime-stealth","npc-perception","crime-justice")
+
+
+def check_skills(folder):
+    for role in SKILLS:
+        name = "lowborn-"+role
+        path = folder/name/"SKILL.md"
+        require(path.is_file(), f"Fehlende Projektanleitung {name}")
+        data = path.read_text("utf8")
+        require(re.fullmatch(r"---\nname: "+name+r"\ndescription: [^\n:#]+\n---\n[\s\S]+",data), name)
+        require(data.split("\n---\n",1)[1].strip(), f"Leere Anleitung {name}")
+
+
 def structure():
-    skills = ("game-design","godot","pixelart","playtesting","qa","economy")
-    for folder in [ROOT/"tools/codex/skills", ROOT/".agents/skills"]:
-        if folder != ROOT/"tools/codex/skills" and not folder.exists():
-            continue
-        for role in skills:
-            name = "lowborn-"+role
-            data = (folder/name/"SKILL.md").read_text("utf8")
-            require(re.fullmatch(r"---\nname: "+name+r"\ndescription: [^\n:#]+\n---\n[\s\S]+",data), name)
+    check_skills(ROOT/"tools/codex/skills")
+    if (ROOT/".agents/skills").exists():
+        check_skills(ROOT/".agents/skills")
     for name in ("qa_reviewer","art_reviewer","economy_analyst"):
         agent = tomllib.loads((ROOT/"tools/codex/agents"/(name+".toml")).read_text("utf8"))
         require(agent["name"]==name and agent["description"] and agent["developer_instructions"],name)
@@ -40,7 +49,7 @@ def structure():
         proc = subprocess.run(["node","--check",path],capture_output=True,timeout=10)
         require(not proc.returncode,proc.stderr.decode("utf8","replace")[:200])
     git_qa.workspace()
-    print("6 SKILL.md, 3 Rollendefinitionen, Syntax, JSON und Dateifilter OK")
+    print(f"{len(SKILLS)} SKILL.md, 3 Rollendefinitionen, Syntax, JSON und Dateifilter OK")
 
 
 @contextlib.contextmanager

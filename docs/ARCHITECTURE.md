@@ -13,6 +13,9 @@ game/save_store.gd schreibt pro Platz zwei Generationen mit gemeinsamer fortlauf
 Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen, Suche, individuellen Zeugeneinträgen und dem letzten bekannten Vorfall. Beim Laden älterer Formate ergänzt F5 die neuen Türen und Posten passend zur Spielzeit. Das Laden allein schreibt keine Datei. Die isolierten F6-Studien behalten ihren bisherigen Umfang.
 
 ## Ausbau
+
+[Die technische Bestandsprüfung K03.8](K03-Technik.md) legt für den ersten Ausbau die Reihenfolge fest. Zuerst reale Tageswege, übertragbare Dinge und getrenntes Wissen der Beobachter verbinden. Die Systemnamen unten beschreiben Zuständigkeiten im Zielbild. Ein eigener Dienst je Name ist nicht erforderlich.
+
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.
 - TimeSystem liefert geordnete Ereignisse auch bei Zeitsprüngen. ScheduleSystem wählt Ziele aus Regeln und Prioritäten. TileMapLayer, AStarGrid2D, Eingangsanker und getrennte Innenräume.
 - InteractionSystem prüft Akteur, Ziel, Besitz, Eingaben, Dauer und Kosten. Abbruch gibt Reservierungen frei. Abschluss verbucht Effekte genau einmal. InventorySystem schützt Kapazität und Stapel. EconomySystem übernimmt Bestände, Preise und Geldflüsse.

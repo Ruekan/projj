@@ -15,7 +15,7 @@ Vom Brunnen am Markt führt der öffentliche Weg durch das Handwerk zum Wohnvier
 
 ## Belegung und Zugänge
 
-EG, OG und UG stehen für Erdgeschoss, Obergeschoss und Keller. Alle Häuser haben ein EG. Nur ausdrücklich aufgeführte Ebenen kommen dazu. In der Spalte zur Nutzung steht zuerst, wer dort wohnt, danach die typische Arbeit. Die Rollen lassen sich unter den 40 Personen kombinieren. Die endgültige Zuordnung mit Namen, Betten und Schichten folgt in P05.
+EG, OG und UG stehen für Erdgeschoss, Obergeschoss und Keller. Alle Häuser haben ein EG. Nur ausdrücklich aufgeführte Ebenen kommen dazu. In der Spalte zur Nutzung steht zuerst, wer dort wohnt, danach die typische Arbeit. Die Rollen lassen sich unter den 40 Personen kombinieren. [K03](K03.md) beginnt in P05 mit zehn Personen. Die übrigen Zuordnungen folgen bei der Ausweitung in P16.
 
 | ID | Ort | Räume und Ebenen | Bewohner · Arbeit | Außentüren und tägliche Entscheidung |
 | --- | --- | --- | --- | --- |
