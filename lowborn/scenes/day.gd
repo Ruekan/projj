@@ -89,7 +89,7 @@ func _use() -> void:
 	var id := day.t.near()
 	day.fast = false
 	if id.is_empty():
-		day.tell("Näher herangehen. H für Hilfe.", 0)
+		day.reject("Nichts in Reichweite. Geh näher heran.", 0)
 		return
 	var options := day.options()
 	if day.t.map.edges.has(id):

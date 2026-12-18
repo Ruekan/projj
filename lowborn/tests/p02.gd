@@ -64,6 +64,39 @@ func _economy() -> void:
 	check(d.copper == 12, "Wiedereinstieg")
 
 
+func _feedback() -> void:
+	var d := Day.new()
+	place(d, Map.MARKET, "bread")
+	d.bread_stock = 0
+	d.act("buy")
+	check(d.notice_failed and d.notice.contains("ausverkauft"), "Vorrat vor Preis")
+	d.now = Day.CLOSE
+	d.act("buy")
+	check(d.notice_failed and d.notice.contains("geschlossen"), "Öffnungszeit vor Vorrat")
+	place(d, Map.SHOP, Map.DESK)
+	d.act("sale")
+	check(d.notice_failed and d.notice.contains("geschlossen") and d.iron==Iron.STOCK, "Verkauf geschlossen")
+	d.now = Day.OPEN
+	d.copper = Day.PRICE
+	d.act("sale")
+	check(not d.notice_failed and d.iron==Iron.OWN, "Kauf erfolgreich")
+	d.act("sale")
+	check(d.notice_failed and d.notice.contains("auf Lager") and d.iron==Iron.OWN, "Eisen vergriffen")
+	place(d, Map.MARKET, "jobs")
+	d.act("work")
+	check(d.notice_failed and d.notice.contains("Hände"), "Last verhindert Arbeit")
+	d = Day.new()
+	place(d, Map.MARKET, "jobs")
+	d.water = 5
+	d.act("work")
+	check(d.notice_failed and d.notice.contains("durstig") and d.jobs==0 and d.now==Day.OPEN, "Durst")
+	d.act("eat")
+	check(d.notice_failed and d.notice.contains("Brot"), "Leere Tasche")
+	place(d, Map.YARD, Map.BACK)
+	d.act("locked")
+	check(d.notice_failed and d.notice.contains("Schlüssel") and d.t.room==Map.YARD, "Tür verriegelt")
+
+
 func _hired() -> Day:
 	var d := Day.new()
 	place(d, Map.SHOP, Map.DESK)
@@ -322,6 +355,7 @@ func _delivery(game: Game) -> void:
 
 func _run() -> void:
 	_economy()
+	_feedback()
 	_ownership()
 	_stealth()
 	var start: String = ProjectSettings.get_setting("application/run/main_scene")

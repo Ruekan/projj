@@ -130,7 +130,7 @@ func _draw() -> void:
 		_text(10, 125, status, RED if state.iron == Day.Iron.STOLEN else GOLD)
 	if state.timeout > 0:
 		_box(4, 135, 240, 13)
-		_text(11, 139, state.notice, ICE)
+		_text(11, 139, state.notice, RED if state.notice_failed else ICE)
 	var target := t.near()
 	_box(4, 150, 240, 15)
 	if target:

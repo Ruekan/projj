@@ -6,7 +6,7 @@ A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbind
 
 **[P00 · Gebäuderegeln](P00.md)** umgesetzt. Statische Daten für die Schmiede und Validator mit python tools/validate.py --rules prüfen. GUT 9.7.1 separat erprobt, keine zusätzliche Spielabhängigkeit.
 
-**[P01 und P02 · Markttag](P01-P02.md)** umgesetzt und in Godot getestet. Beide Eingänge, sechs Übergänge, ein Tag mit Arbeit und Versorgung, drei Wege zum selben Barren, Schichtwechsel, Beobachtung und Rückgabe. Persönliche K01-Wegeprobe offen. Noch keine Spielstände.
+**[P01 und P02 · Markttag](P01-P02.md)** umgesetzt und in Godot getestet. Beide Eingänge, sechs Übergänge, ein Tag mit Arbeit und Versorgung, drei Wege zum selben Barren, Schichtwechsel, Beobachtung und Rückgabe. Fehlgeschlagene Aktionen zeigen den Grund kurz in Rot. Persönliche K01-Wegeprobe offen. Noch keine Spielstände.
 
 **[K02.4 bis K02.6 · Schiefer & Glut](K02.md)** als regulärer 2,5D-Markttag umgesetzt und geprüft. Alle sechs Bereiche, Wanderer und Schmied. K öffnet die Anprobe. Q/R drehen die Kamera, das Mausrad zoomt. Offline-Galerie unter local-backup/qa/visual/LOWBORN_Markttag.html. Die persönliche Wegeprobe bleibt offen. Nächster regulärer Auftrag nach Freigabe ist [P03](ROADMAP.md) für Speichern, Sicherung und Diagnose.
 

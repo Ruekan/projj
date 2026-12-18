@@ -179,6 +179,36 @@ func _break_in() -> void:
 		check(place.body.visible==(place==game.place),"Aktiver Raum "+place.room)
 
 
+func _feedback() -> void:
+	var d := Game.Day.new()
+	game.day = d
+	game.hud.state = d
+	game.world.travel = d.t
+	d.t.foot = Vector2(124,365)
+	game.refresh()
+	tap(KEY_E)
+	tap(KEY_1)
+	check(d.notice_failed and d.notice.contains("2 Kupfer") and d.timeout>0, "Fehlbetrag am Brotstand")
+	check(not game.menu and d.copper==0 and d.loaves==0 and d.bread_stock==6, "Fehlkauf ohne Buchung")
+	game._physics_process(1.0)
+	check(d.timeout>0, "Lesedauer")
+	d.copper = 2
+	tap(KEY_E)
+	_click(Vector2(400,326))
+	check(not d.notice_failed and d.loaves==1 and d.copper==0 and d.bread_stock==5, "Kauf ersetzt Fehler")
+	d.t.room = Map.SHOP
+	approach(Map.SHOP,Map.DESK)
+	d.copper = 7
+	tap(KEY_E)
+	tap(KEY_2)
+	check(d.notice_failed and d.notice=="Dir fehlt 1 Kupfer." and d.iron==Iron.STOCK and d.copper==7, "Fehlbetrag beim Schmied")
+	game._physics_process(4.0)
+	check(d.timeout==0, "Hinweis endet von selbst")
+	d.t.foot = Vector2(90,135)
+	tap(KEY_E)
+	check(d.notice_failed and d.timeout>0 and d.notice.contains("Reichweite"), "Kein Ziel")
+
+
 func _run() -> void:
 	var scene: String = ProjectSettings.get_setting("application/run/main_scene")
 	check(scene=="res://scenes/markttag.tscn","F5-Ziel")
@@ -192,6 +222,8 @@ func _run() -> void:
 		_carry()
 	if not errors:
 		_break_in()
+	if not errors:
+		_feedback()
 	for player in game.channels:
 		player.stop()
 	game.queue_free()

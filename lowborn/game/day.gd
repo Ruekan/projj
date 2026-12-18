@@ -8,6 +8,7 @@ const OPEN := 480
 const CLOSE := 1080
 const DAY := 1440
 const PRICE := 8
+const BREAD_PRICE := 2
 enum Iron { STOCK, OWN, LOAN, STOLEN, DELIVERED }
 var t := Travel.new()
 var watch := Watch.new(t)
@@ -27,6 +28,7 @@ var water := 65.0
 var energy := 85.0
 var health := 100.0
 var notice := ""
+var notice_failed := false
 var timeout := 0.0
 var audio := 0
 var pace := 0.0
@@ -73,8 +75,19 @@ func allowed(action: String, target: String) -> bool:
 
 func tell(message: String, sound: int = 23) -> void:
 	notice = message
+	notice_failed = false
 	timeout = 3.8
 	audio = sound
+
+
+func reject(reason: String, sound: int = 25) -> void:
+	tell(reason, sound)
+	notice_failed = true
+
+
+func _shortfall(price: int) -> void:
+	var missing := price - copper
+	reject("Dir fehlt 1 Kupfer." if missing == 1 else "Dir fehlen %d Kupfer." % missing)
 
 
 func _minute(rest: bool) -> void:
@@ -118,7 +131,7 @@ func advance(minutes: int, rest: bool = false) -> bool:
 			watch.leave()
 			trespass = false
 			recoveries += 1
-			tell("Ohnmacht. Nach 3 Stunden am Brunnen erwacht.", 25)
+			reject("Ohnmacht. Nach 3 Stunden am Brunnen erwacht.")
 			return false
 	return true
 
@@ -187,7 +200,7 @@ func _cross(p: Site.Passage) -> void:
 	var authorized := legal(p)
 	var rattled: bool = t.latched.get(p.id, false)
 	if not t.cross(p.id, key):
-		tell("Verriegelt. Von innen ist der Weg frei.", 14)
+		reject("Verriegelt. Dir fehlt der passende Schlüssel." if blocked(p) else "Der Durchgang ist blockiert.", 14)
 		return
 	trespass = not authorized
 	watch.leave()
@@ -216,12 +229,12 @@ func options() -> Dictionary:
 	match id:
 		"well":
 			list.drink = "Wasser trinken - frei"
-			if food < 12 and copper < 2 and loaves == 0 and relief_day != number():
+			if food < 12 and copper < BREAD_PRICE and loaves == 0 and relief_day != number():
 				list.relief = "Armenbrot - einmal täglich"
 		"jobs":
 			list.work = "Kisten tragen - 2 Std. / +12 K"
 		"bread":
-			list.buy = "Brot kaufen - 2 K / Vorrat %d" % bread_stock
+			list.buy = "Brot kaufen - %d K / Vorrat %d" % [BREAD_PRICE, bread_stock]
 		"bed":
 			list.sleep = "Bis 08.00 schlafen - frei"
 			list.rest = "Eine Stunde ruhen"
@@ -255,13 +268,14 @@ func options() -> Dictionary:
 func act(action: String) -> void:
 	if action == "eat":
 		if loaves <= 0:
-			tell("Kein Brot. Verkauf am Marktstand.", 25)
+			reject("Kein Brot dabei. Du bekommst es am Marktstand.")
 		else:
 			loaves -= 1
 			food = minf(100, food + 54)
 			tell("Brot gegessen", 26)
 		return
 	if not options().has(action):
+		reject("Diese Aktion ist hier nicht mehr möglich.")
 		return
 	var id := t.near()
 	match action:
@@ -273,6 +287,8 @@ func act(action: String) -> void:
 				if t.latched[id] == false and id in [Map.INNER, Map.BACK] and not allowed("unlock", id):
 					watch.incident("Riegel geöffnet", now)
 				tell("Riegel - der Schmied sucht die Quelle!" if heard else "Der Riegel klirrt.", 14)
+			else:
+				reject("Den Riegel erreichst du nur von innen.")
 		"drink":
 			water = 100
 			tell("Frisches Brunnenwasser", 23)
@@ -284,20 +300,38 @@ func act(action: String) -> void:
 			stashed = not stashed
 			tell("Eisen im Stroh." if stashed else "Eisen mitgenommen.", 15)
 		"work":
-			if not open() or minute() + 120 > CLOSE or jobs >= 2 or loaded() or shift():
-				tell("8-16 Uhr / max. 2 / freie Hände / keine Schicht", 25)
-			elif minf(energy, health) < 30 or minf(food, water) < 12:
-				tell("Zu schwach. Essen / trinken / ruhen.", 25)
+			if jobs >= 2:
+				reject("Heute schon zweimal gearbeitet. Morgen wieder.")
+			elif minute() < OPEN:
+				reject("Die Arbeit beginnt um 8 Uhr.")
+			elif minute() + 120 > CLOSE:
+				reject("Zu spät. Letzter Arbeitsbeginn ist um 16 Uhr.")
+			elif shift():
+				reject("Du hast noch Schicht in der Schmiede.")
+			elif loaded():
+				reject("Hände voll. Leg zuerst das Eisen ab.")
+			elif health < 30:
+				reject("Zu wenig Leben. Erhol dich im Strohlager.")
+			elif energy < 30:
+				reject("Zu wenig Kraft. Ruh dich im Strohlager aus.")
+			elif food < 12:
+				reject("Zu hungrig zum Arbeiten. Iss etwas.")
+			elif water < 12:
+				reject("Zu durstig zum Arbeiten. Trink am Brunnen.")
 			elif advance(120):
 				jobs += 1
 				copper += 12
 				energy -= 16
 				tell("Kisten abgeladen. +12 Kupfer", 19)
 		"buy":
-			if not open() or copper < 2 or bread_stock == 0:
-				tell("Brot 2 K / 08-18 Uhr / Vorrat %d" % bread_stock, 25)
+			if not open():
+				reject("Brotstand geschlossen. Öffnet um 8 Uhr.")
+			elif bread_stock == 0:
+				reject("Brot ausverkauft. Morgen gibt es Nachschub.")
+			elif copper < BREAD_PRICE:
+				_shortfall(BREAD_PRICE)
 			else:
-				copper -= 2
+				copper -= BREAD_PRICE
 				loaves += 1
 				bread_stock -= 1
 				tell("Brot gekauft. B zum Essen.", 20)
@@ -309,16 +343,24 @@ func act(action: String) -> void:
 			fast = false
 			tell("Ausgeruht - Tag %d" % number(), 28)
 		"hire":
-			if not allowed("use", id) or hired_today or key:
-				tell("Nur einmal am Tag. Alten Schlüssel abgeben.", 25)
+			if not allowed("use", id):
+				reject("Verkauf geschlossen. Öffnet um 8 Uhr.")
+			elif hired_today:
+				reject("Du hattest heute schon eine Schicht.")
+			elif key:
+				reject("Gib zuerst den alten Schlüssel zurück.")
 			else:
 				hired_today = true
 				shift_end = now - minute() + CLOSE
 				key = t.map.edges[Map.INNER].lock_group
 				tell("Bis 18 Uhr - links zur Werkstatt. Eisen zum Amboss.", 14)
 		"sale":
-			if not allowed("use", id) or copper < PRICE or iron != Iron.STOCK:
-				tell("Nur 08-18 Uhr / 8 K / ein Barren im Lager", 25)
+			if not allowed("use", id):
+				reject("Verkauf geschlossen. Öffnet um 8 Uhr.")
+			elif iron != Iron.STOCK:
+				reject("Kein Eisen mehr auf Lager.")
+			elif copper < PRICE:
+				_shortfall(PRICE)
 			else:
 				copper -= PRICE
 				iron = Iron.OWN
@@ -330,11 +372,15 @@ func act(action: String) -> void:
 			var heard := watch.sound(85)
 			tell(("Anvertraut" if iron == Iron.LOAN else "Gestohlen") + (" - Schritte!" if heard else " - Eisen"), 15)
 		"deliver":
-			if iron != Iron.LOAN:
-				tell("Nur anvertrautes Eisen.", 25)
+			if iron == Iron.DELIVERED:
+				reject("Du hast den Barren schon abgeliefert.")
+			elif iron == Iron.OWN or iron == Iron.STOLEN:
+				reject("Für diesen Barren gibt es keinen Arbeitslohn.")
+			elif iron != Iron.LOAN:
+				reject("Hol das Eisen aus dem Lager." if shift() else "Nimm zuerst eine Schicht am Tresen an.")
 			elif not allowed("use", id):
 				iron = Iron.STOCK
-				tell("Nach Schichtende nur Rückgabe.")
+				reject("Schicht vorbei. Eisen zurückgegeben, kein Lohn.")
 			else:
 				iron = Iron.DELIVERED
 				copper += 4
@@ -344,10 +390,10 @@ func act(action: String) -> void:
 			tell("Eisen zurückgegeben.", 15)
 		"resign":
 			if iron == Iron.LOAN:
-				tell("Zuerst das Eisen zurückgeben.", 25)
+				reject("Gib zuerst das anvertraute Eisen zurück.")
 			else:
 				key = ""
 				shift_end = -1
 				tell("Schlüssel abgegeben.", 14)
 		"empty":
-			tell(options()[action])
+			reject("Das Eisenfach ist leer." if id == Map.IRON else "Du hast nichts zum Zurückgeben.")

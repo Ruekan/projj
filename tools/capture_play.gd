@@ -94,6 +94,24 @@ func _visible_pixels() -> int:
 	return n
 
 
+func _failed_purchase() -> bool:
+	game._key(KEY_E)
+	game._key(KEY_1)
+	game.refresh()
+	for i in range(4):
+		await RenderingServer.frame_post_draw
+	var pic := root.get_texture().get_image()
+	var red := 0
+	# Interior of the notice, excluding the outline and the exclamation mark.
+	for y in range(570,592):
+		for x in range(435,586):
+			var pixel := pic.get_pixel(x,y)
+			if pixel.r>0.94 and absf(pixel.g-0.54)<0.05 and absf(pixel.b-0.42)<0.05:
+				red += 1
+	print("VISUAL Markttag Fehlkauf rot=",red)
+	return game.day.notice_failed and red>50 and pic.save_png(out.path_join("Fehlkauf.png"))==OK
+
+
 func _run() -> void:
 	out = OS.get_cmdline_user_args()[0]
 	game = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
@@ -151,6 +169,10 @@ func _run() -> void:
 		for j in range(24):
 			game._physics_process(1.0/60)
 		await _shot(label)
+		if label == "Brot" and not await _failed_purchase():
+			push_error("Roter Hinweis am Brotstand fehlt")
+			quit(1)
+			return
 		if label == "Eisen":
 			game._key(KEY_E)
 			game._key(KEY_1)

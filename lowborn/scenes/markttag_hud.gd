@@ -14,7 +14,7 @@ func update_display() -> void:
 	var w := state.watch
 	var current := [state.now,state.copper,state.t.room,state.t.near(),state.food,state.water,
 		state.energy,state.health,state.loaves,state.key,state.shift(),state.iron,state.stashed,
-		state.fast,state.sneak,state.running,state.trespass,state.notice,state.timeout>0,
+		state.fast,state.sneak,state.running,state.trespass,state.notice,state.notice_failed,state.timeout>0,
 		w.in_sight,w.exposure,w.noise,w.recognized,w.asleep,w.search>0,w.witnessed,
 		state.t.npc_room,menu,choices,selection,state.t.latched.duplicate()]
 	if current != previous:
@@ -129,9 +129,14 @@ func _footer() -> void:
 		_line(left+20,639,"E",INK,16)
 		_line(left+48,640,action,LIGHT,18)
 	if state.timeout > 0 and state.notice != Map.NAMES[state.t.room]:
-		var width := _width(state.notice,16)+36
-		_panel(MID-width/2,562,width,36)
-		_line(MID-width/2+18,586,state.notice,ICE)
+		var failed := state.notice_failed
+		var width := _width(state.notice,16)+36+(24 if failed else 0)
+		var left := MID-width/2
+		_panel(left,562,width,36,RED if failed else RIM)
+		if failed:
+			draw_circle(Vector2(left+23,580),9,RED)
+			_line(left+20,585,"!",INK,15)
+		_line(left+(42 if failed else 18),586,state.notice,RED if failed else ICE)
 
 
 func _slot(i: int) -> Rect2:
