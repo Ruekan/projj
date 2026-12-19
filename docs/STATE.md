@@ -6,6 +6,8 @@
 
 **[P22a–b](P21-P22.md)** Acht Musterhäuser mit 43 Innenräumen und 118 Übergangsseiten. E für Übergänge, V für Riegel und K für den Prüfschlüssel. P/O speichern und laden nur die Raumprobe. R03 und Szenenprobe mit Prozessneustart bestanden. Persönliche Wegeprobe offen.
 
+**Markttag · Schrittgeräusche.** Erde, Stein und Holz mit −26 bis −28 dB und leichter Tonhöhenvariation. Hörweite der Wachen unverändert. Tonfolge in Godot angehört, Markttag mit 109 Prüfungen und Bildvergleich bestanden. Aschenfurt hat weiterhin keine Schrittwiedergabe.
+
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 
 **[K01 · Sandbox und Gebäude](K01.md)** ist als Konzept abgeschlossen. [25 Hausprofile](K01-Stadt.md), [Beispielwege](K01-Wege.png), Zugangsrechte, Wahrnehmung und Prüfplan liegen vor. P04 setzt die 14 Obergeschosse und vier Keller mit angepassten Grundrissen um.

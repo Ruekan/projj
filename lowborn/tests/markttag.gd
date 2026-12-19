@@ -211,6 +211,22 @@ func _feedback() -> void:
 	check(d.notice_failed and d.timeout>0 and d.notice.contains("Reichweite"), "Kein Ziel")
 
 
+func _step_mix() -> void:
+	# Die vier Tonkanäle werden nach Schritten auch für Türen und Hinweise benutzt.
+	for id: int in [10,12,10,11,13,22,9,13]:
+		var player := game.channels[game.channel]
+		game.day.audio = id
+		game.refresh()
+		check(player.stream==game.sounds[id], "Ton zugewiesen %d" % id)
+		if id in [10,11,12]:
+			check(player.volume_db>=-28.1 and player.volume_db<=-25.9, "Leiser Schritt %d" % id)
+			check(player.pitch_scale>=0.939 and player.pitch_scale<=1.01, "Schritthöhe %d" % id)
+		else:
+			var expected := -14.0 if id==9 else -6.0
+			check(player.volume_db==expected and player.pitch_scale==1.0, "Kanal zurückgesetzt %d" % id)
+		player.stop()
+
+
 func _run() -> void:
 	var scene: String = ProjectSettings.get_setting("application/run/main_scene")
 	check(scene=="res://scenes/markttag.tscn","F5-Ziel")
@@ -226,6 +242,7 @@ func _run() -> void:
 		_break_in()
 	if not errors:
 		_feedback()
+		_step_mix()
 	for player in game.channels:
 		player.stop()
 	game.queue_free()
