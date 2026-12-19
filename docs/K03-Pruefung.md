@@ -1,5 +1,7 @@
 # K03.9 bis K03.11 · Arbeitsweise, Gegenproben und Abnahme
 
+> **K04-Übernahme:** T01–T16 bleiben Sollfälle und werden in [K04-Roadmap](K04-Roadmap.md) den Nachfolgepaketen zugeordnet. Sie belegen weiterhin keine implementierte Mechanik.
+
 [Spielentwurf](K03.md) · [Technische Grenzen](K03-Technik.md) · [Arbeitspakete](ROADMAP.md)
 
 **Prüfstatus.** K03 ist eine Konzeptprüfung. Die Szenarien unten sind Sollfälle für die spätere Implementierung. Eine Prüfung der Dokumente oder der Projektanleitungen ist kein Beleg für funktionierende Diebesmechaniken. Die Ausgangsfassung P04.3 mit ihren spielbaren Sonderfällen bleibt die Vergleichsbasis.

@@ -5,6 +5,8 @@ description: Für LOWBORN-Balancing, Preisbildung, Produktionsketten, Geld- und 
 
 # LOWBORN · economy
 
+In K04 erst die modellierte Kette und S02 prüfen; Preise, Kassen und Erträge bleiben Annahmen, bis P34 sie mit produktiven Regeln misst.
+
 1. Nutze die Regeln aus docs/DESIGN.md und die Testprofile in docs/QUALITY.md. Teste nur implementierte produktive GDScript-Regeln. Python koordiniert und wertet aus.
 2. Vergleiche dieselben Profile und Seeds vor und nach einer Änderung. Bilanziere Anfangsbestand, Quellen, Senken, Transfers und Endbestand je Ware und Geld. Prüfe Rundungen, negative Bestände, Duplikate, wiederholbare Handelskreise und fehlgeschlagene Transaktionen.
 3. Vergleiche Verfügbarkeit, Preise, Löhne, Mieten, legale und illegale Nettoerträge, Bestrafung und Aufstieg. Suche Armutsspiralen und prüfe den Wiedereinstieg ohne Besitz. Untersuche Extremfälle neben Medianen.

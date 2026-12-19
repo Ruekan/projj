@@ -14,6 +14,8 @@ Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen,
 
 ## Ausbau
 
+**K04-Architekturentscheidung.** [`data/k04/city.json`](../data/k04/city.json) ist bis zur späteren Godot-Resource-Übernahme die verbindliche statische Stadtplanung: 192 Gebäude, 228 Personen, Tagespläne und Szenarien. `tools/k04_plan.py` validiert nur Planung, nie Gameplay. Das Ziel trennt fein simulierte aktive Sektoren, grobe entfernte Ereignisse und Darstellung; Details, Migration v5 und Laufzeitgrenzen sind in [K04](K04.md) und [K04-Roadmap](K04-Roadmap.md) festgelegt.
+
 [Die technische Bestandsprüfung K03.8](K03-Technik.md) legt für den ersten Ausbau die Reihenfolge fest. Zuerst reale Tageswege, übertragbare Dinge und getrenntes Wissen der Beobachter verbinden. Die Systemnamen unten beschreiben Zuständigkeiten im Zielbild. Ein eigener Dienst je Name ist nicht erforderlich.
 
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.

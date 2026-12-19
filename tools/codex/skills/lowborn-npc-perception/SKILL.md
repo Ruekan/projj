@@ -5,6 +5,8 @@ description: Für Tagesabläufe, räumliche Wege, Licht, Geräusche, Sicht, Such
 
 # LOWBORN · Bewohner und Wahrnehmung
 
+Für K04 `data/k04/city.json` als Zielregister verwenden. Vollständige Tagespläne sind erst Referenzdaten; Laufwege und Wissen prüft P23/P28.
+
 1. Nimm eine konkrete Person aus docs/K03.md. Zeichne für Anfang, Störung und Rückkehr Zeit, Ort, Höhe, Blickrichtung, Ziel, anwesende Personen und verfügbare Ausgänge auf. Nutze die tatsächlichen Verbindungen aus city_plan.gd und smithy_map.gd. Ein Termin ist ein Ziel, kein Ortswechsel.
 2. Prüfe den Weg mit einer geschlossenen Tür und einer belegten Schwelle. Falls die Person ihr Ziel nicht erreicht, bestimme Warteort, neuerlichen Versuch und Ausweichziel. Vergleiche normales Gehen mit Zeitraffer, Zeitsprung und Laden. Ein Darstellungswechsel darf keine Person verdoppeln.
 3. Trenne pro Beobachter Gehörtes, Gesehenes, erkannte Person, erkannte Handlung, letzten bekannten Ort und weitergegebene Information. Gib zu jeder Zustandsänderung den Reiz und die verfügbare Evidenz an. Teste auch einen uninformierten Dritten. Eine angenommene Identität darf nicht aus der internen Spieler-ID entstehen.

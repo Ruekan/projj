@@ -5,6 +5,8 @@ description: Für Eigentumsverletzung, Zeugenaussagen, Meldungen, Fahndung, Besc
 
 # LOWBORN · Eigentum und Recht
 
+Für den K04-Siegelring und das Scheitern gilt: Planungsdaten belegen nur Zuständigkeiten; Fallabschluss, Einzug und Haft werden erst P35 getestet.
+
 1. Bestimme aus docs/K03.md die betroffene Handlung, das Recht zum Tatzeitpunkt und das konkrete Gut. Verfolge Besitzer, Eigentümer, Verwahrung, Herkunft und Menge vor und nach der Handlung. Prüfe eine rechtmäßige Vergleichshandlung.
 2. Erstelle eine Zeile je Vorfall, Zeuge und Empfänger mit Zeitpunkt, tatsächlich bekannter Handlung, Personenbezug, Übermittlungsweg und Bearbeitungsstand. Unterscheide Fehlbestand, unbekannte Person, lokale Suche und bestätigte Meldung. Zwei unverbundene Beobachtungen dürfen keine Identifikation erzeugen.
 3. Spiele Durchsetzung, Verfolgungsabbruch und freiwillige Aufgabe durch. Benenne genau, welche Gegenstände eingezogen werden dürfen. Prüfe einen zweiten Zeugen, doppelte Zustellung, übersprungene Zeit und einen Neustart vor und nach der Buchung. Derselbe Vorfall darf nur einmal abgerechnet werden.

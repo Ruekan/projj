@@ -6,6 +6,7 @@ Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.p
 
 | Option | Umfang |
 | --- | --- |
+| `python tools/k04_plan.py --check` | Reproduzierbare K04-Planung: IDs, Ortsreferenzen, Betten, lückenlose Tagespläne, Szenarien und Wachposten. Kein Godot-/Laufzeitnachweis. |
 | --quick | Struktur und Syntax der neun Projektanleitungen, Rollendefinitionen, Dateifilter, A00 und Katalogreferenzen |
 | --assets | Katalog, PNG-Daten, A01-Sondermaße, A02-Palette und Zellen, A02/A03-Ebenen, A04-Modelle und Varianten gegen Pixelpläne, Abhängigkeiten, Galerie sowie A05 mit Herkunft, Import-IDs, Kanten und Posen |
 | --progress | Zusätzlich Stückzahlen pro Kategorie |

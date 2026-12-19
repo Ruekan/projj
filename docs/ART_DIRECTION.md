@@ -2,6 +2,8 @@
 
 ## K02.3 bis K02.6 · Schiefer & Glut
 
+**K04-Planungsbedarf.** Die Stadt übernimmt Schiefer & Glut; [`assets/k04_plan.json`](../assets/k04_plan.json) führt ausschließlich offenen Modulbedarf nach Viertel und Burg. Er ist keine Produktion, ändert weder A04/A05 noch `production.json` und wird erst nach einzelner Grafikfreigabe in den seriengeprüften Katalog überführt.
+
 D ist der Stil des [2,5D-Markttags](K02.md) und die Vorgabe für den weiteren Ausbau. F6 in der Vergleichsszene erhält die drei älteren Varianten.
 
 - **Kamera und Maßstab** · Orthografisch bei 992 × 672, vierfache Kantenglättung, 39° Neigung außen, 42° innen, 23° Grunddrehung. Die Kameragröße bei normalem Zoom beträgt außen 15,3 m und innen 12 m. 16 Einheiten der bisherigen Karte entsprechen einem Meter am Boden. Türen, Handlungen und Augenhöhe im Spiel bleiben an die vorhandenen Regeln gebunden.

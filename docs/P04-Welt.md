@@ -1,5 +1,7 @@
 # P04.1 bis P04.3 · Eine gemeinsame Außenkarte
 
+> **K04-Status:** Die 229 × 181-m-Außenkarte bleibt die historische Laufprobe. Aschenfurts Zielausdehnung, Burg und Datenschema stehen in [K04](K04.md); kein K04-Gameplay hat diesen Stand geändert.
+
 ## P04.1 · Entscheidungen vor dem Umbau
 
 Der Brunnen bleibt der Bezugspunkt. Die Schmiede und die Grundversorgung behalten ihre Koordinaten. Das Rathaus liegt westlich, Handel und Wohnhäuser östlich, das Handwerk nördlich. Kirche und Obdach liegen im Süden. Die Mauer umschließt den Ort mit zwei Durchfahrten. Im Osten führt die Straße zu Hof, Mühle und Scheune. Der Waldweg im Westen verbindet beide Tore außerhalb der Mauer.

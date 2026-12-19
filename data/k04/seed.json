@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "city": {
+    "id": "stadt.ashenfurt", "name": "Aschenfurt", "period": "1408–1418",
+    "bounds_m": [960, 760], "walled_area_ha": 72.96,
+    "historical_population_range": [2400, 3200], "simulated_population": 228,
+    "background_population": 520, "max_visible_figures": 110,
+    "castle_share_percent": 11.3, "units_per_meter": 16
+  },
+  "districts": [
+    ["arm", "Aschenwinkel", [70,470,250,210], "Arme, Herbergen, Färber und freie Schlafplätze"],
+    ["markt", "Kornmarkt", [305,280,190,170], "Markt, Brunnen, Brot und Stadtwaage"],
+    ["handel", "Brückenhandel", [495,275,210,190], "Packhöfe, Händler und Flusshafen"],
+    ["handwerk", "Schmiedegasse", [290,80,280,190], "laute und wassernahe Gewerke"],
+    ["burger", "Lindenhof", [550,465,250,190], "Bürgerhäuser, Schule und Pfarrhof"],
+    ["reich", "Sonnenhang", [720,315,155,180], "wohlhabende Haushalte und private Höfe"],
+    ["amt", "Ratsberg", [110,245,175,190], "Rathaus, Wache, Haft und Archiv"],
+    ["burg", "Kronfeste", [335,485,240,180], "Königshof, Garnison, Vorräte und Kapelle"]
+  ],
+  "roles": [
+    ["arbeiter", "Tagelohn", "arm", 44, "Armenhaus", "markt", "Korntragen"],
+    ["haendler", "Kramhandel", "handel", 28, "Handelshaus", "markt", "Verkauf"],
+    ["handwerk", "Handwerk", "handwerk", 38, "Werkhaus", "handwerk", "Werkstatt"],
+    ["dienst", "Dienst", "burg", 30, "Dienstkammer", "burg", "Hofdienst"],
+    ["wache", "Wache", "amt", 24, "Wachquartier", "amt", "Wachdienst"],
+    ["buerger", "Bürger", "burger", 34, "Bürgerhaus", "markt", "Besorgung"],
+    ["elite", "Hof/Rat", "reich", 14, "Stadthaus", "amt", "Amtsgang"],
+    ["klerus", "Klerus", "burger", 16, "Pfarrhaus", "burger", "Seelsorge"]
+  ],
+  "anchors": ["gate.west","gate.east","gate.river","bridge.south","market.well","market.scale","port.crane","castle.outer_gate","castle.inner_gate","townhall.hall","watch.house","prison.yard","poor.shelter","tavern.common","warehouse.back","mayor.house","goldsmith.shop","church.nave"],
+  "special_people": [
+    ["npc.king.alrik", "König Alrik", "elite", "burg", "B-161", "B-161", "Hofgericht", "crown", "Ehre und Kronsiegel"],
+    ["npc.mayor.hedwig", "Bürgermeisterin Hedwig Rabenau", "elite", "amt", "B-143", "B-142", "Ratssitzung", "mayor", "Siegelring und Stadtkasse"],
+    ["npc.goldsmith.oswin", "Goldschmied Oswin", "handwerk", "handwerk", "B-074", "B-074", "Prüft Wappen", "goldsmith", "erkennt den Siegelring nach Meldung"],
+    ["npc.fence.mira", "Mira Voss", "haendler", "arm", "B-018", "B-019", "Hehlerei", "fence", "begrenzte Kasse und Kontakte"],
+    ["npc.grocer.lenz", "Lenz Faber", "haendler", "markt", "B-052", "B-051", "Krämerladen", "grocer", "trägt Packhofschlüssel"],
+    ["npc.guard.grete", "Grete Falk", "wache", "amt", "B-145", "B-144", "Marktpatrouille", "guard", "beobachtet nur ihren Sektor"],
+    ["npc.player", "Diebin/Dieb", "arbeiter", "arm", "B-001", "B-001", "frei", "player", "18 Jahre, 0 Kupfer, kennt Gassen"],
+    ["npc.baker.ida", "Ida Mertens", "handwerk", "markt", "B-050", "B-050", "Bäckerei", "baker", "Grundversorgung"],
+    ["npc.jailer.tomas", "Tomas Wern", "wache", "amt", "B-148", "B-148", "Haft", "jailer", "endliche Haft und Entlassung"],
+    ["npc.cook.sana", "Sana Brecht", "dienst", "burg", "B-166", "B-166", "Hofküche", "cook", "Versorgung des Hofs"]
+  ],
+  "scenarios": [
+    ["S01.window", ["npc.player","npc.grocer.lenz","npc.guard.grete"], ["B-051","B-052"], "Fenster bleibt offen oder wird beim Kontrollgang gesichert"],
+    ["S02.ring", ["npc.mayor.hedwig","npc.goldsmith.oswin","npc.fence.mira"], ["B-142","B-074","B-019"], "Siegelring: Fehlbestand, Meldung und Käuferwissen getrennt"],
+    ["S03.key", ["npc.grocer.lenz","npc.guard.grete"], ["B-051","B-054"], "Packhofschlüssel, Hintertür und Abbruch"],
+    ["S04.failure", ["npc.player","npc.jailer.tomas"], ["B-001","B-148"], "einmaliger Fallabschluss und Rückkehr zur Grundversorgung"]
+  ]
+}

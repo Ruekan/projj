@@ -19,7 +19,7 @@ import git_qa
 from check_a01 import require, ROOT, GAME
 
 OUT = ROOT / "local-backup/qa"
-NAMES = ("quick","assets","rules","godot","visual","mcp","selftest")
+NAMES = ("quick","planning","assets","rules","godot","visual","mcp","selftest")
 
 
 SKILLS = ("game-design","godot","pixelart","playtesting","qa","economy",
@@ -50,6 +50,15 @@ def structure():
         require(not proc.returncode,proc.stderr.decode("utf8","replace")[:200])
     git_qa.workspace()
     print(f"{len(SKILLS)} SKILL.md, 3 Rollendefinitionen, Syntax, JSON und Dateifilter OK")
+
+
+def planning():
+    import k04_plan
+    city = k04_plan.build(k04_plan.load())
+    errors = k04_plan.validate(city)
+    require(not errors, "K04 " + ", ".join(errors[:4]))
+    require((ROOT / "docs/K04.md").is_file() and (ROOT / "docs/K04-Stadtplan.html").is_file(), "K04 Einstieg/Karte")
+    print(f"K04 Planung: {len(city['buildings'])} Gebäude, {len(city['people'])} Personen, Fehler 0")
 
 
 @contextlib.contextmanager
@@ -160,6 +169,8 @@ def main():
 
     if "quick" in checks:
         run("quick",structure)
+    if "planning" in checks:
+        run("planning",planning)
     if checks & {"assets","quick"}:
         run("assets" if "assets" in checks else "catalog",
             lambda: assets_qa.check("assets" in checks,args.progress))

@@ -1,5 +1,7 @@
 # LOWBORN · Ein Leben als Dieb
 
+> **K04-Zielbild:** Die vollständige Großstadt Aschenfurt ersetzt bei Konflikten die frühere Kleinstadt-, Fremden- und 40-Personen-Annahme. P04.3 bleibt eine spielbare historische Probe; verbindliche Zielplanung: [K04](K04.md).
+
 **Erste Fassung.** Im Mittelpunkt steht die Freiheit, als Schurke einen eigenen Plan zu verfolgen. Die erste Gelegenheit kann ein Geldbeutel sein, ein fremdes Fach oder ein Schlüssel, der später eine Tür öffnet. Wer beobachtet, ausprobiert und Fehler überlebt, versteht die Stadt am nächsten Tag besser. Das ist die Grundlage für Fortschritt ohne Quests.
 
 [Der Entwurf K03](K03.md) legt die Prioritäten fest. Taschendiebstahl, Einbruch, Aneignung, Entkommen, Verwertung und glaubwürdige Folgen gehören zusammen. Erst fünf vertiefte Orte mit zehn Bewohnern, dann die Ausweitung. [Der aktuelle Stand](STATE.md) trennt dieses Ziel vom spielbaren Umfang.

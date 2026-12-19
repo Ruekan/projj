@@ -36,6 +36,13 @@ class Checks(unittest.TestCase):
                 path.write_text(original,encoding="utf8")
             validate.check_skills(folder)
 
+    def test_k04_plan(self):
+        import k04_plan
+        city = k04_plan.build(k04_plan.load())
+        self.assertEqual(k04_plan.validate(city), [])
+        city["people"][0]["home"] = "B-999"
+        self.assertTrue(any(x.startswith("ORT_FEHLT") for x in k04_plan.validate(city)))
+
     def test_a05(self):
         blank, road = [0]*16, [1]*16
         open_edge = blank[:3] + road[3:13] + blank[13:]

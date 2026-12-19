@@ -1,5 +1,7 @@
 # LOWBORN · 18.12.2026
 
+**K04.1 bis K04.15 · Großstadt der Diebe** ist als Konzept-, Daten- und Prüfpaket ausgearbeitet. [K04](K04.md), [K04-Roadmap](K04-Roadmap.md), die Offline-[Karte](K04-Stadtplan.html) und 192 Gebäude/228 Personen unter `data/k04/` liegen vor. Die Planung ist mit `python tools/k04_plan.py --check` geprüft; sie beweist keine Laufzeitmechanik. **Gameplay bleibt bis Konzeptabnahme blockiert.** Nächste Freigabe: P20 Grundlage, Reasoning hoch.
+
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 
 **[K01 · Sandbox und Gebäude](K01.md)** ist als Konzept abgeschlossen. [25 Hausprofile](K01-Stadt.md), [Beispielwege](K01-Wege.png), Zugangsrechte, Wahrnehmung und Prüfplan liegen vor. P04 setzt die 14 Obergeschosse und vier Keller mit angepassten Grundrissen um.

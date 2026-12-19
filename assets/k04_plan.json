@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "planungsbedarf; keine Serienproduktion und keine Fertigmeldung",
+  "style": "Schiefer & Glut",
+  "modules": [
+    ["k04.wall", "Mauer, Wehrgang, drei Tore, Zugbrücke und Flusskai", "P21"],
+    ["k04.street", "Pflaster, Erde, Rinnen, Marktstände, Stege und Brücken", "P21"],
+    ["k04.house", "acht Fassadenfamilien, Dächer, Höfe, Brandspuren und Schilder", "P22"],
+    ["k04.interior", "Wohnung, Werkstatt, Lager, Zelle, Sakralraum und Burgdienst", "P23"],
+    ["k04.castle", "Vorburg, Palas, Küche, Vorrat, Garnison, Archiv und Schatzkammer", "P24"],
+    ["k04.people", "Rollenlesbarkeit für 228 Personen; kein neues Porträt je Person", "P25"],
+    ["k04.crime", "Fensterzustände, Schlüssel, Behälter, Beuteherkunft, Licht und Warnungen", "P26"]
+  ],
+  "rules": ["A04/A05-Originale bleiben unverändert.", "Neue OpenPixel-Originale erst nach paketweiser Freigabe.", "Jedes neue Modul erhält Katalog-ID, Quelle, technische und visuelle Prüfung."]
+}

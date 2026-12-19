@@ -1,5 +1,7 @@
 # K03.8 · Häuser und technische Umsetzung
 
+> **K04-Übernahme:** Diese technische Prüfung bleibt für T01–T16 und die P04.3-Regression gültig. Zielgröße, Sektormodell und Migrationsreihenfolge sind ab jetzt in [K04](K04.md) maßgeblich.
+
 [Spielentwurf](K03.md) · [Prüfplan](K03-Pruefung.md) · [Reihenfolge](ROADMAP.md)
 
 **Bestandsprüfung am Stand P04.3.** Die folgende Auswertung beruht auf dem Code und den Raumdefinitionen. Sie beschreibt geplante Änderungen. Keine neue Spielsituation ist durch K03 bereits in F5 verfügbar.

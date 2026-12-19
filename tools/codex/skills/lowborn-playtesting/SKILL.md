@@ -5,6 +5,8 @@ description: Für reproduzierbare Godot-Laufzeit-, Interaktions- und visuelle Re
 
 # LOWBORN · playtesting
 
+K04 trennt Planungsprüfung von Laufzeitprobe: vor P21/P23 nur Datenfehler melden, erst produktive P-Pakete dürfen T01–T16 als Spieltest ausführen.
+
 1. Beschreibe Startszene, isolierten Zustand, Seed, FPS, Eingaben, Zeitpunkte und erwartete Messwerte. Trenne objektive Fehler von Geschmack.
 2. Nutze python tools/validate.py --visual für Bildfolgen und --mcp für den isolierten Verbindungstest. Interaktionen über echte Eingaben mit Vorher-/Nachher-Zustand, Konsole und gezielten Screenshots prüfen. Ein Standbild beweist weder Kollision noch Transaktion.
 3. Prüfe bei Bewegung, Zugang und NPCs Grenzpositionen sowie Verdeckung. Prüfe bei Handel, Arbeit, Bedürfnissen, Strafverfolgung und Laden zusätzlich Zustandsinvarianten. Nur vorhandene Systeme testen.

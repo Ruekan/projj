@@ -107,6 +107,8 @@ RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
 def areas(names):
     result = {'quick'}
     for path in names:
+        if path.startswith(("data/k04/", "docs/K04", "assets/k04_plan", "tools/k04_plan")):
+            result.add("planning")
         if path.startswith(RULE_PATHS):
             result.add('rules')
         if path.startswith(('.githooks/', 'tools/test_quality', 'tools/git_qa', 'tools/validate')):

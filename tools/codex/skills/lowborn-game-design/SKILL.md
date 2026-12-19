@@ -5,6 +5,8 @@ description: Für neue oder veränderte Mechaniken, Spielerentscheidungen und Pr
 
 # LOWBORN · game-design
 
+Für Großstadtpakete zusätzlich V01–V07 in docs/K04.md und die Paket-Abnahme in docs/K04-Roadmap.md prüfen; K04-Daten sind Planung, kein Spielnachweis.
+
 1. Lies die betroffenen Regeln in docs/DESIGN.md und die Abnahme in docs/ROADMAP.md. Formuliere den Zweck aus Spielersicht. Welche zwei sinnvollen Optionen mit welchen Kosten hat der Spieler?
 2. Vergleiche die Entscheidung bei Armut, im Aufstieg und bei Wohlstand. Ermittle Auswirkungen auf betroffene Systeme, emergente Folgen und Rückkopplungen. Nutze bestehende Regeln zuerst.
 3. Spiele eine Ausbeutungsstrategie und eine Sackgasse ohne Geld durch. Definiere Rückweg und messbare Invarianten samt Ausgangszustand, Handlung und Erwartung.

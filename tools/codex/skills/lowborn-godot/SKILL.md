@@ -5,6 +5,8 @@ description: Für Architektur, GDScript, Szenen, Ressourcen, Speicherstände, Pe
 
 # LOWBORN · godot
 
+Bei Großstadtarbeit zuerst `python tools/k04_plan.py --check` und docs/K04.md lesen. 192/228 sind Zielplanungsdaten; erst P20 übernimmt sie in Godot-Ressourcen und Save v5.
+
 1. Prüfe docs/ARCHITECTURE.md und den betroffenen Datenfluss. Trenne statische Ressourcen mit stabilen IDs, veränderliche Simulation und Darstellung. Weise jede Mutation einem Verantwortlichen zu. Bevorzuge bestehende Komponenten und lokale Szenen vor neuen Autoloads.
 2. Typisiere GDScript statisch. Prüfe fragliche APIs anhand der installierten 4.8 oder versionspassender Godot-Doku. Bei Speicherformatänderungen Migration und Roundtrip testen. Miss Performance vor Optimierung.
 3. MCP gemäß docs/ENVIRONMENT.md projektbezogen nutzen. Vor Schreibzugriff Zielpfad und Projektidentität belegen, Tests isolieren. Bei Bedarf die Werkzeuggruppen und Diagnose aus CompanionSkills des Add-ons lesen. Erweiterungsanleitung nur für eigene MCP-Tools.

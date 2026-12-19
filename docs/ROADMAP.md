@@ -1,4 +1,6 @@
 # Reihenfolge und Abnahme
+
+> **K04-Stand:** Die zukünftigen Pakete ab P04.4 sind durch die [K04-Umsetzungsroadmap](K04-Roadmap.md) abgelöst. Die unten stehende frühere Tabelle bleibt als historische Zuordnung erhalten; sie ist keine Freigabe zur Implementierung. K04 selbst ist Konzept/Planung geprüft, Gameplay wartet auf Konzeptabnahme.
 A00 bis A05, Q00, K01, P00 bis P04.3, K02 bis einschließlich K02.6 und das Konzeptpaket K03 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und K01-Wegeprobe offen.
 - A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
 - A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
