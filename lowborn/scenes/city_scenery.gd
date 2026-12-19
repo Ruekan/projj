@@ -234,7 +234,22 @@ func build(plan: Atlas) -> void:
 	for g: Atlas.Gate in map.gates.values():
 		_use(g.at)
 		for signum: int in [-1,1]:
-			_tower(_at(g.at+g.along*signum*4.2),1.46,7.2)
+			_tower(_at(g.at+g.along*signum*4.2-g.inside*2.65),1.46,7.2)
+		if g.edge.is_empty():
+			var a := _at(g.base,0.09)
+			var b := _at(g.top,Atlas.DECK)
+			var side := (b-a).cross(Vector3.UP).normalized()
+			for i in range(28):
+				var u := a.lerp(b,i/28.0)
+				var v := a.lerp(b,(i+1)/28.0)
+				m.rail(u-Vector3.UP*0.33,v-Vector3.UP*0.50,2.1,0.48,STONE.darkened(i%2*0.12))
+				if i%4==3:
+					m.box(Vector3(u.x,u.y-5,u.z),0.52,0.52,4.55,BEAM)
+			for signum: int in [-1,1]:
+				var offset := side*signum+Vector3.UP*0.84
+				m.rail(a+offset,b+offset,0.14,0.15,BEAM)
+				for i in range(7):
+					m.box(a.lerp(b,i/7.0)+side*signum,0.14,0.14,0.92,BEAM)
 	for key in plan.wells:
 		_well(plan.wells[key])
 	for key: String in Atlas.GATES:

@@ -2,7 +2,7 @@
 
 **[K04.1–15](K04.md) als Konzept abgenommen.** [Stadtbuch](K04-Stadtplan.html), [Ortsbuch](K04-Register.md), [Prüfprotokoll](K04-Pruefung.md) und [Roadmap bis M40](K04-Roadmap.md). [P20](P20.md) technisch und visuell geprüft. Altformate 1–4 und 258 Übergangsseiten bestanden. Sechs Nebenzugänge ohne sichere Übertragung. Drei Release-Rundgänge mit zwei Runden je Lauf, bis 974 ms Unterbrechung. Echter Kaltstart und persönliche F5/F6-Probe offen. P04.3 bleibt Spielstand. P21a bis P22b freigegeben. Keine Folgephase oder Serie.
 
-**[P21a](P21-P22.md)** umgesetzt. F6 bei scenes/aschenfurt.tscn startet am Schiefen Dach. 252 Hüllen, vier Brücken, Höhen und Kronfeste. R01 und erste Sichtprobe bestanden. Persönliche Orientierung offen.
+**[P21a–b](P21-P22.md)** umgesetzt. F6 bei scenes/aschenfurt.tscn startet am Schiefen Dach. 252 Hüllen, vier Brücken, Höhen und Kronfeste. R01 und R02 mit drei Release-Läufen bestanden. Wehrgang per E an den Treppen. Vier Sekunden je Minute. Persönliche Orientierung und Bedienprobe offen.
 
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 

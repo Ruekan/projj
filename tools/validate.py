@@ -59,6 +59,8 @@ def planning():
     p20_contract.check()
     import p21_export
     p21_export.check()
+    import p21_timing
+    p21_timing.check()
     require((ROOT / "docs/K04.md").is_file() and (ROOT / "docs/K04-Stadtplan.html").is_file(), "K04 Einstieg/Karte")
     print(f"K04 Planung: {len(city['buildings'])} Gebäude, {len(city['people'])} Personen, Fehler 0")
 
@@ -113,6 +115,7 @@ def engine(exe,game,env):
                      ("P04",["--fixed-fps","60","--script","res://tests/p04.gd"]),
                      ("Welt",["--fixed-fps","60","--script","res://tests/world.gd"]),
                      ("R01",["--script","res://tests/r01.gd"]),
+                     ("R02",["--script","res://tests/r02.gd"]),
                      ("P20",["--fixed-fps","60","--script",ROOT/"tools/p20_replay.gd","--",
                              ROOT/"data/p20",game.parent/"p20-test"])]:
         result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,

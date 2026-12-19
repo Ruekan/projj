@@ -29,7 +29,7 @@ def run_game(cmd, cwd, env, timeout=100):
     return log
 
 
-def prepare(exe, game, env, resume):
+def prepare(exe, game, env, resume, city=False):
     with TEMPLATE.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
             raise RuntimeError("Godot-4.8-Vorlage stimmt nicht")
@@ -42,11 +42,14 @@ def prepare(exe, game, env, resume):
         raise RuntimeError("Isolierter Projektname fehlt")
     cfg.write_text(config, "utf8")
     head = [exe, "--headless", "--path", game]
-    if not resume:
+    if city:
+        config = config.replace("res://scenes/markttag.tscn","res://scenes/aschenfurt.tscn")
+        shutil.copyfile(game/"tests/circuit.gd",game/"city_circuit.gd")
+    elif not resume:
         shutil.copyfile(TOOLS/"p20_motion.gd",game/"p20_motion.gd")
         print(run_game([*head, "--script", TOOLS/"p20_route.gd"], game, env)[-300:], flush=True)
         shutil.copyfile(game/"p20_route.json", game.parent/"route.json")
-    probe = "p20_resume.gd" if resume else "p20_probe.gd"
+    probe = "p21_probe.gd" if city else ("p20_resume.gd" if resume else "p20_probe.gd")
     shutil.copyfile(TOOLS/probe, game/"p20_probe.gd")
     config = config.replace("[autoload]", '[autoload]\nP20="*res://p20_probe.gd"')
     cfg.write_text(config, "utf8")

@@ -53,6 +53,8 @@ class Gate:
 	var inside: Vector2
 	var id: String
 	var edge: String
+	var base: Vector2
+	var top: Vector2
 
 class Sector:
 	var houses: Array[Building] = []
@@ -200,12 +202,14 @@ func _walls() -> void:
 		var p := points[GATES[key]]
 		var dist := INF
 		for seg in barriers:
-			var at := nearest(p,seg.a,seg.b)
+			var at := seg.a
 			if at.distance_to(p)<dist:
 				dist = at.distance_to(p)
 				gate.at = at
 				gate.along = seg.a.direction_to(seg.b)
 				gate.inside = -gate.along.orthogonal()
+		gate.top = gate.at+gate.along*7
+		gate.base = gate.at+gate.along*20+gate.inside*5.7
 		gates[key] = gate
 	# Der Westrand und der Südrand der Burg liegen auf öffentlichen Straßen.
 	# Die Sperre steht hinter dem Straßenrand. Norden und Osten nutzen den Außenring.

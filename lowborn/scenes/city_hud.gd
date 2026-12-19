@@ -70,10 +70,10 @@ func _draw() -> void:
 		return
 	var t := walker.minute%1440
 	_panel(Rect2(18,16,335,53))
-	_label("ASCHENFURT    /    %02d:%02d" % [t/60,t%60],34,36,GOLD,13)
+	_label("ASCHENFURT    /    %02d:%02d   ·   %ds%s" % [t/60,t%60,walker.seconds_per_minute,"   Last" if walker.loaded else ""],34,36,GOLD,13)
 	_label(location,34,58,IVORY,17)
-	_panel(Rect2(805,16,168,39))
-	_label("Blick  "+COMPASS[bearing]+"    ·    M  Plan",819,41,MINT,15)
+	_panel(Rect2(785,16,188,39))
+	_label("Blick  "+COMPASS[bearing]+"    ·    M  Plan",799,41,MINT,15)
 	_panel(Rect2(18,610,955,44))
 	_label("WASD   Gehen      Umschalt   Laufen      Q / R   Drehen      Rad   Zoom      H   Hilfe",35,638,IVORY,15)
 	if not message.is_empty() or not hint.is_empty():
@@ -88,6 +88,8 @@ func _draw() -> void:
 			"Umschalt     Laufen       Strg     Schleichen",
 			"Q und R     Kamera drehen       Mausrad     Zoom",
 			"M     Stadtplan mit Standort       N     Tag / Nacht",
+			"E     Rampe betreten       L     Prüflast wechseln",
+			"T     Spielminute in drei oder vier Sekunden",
 			"H oder Esc     Weitergehen"]
 		for i in range(rows.size()):
 			_label(rows[i],244,225+i*31,IVORY,16)

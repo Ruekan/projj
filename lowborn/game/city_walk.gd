@@ -20,8 +20,85 @@ func _init(plan: Atlas) -> void:
 	pos = plan.doors["B-001.front"].landing
 
 
+func ramp_height(p: Vector2,g: Atlas.Gate) -> float:
+	var t := g.base.distance_to(p)/g.base.distance_to(g.top)
+	return lerpf(map.height(g.base)+0.1,map.height(g.top)+Atlas.DECK,t)
+
+
 func level() -> float:
+	if layer==Atlas.WALL:
+		return map.height(pos)+Atlas.DECK
+	if layer in map.gates:
+		return ramp_height(pos,map.gates[layer])
+	for r in map.bridges:
+		if Atlas.nearest(pos,r.line[0],r.line[-1]).distance_to(pos)<2.6:
+			return map.height(pos)+0.18
 	return map.height(pos)
+
+
+func ramp_near() -> String:
+	for id: String in Atlas.GATES:
+		var g := map.gates[id]
+		if layer==Atlas.GROUND and pos.distance_to(g.base)<2.2:
+			return id
+		if layer==Atlas.WALL and pos.distance_to(g.top)<2.0:
+			return id
+	return ""
+
+
+func enter_ramp() -> bool:
+	var id := ramp_near()
+	if id.is_empty():
+		return false
+	var g := map.gates[id]
+	pos = g.base if layer==Atlas.GROUND else g.top
+	layer = id
+	return true
+
+
+func on_wall(p: Vector2) -> bool:
+	for seg in map.tile(Atlas.cell(p)).barriers:
+		if not seg.court and Atlas.nearest(p,seg.a,seg.b).distance_squared_to(p)<=0.93*0.93:
+			return true
+	return false
+
+
+func _stride(step: Vector2) -> void:
+	if layer in map.gates:
+		var g := map.gates[layer]
+		var along := g.base.direction_to(g.top)
+		var d := step.dot(along)
+		if absf(d)<step.length()*0.10:
+			return
+		var progress := (pos-g.base).dot(along)+d
+		if progress>=g.top.distance_to(g.base):
+			pos = g.top
+			layer = Atlas.WALL
+		elif progress<=0.0:
+			pos = g.base
+			layer = Atlas.GROUND
+		else:
+			pos = g.base+along*progress
+		return
+	if layer==Atlas.WALL:
+		if on_wall(pos+step):
+			pos += step
+			return
+		var best := Vector2.ZERO
+		for seg in map.tile(Atlas.cell(pos)).barriers:
+			if seg.court or Atlas.nearest(pos,seg.a,seg.b).distance_to(pos)>1.1:
+				continue
+			var slide := step.project(seg.b-seg.a)
+			if slide.length_squared()>best.length_squared() and on_wall(pos+slide):
+				best = slide
+		pos += best
+		return
+	if clear(pos+step):
+		pos += step
+	else:
+		for slide: Vector2 in [Vector2(step.x,0),Vector2(0,step.y)]:
+			if not slide.is_zero_approx() and clear(pos+slide):
+				pos += slide
 
 
 func advance(dt: float) -> void:
@@ -68,6 +145,14 @@ func clear(p: Vector2) -> bool:
 	for id in map.wells:
 		if p.distance_squared_to(map.wells[id])<1.96:
 			return false
+	for id: String in Atlas.GATES:
+		var g := map.gates[id]
+		# Aufgang und massive Turmsockel sind keine Abkürzungen unter der Mauer.
+		if Atlas.nearest(p,g.base.lerp(g.top,0.12),g.top).distance_to(p)<1.02:
+			return false
+		for side: int in [-1,1]:
+			if p.distance_to(g.at+g.along*side*4.2-g.inside*2.65)<1.72:
+				return false
 	var tile := map.tile(Atlas.cell(p))
 	for seg in tile.barriers:
 		if Atlas.nearest(p,seg.a,seg.b).distance_squared_to(p)<2.25 and not _gate(p,seg.court):
@@ -93,12 +178,7 @@ func walk(direction: Vector2, dt: float, sneak := false, sprint := false) -> flo
 	var count := maxi(1,ceili(offset.length()/0.16))
 	var step := offset/count
 	for i in range(count):
-		if clear(pos+step):
-			pos += step
-		else:
-			for slide: Vector2 in [Vector2(step.x,0),Vector2(0,step.y)]:
-				if not slide.is_zero_approx() and clear(pos+slide):
-					pos += slide
+		_stride(step)
 	return pos.distance_to(start)
 
 

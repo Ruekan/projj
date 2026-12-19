@@ -107,7 +107,7 @@ RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
 def areas(names):
     result = {'quick'}
     for path in names:
-        if path.startswith(("lowborn/rules/aschenfurt.", "tools/p21_export", "docs/P21",
+        if path.startswith(("lowborn/rules/aschenfurt.", "tools/p21", "docs/P21",
                             "data/p20/", "docs/P20", "tools/p20",
                             "data/k04/", "docs/K04", "assets/k04_plan", "tools/k04", "tools/codex/",
                             "docs/ROADMAP", "docs/DESIGN", "docs/QUALITY", "docs/ARCHITECTURE",
