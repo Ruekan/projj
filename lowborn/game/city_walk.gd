@@ -22,9 +22,9 @@ var foot: Vector2:
 	get: return current()*Atlas.METRE
 
 
-func _init(plan: Atlas) -> void:
+func _init(plan: Atlas,registry: Interiors = null) -> void:
 	map = plan
-	book = Interiors.new(map)
+	book = registry if registry else Interiors.new(map)
 	latched = book.initial.duplicate()
 	pos = plan.doors["B-001.front"].landing
 

@@ -3,10 +3,12 @@ extends Node3D
 const Atlas := preload("res://rules/city_atlas.gd")
 const Walk := preload("res://game/city_walk.gd")
 const Scenery := preload("res://scenes/city_scenery.gd")
+const CitySave := preload("res://game/city_save.gd")
 const Interior := preload("res://scenes/city_room.gd")
 const Actor := preload("res://scenes/k02/actor.gd")
 const Hud := preload("res://scenes/city_hud.gd")
 const Surface := preload("res://scenes/city.gdshader")
+var storage := CitySave.new()
 var room_view := MeshInstance3D.new()
 var shown := ""
 var remaining := 0.0
@@ -189,6 +191,20 @@ func _notice(text: String) -> void:
 	remaining = 2.3
 
 
+func _resume() -> void:
+	var result := storage.read(walker)
+	if not result:
+		_notice(storage.problem)
+		return
+	walker = result.walker
+	hud.walker = walker
+	yaw = result.turn
+	zoom = result.zoom
+	hero.reset_motion(walker.facing,walker.loaded)
+	shown = ""
+	_notice("Reserve geladen." if storage.recovered else "Prüfstand geladen.")
+
+
 func _action(code: Key) -> void:
 	match code:
 		KEY_E:
@@ -210,6 +226,9 @@ func _action(code: Key) -> void:
 				_notice("Riegel umgelegt.")
 			else:
 				_notice("Der Riegel wird von der Innenseite bedient.")
+		KEY_P:
+			_notice("Prüfstand gespeichert." if storage.write(walker,yaw,zoom) else storage.problem)
+		KEY_O: _resume()
 		KEY_K:
 			walker.inspection_key = not walker.inspection_key
 			_notice("Prüfschlüssel an" if walker.inspection_key else "Prüfschlüssel aus")
@@ -250,7 +269,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if hud.help or hud.show_plan:
 					return
 				match event.keycode:
-					KEY_E,KEY_V,KEY_K:
+					KEY_E,KEY_V,KEY_K,KEY_P,KEY_O:
 						hud.message = ""
 						_action(event.keycode)
 					KEY_T: walker.seconds_per_minute = 7-walker.seconds_per_minute

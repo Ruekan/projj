@@ -16,6 +16,10 @@ Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen,
 
 [Seed](../data/k04/seed.json) und tools/k04_* erzeugen den [Planstand](../data/k04/city.json). Die [F6-Raumprobe](P21-P22.md) lädt die geprüfte räumliche Teilmenge in CityAtlas. F5 und P04.3 verwenden weiterhin ihre bisherigen Definitionen. Das [Migrationskonzept](K04-Technik.md) beschreibt Altleser, beidseitige Türen und Raumbrücke.
 
+CityAtlas verbindet den K04-Plan in Metern mit dem 64-m-Index. CityInteriors legt dieselben Häuser und Eingänge über Site, Room und Passage an. Der Schlüssel für eine Außenseite ist die vollständige Eingangs-ID. Das Beispiel B-052.back bleibt vom benachbarten B-051.back getrennt. Das Paar hat zwei begehbare Anker und prüft auf jeder Seite, ob der Riegel den Weg sperrt. Die Definitionen sind pro Sitzung gemeinsam nutzbar. Nur CityWalk hält veränderliche Orts-, Zeit- und Riegelwerte. Ein Außenpunkt allein unterscheidet Durchfahrt und Wehrgang nicht.
+
+Aschenfurt lädt die Netze für die Umgebung, zeigt innen den gewählten Raum und verbindet Figur und HUD mit der laufenden Simulation. CitySave prüft den vollständigen Zielzustand in einer getrennten Instanz und speichert den Minutenrest in acht Byte wie bei P03. Die Speicherfamilie der Raumprobe hat einen eigenen Pfad und ein eigenes Format. Katalog 1 bezeichnet den räumlichen Plan. Der Zugang zur Großstadtprobe berechtigt zu keiner Übertragung eines P04.3-Zustands. Die sechs ungeklärten Nebenzugänge des P20-Vertrags bleiben gesperrt.
+
 [P20](P20.md) friert [Orte und Übergänge](../data/p20/legacy.json), [Musterstände](../data/p20/history.json) und [Zuordnungskandidaten](../data/p20/contract.json) außerhalb von lowborn/ ein. Der Altmodus bleibt maßgeblich. Eine Gebäudenummer allein bestimmt weder die Raumseite noch den Rechtszustand. Vor einer neuen Formatnummer muss ein eigener v4-Zweig den heutigen Gleichheitsvergleich ablösen. Bei ungeklärtem Ziel bleibt die Originalpartie in der alten Welt fortsetzbar.
 
 - Welt-ID und Definition trennen, Personen und Dinge im Zustand nur einmal besitzen. Nah- und Fernwechsel übergeben Kantenfortschritt und Termine zum gleichen Zeitpunkt.

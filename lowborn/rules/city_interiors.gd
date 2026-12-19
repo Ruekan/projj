@@ -7,7 +7,7 @@ const Passage := Site.Passage
 const Room := Site.Room
 const OUTSIDE := ""
 const HEIGHT := 3.0
-const SAMPLES := ["B-001","B-051","B-078"]
+const SAMPLES := ["B-001","B-051","B-078","B-052","B-054","B-108","B-138","B-158"]
 var sites: Array[Site] = []
 var rooms: Dictionary[String,Room] = {}
 var entries: Dictionary[String,Passage] = {}
@@ -28,6 +28,11 @@ func _init(atlas: Atlas) -> void:
 	_home()
 	_shop()
 	_smithy()
+	_warehouse()
+	_tavern()
+	_lodging()
+	_manor()
+	_hall()
 	validate()
 
 
@@ -146,6 +151,96 @@ func _smithy() -> void:
 	_link("werk","e","lager","w","door","eisen")
 	_link("hof","e","lager","n","door","eisen")
 	_link("hof","w","keller","s","stairs")
+
+
+func _warehouse() -> void:
+	_begin("B-052")
+	_room("kontor","Zählbrett",0,6,6,"work","Zählbrett")
+	_room("pforte","Lieferpforte",0,6,5,"work","Karren")
+	_room("pack","Packraum",0,7,6,"secure","Ballen")
+	_room("boden","Kranboden",1,9,7,"work","Ballen")
+	_entrance("front","kontor","s")
+	_entrance("back","pforte","n")
+	_link("kontor","n","pforte","s","open")
+	_link("kontor","e","pack","w","door","pakete")
+	_link("pforte","e","pack","n","door","pakete")
+	_link("pforte","w","boden","s","stairs")
+
+
+func _tavern() -> void:
+	_begin("B-054")
+	_room("saal","Schankraum",0,9,7,"public","Ausschank")
+	_room("gast","Gästestube",1,8,6,"private","Bett")
+	_room("gang","Küchengang",0,5,6,"work","Krug")
+	_room("herd","Küche",0,6,6,"work","Herd")
+	_room("fass","Fasskeller",-1,7,6,"work","Fässer")
+	_entrance("front","saal","s")
+	_entrance("back","gang","n")
+	_entrance("side","fass","e")
+	_link("saal","n","gang","s","open")
+	_link("saal","w","gast","s","stairs")
+	_link("gang","e","herd","w","open")
+	_link("herd","s","fass","n","stairs")
+
+
+func _lodging() -> void:
+	_begin("B-108")
+	_room("stube","Gemeinsame Stube",0,8,7,"public","Tisch")
+	_room("flur","Mietstiege",0,5,6,"private","Fach")
+	_room("kammer","Elins Kammer",1,6,6,"private","Bett")
+	_entrance("front","stube","s")
+	_entrance("back","flur","n")
+	_link("stube","n","flur","s")
+	_link("flur","e","kammer","s","stairs")
+
+
+func _manor() -> void:
+	_begin("B-138")
+	_room("halle","Vestibül",0,7,6,"public","Krug")
+	_room("empfang","Empfang",0,7,6,"public","Tisch")
+	_room("siegel","Siegelzimmer",0,6,6,"private","Truhe")
+	_room("dienst","Dienstküche",0,6,6,"work","Herd")
+	_room("galerie","Galerie",1,9,6,"private","Truhe")
+	_room("flur","Oberer Flur",1,6,6,"private","Tisch")
+	_room("balkon","Balkon",1,6,5,"private","Krug")
+	_room("kammer","Schlafgemach",1,7,6,"private","Bett")
+	_room("wein","Weinkeller",-1,6,6,"work","Fässer")
+	_entrance("front","halle","s")
+	_entrance("back","dienst","n")
+	_entrance("side","balkon","s")
+	_link("halle","n","empfang","s","open")
+	_link("empfang","n","siegel","s")
+	_link("empfang","w","dienst","e")
+	_link("siegel","e","flur","s","stairs")
+	_link("flur","w","galerie","e","open")
+	_link("flur","n","kammer","s")
+	_link("dienst","s","galerie","w","stairs")
+	_link("dienst","w","wein","s","stairs")
+	_link("balkon","n","galerie","s")
+
+
+func _hall() -> void:
+	_begin("B-158")
+	_room("halle","Rathaushalle",0,10,8,"public","Tisch")
+	_room("post","Schreibpost",0,7,6,"public","Auslage")
+	_room("wache","Wachstube",0,6,6,"work","Truhe")
+	_room("akten","Aktenstiege",0,6,5,"work","Fach")
+	_room("rat","Ratssaal",1,10,8,"private","Tisch")
+	_room("empore","Ratsempore",2,9,6,"private","Tisch")
+	_room("archiv","Dacharchiv",3,7,7,"secure","Truhe")
+	_room("keller","Verwahrkeller",-1,7,6,"secure","Truhe")
+	_entrance("front","halle","s")
+	_entrance("back","post","n")
+	_entrance("side","keller","e")
+	_link("halle","n","post","s","open")
+	_link("halle","e","wache","w")
+	_link("post","e","akten","w")
+	_link("akten","s","wache","n","open")
+	_link("wache","s","keller","n","stairs")
+	_link("halle","w","rat","s","stairs")
+	_link("akten","e","rat","e","stairs")
+	_link("rat","n","empore","s","stairs")
+	_link("empore","n","archiv","s","stairs")
 
 
 func validate() -> void:

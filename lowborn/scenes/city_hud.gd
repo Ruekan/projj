@@ -26,6 +26,27 @@ func _panel(rect: Rect2) -> void:
 	draw_rect(Rect2(rect.position,Vector2(3,rect.size.y)),GOLD)
 
 
+func _marker(at: Vector2,caption: String,used: Array[Vector2],colour: Color) -> void:
+	var point := at
+	for shift: Vector2 in [Vector2.ZERO,Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN,
+			Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,1)]:
+		point = at+shift*23
+		var clear := true
+		for obstacle in used:
+			if point.distance_to(obstacle)<21:
+				clear = false
+				break
+		if clear:
+			break
+	if point!=at:
+		draw_line(at,point,colour,1.5)
+		draw_circle(at,2,colour)
+	used.append(point)
+	draw_circle(point,10,INK)
+	var single := caption.length()==1
+	_label(caption,point.x-(4 if single else 7),point.y+(5 if single else 4),colour,14 if single else 12)
+
+
 func _map() -> void:
 	draw_rect(Rect2(0,0,992,672),Color("0f1524f9"))
 	_label("ASCHENFURT",32,50,GOLD,24)
@@ -48,10 +69,13 @@ func _map() -> void:
 		draw_rect(Rect2(36,123+i*34,14,14),plan.colours[key])
 		_label(plan.names[key],66,136+i*34)
 		i += 1
+	var player := walker.pos+Vector2(277,90)
+	var used: Array[Vector2] = [player]
+	draw_circle(Vector2(43,392),6,Color.WHITE)
+	_label("Dein Standort",66,398)
 	for key: String in ["33","72","03","93","48"]:
 		var at := plan.points[key]+Vector2(277,90)
-		draw_circle(at,10,INK)
-		_label(key,at.x-7,at.y+4,GOLD,12)
+		_marker(at,key,used,GOLD)
 	_label("33    Kornmarkt",36,445,GOLD)
 	_label("72    Burgtor",36,474,GOLD)
 	_label("03    Westtor",36,503)
@@ -61,10 +85,8 @@ func _map() -> void:
 		var key: String = Walk.Interiors.SAMPLES[j]
 		var h := plan.houses[key]
 		var at := h.centre+Vector2(277,90)
-		draw_circle(at,10,INK)
-		_label(str(j+1),at.x-4,at.y+5,MINT,14)
+		_marker(at,str(j+1),used,MINT)
 		_label("%d   %s" % [j+1,h.title],635 if j%2==1 else 313,573+floori(j/2.0)*22,MINT,14)
-	var player := walker.pos+Vector2(277,90)
 	draw_circle(player,9,INK)
 	draw_circle(player,6,Color.WHITE)
 	_label("M    Plan schließen",35,630,MINT)
@@ -94,7 +116,7 @@ func _draw() -> void:
 	_panel(Rect2(785,16,188,39))
 	_label("Blick  "+COMPASS[bearing]+"    ·    M  Plan",799,41,MINT,15)
 	_panel(Rect2(18,610,955,44))
-	_label("WASD   Gehen      E   Benutzen      Q / R   Drehen      Rad   Zoom      H   Hilfe",35,638,IVORY,15)
+	_label("WASD   Gehen     E   Benutzen     Q / R   Drehen     P   Speichern     O   Laden     H   Hilfe",35,638,IVORY,15)
 	if not message.is_empty() or not hint.is_empty():
 		var line := message if not message.is_empty() else hint
 		var width := ThemeDB.fallback_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+38
@@ -109,6 +131,7 @@ func _draw() -> void:
 			"M     Stadtplan mit Standort       N     Tag / Nacht",
 			"E     Durchgang / Rampe       L     Prüflast",
 			"V     Riegel innen       K     Prüfschlüssel",
+			"P     Prüfstand speichern       O     Prüfstand laden",
 			"T     Spielminute in drei oder vier Sekunden",
 			"H oder Esc     Weitergehen"]
 		for i in range(rows.size()):

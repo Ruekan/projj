@@ -29,7 +29,7 @@ def run_game(cmd, cwd, env, timeout=100):
     return log
 
 
-def prepare(exe, game, env, resume, city=False):
+def prepare(exe, game, env, resume, city=False, warm=False):
     with TEMPLATE.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
             raise RuntimeError("Godot-4.8-Vorlage stimmt nicht")
@@ -50,6 +50,10 @@ def prepare(exe, game, env, resume, city=False):
         print(run_game([*head, "--script", TOOLS/"p20_route.gd"], game, env)[-300:], flush=True)
         shutil.copyfile(game/"p20_route.json", game.parent/"route.json")
     probe = "p21_probe.gd" if city else ("p20_resume.gd" if resume else "p20_probe.gd")
+    if warm:
+        if not city or resume:
+            raise ValueError("Warmlauf nur für Aschenfurt")
+        probe = "p21_warm.gd"
     shutil.copyfile(TOOLS/probe, game/"p20_probe.gd")
     config = config.replace("[autoload]", '[autoload]\nP20="*res://p20_probe.gd"')
     cfg.write_text(config, "utf8")
