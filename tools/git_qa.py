@@ -107,7 +107,8 @@ RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
 def areas(names):
     result = {'quick'}
     for path in names:
-        if path.startswith(("data/k04/", "docs/K04", "assets/k04_plan", "tools/k04", "tools/codex/",
+        if path.startswith(("data/p20/", "docs/P20", "tools/p20",
+                            "data/k04/", "docs/K04", "assets/k04_plan", "tools/k04", "tools/codex/",
                             "docs/ROADMAP", "docs/DESIGN", "docs/QUALITY", "docs/ARCHITECTURE",
                             "docs/ART_DIRECTION", "docs/K0", "docs/P04", "AGENTS.md")):
             result.add("planning")
@@ -118,7 +119,7 @@ def areas(names):
         if path.startswith(('art/','assets/','lowborn/assets/','lowborn/data/','lowborn/audio/',
                             'lowborn/project.godot','tools/assets_')):
             result.add('assets')
-        if path.startswith(('lowborn/', 'tools/')) and not path.startswith('tools/codex/'):
+        if path.startswith(('lowborn/', 'tools/', 'data/p20/')) and not path.startswith('tools/codex/'):
             result.add('godot')
         if path.startswith(('lowborn/scenes/','lowborn/game/','lowborn/assets/','lowborn/project.godot',
                             'lowborn/data/','lowborn/audio/','art/a0','tools/visual','tools/q00_visual',
@@ -195,7 +196,7 @@ if __name__=="__main__":
         if sys.argv[1:] == ["pre-commit"]:
             checks = {"quick"}
             staged = paths(git("diff","--cached","--name-only","--no-renames","-z"))
-            if any(path.startswith(("data/k04/","docs/K04")) for path in staged):
+            if any(path.startswith(("data/k04/","docs/K04","data/p20/","docs/P20")) for path in staged):
                 checks.add("planning")
             if any(path.startswith(RULE_PATHS) for path in staged):
                 checks.add("rules")

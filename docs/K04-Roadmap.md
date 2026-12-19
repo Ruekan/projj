@@ -2,7 +2,7 @@
 
 [Zielbild](K04.md) · [Technik und Messgrenzen](K04-Technik.md) · [Gegenproben](K03-Pruefung.md) · [Papierfälle](K04-Spiel.md) · [genaue Baulose](K04-Register.md)
 
-**Freigabegrenze.** Bis zur Konzeptabnahme bleibt jedes folgende Paket offen. Auch nach einer bestandenen Probe braucht der nächste Auftrag eine Freigabe. Ein Paket endet mit geprüften eigenen Pfaden, Änderungsprüfung, Prüfprotokoll, aktualisiertem STATE und gesichertem Stand nach AGENTS. Keine bezahlten Dienste. Das Windows-Paket bleibt lokal.
+**Freigabegrenze.** K04.1–15 ist als Konzept abgenommen. Ausschließlich [P20](P20.md) ist freigegeben. P21a und alle Folgephasen bleiben offen. Auch nach einer bestandenen Probe braucht der nächste Auftrag eine Freigabe. Ein Paket endet mit geprüften eigenen Pfaden, Änderungsprüfung, Prüfprotokoll, aktualisiertem STATE und gesichertem Stand nach AGENTS. Keine bezahlten Dienste. Das Windows-Paket bleibt lokal.
 
 **Leseregel pro Zeile.** ID und Ziel, Voraussetzung, zuständiges System und Schritte in Reihenfolge, ausdrückliche Grenze, dann Ergebnis mit automatischer Probe A und persönlicher Probe M. Alle A führen zusätzlich die betroffene Regression und ab erster Speicheränderung T15 aus. Persönliche Ergebnisse protokolliert der Spieler getrennt. Aufwand in Personentagen einer erfahrenen Person mit bestehender Werkzeugkette, inklusive Tests und einer Korrektur, ohne Wartezeit. H = hoch, X = sehr hoch. Hinter der Stufe steht die Bündelgruppe. Gleichnamige Gruppen dürfen gemeinsam beauftragt werden, die Prüfpunkte bleiben getrennt. Einzeln heißt eigener Chat. Jede Zeile beginnt mit dem letzten geprüften Commit und dem noch offenen Fehlfall, keine Gesamtwelt in einen Auftrag nehmen.
 

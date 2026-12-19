@@ -27,13 +27,14 @@ A00 bis A05, Q00, K01, P00 bis P04.3, K02 bis einschließlich K02.6 und das Konz
 | [P04.2](P04-Welt.md) | Gemeinsame Außenebene und Wehrgang umgesetzt. Alle 50 Interaktionspunkte vom Brunnen erreichbar, 129 verbleibende Übergänge in beide Richtungen getestet. |
 | [P04.3](P04-Welt.md) | Wegweiser, Pflaster, Felder, Wald und Übergänge ins Umland umgesetzt. Beide Tore zu Fuß und Rundweg nachts geprüft. Persönliche Wegeprobe offen. |
 | [K03.1 bis K03.11](K03.md) | Ein freigegebenes Konzeptpaket für die erste Diebesfassung. Fünf vertiefte Orte, zehn Personen, [technische Bestandsprüfung](K03-Technik.md) und [16 geplante Testfälle](K03-Pruefung.md). Keine neue Spielmechanik implementiert. |
-| [K04.1–15](K04.md) | Konzept, Daten und Werkzeuge für die ganze Stadt. Zur Abnahme, kein neues Gameplay. |
+| [K04.1–15](K04.md) | Konzept für die ganze Stadt am 19.12.2026 abgenommen. |
+| [P20](P20.md) | P04.3 mit T01 vermessen, T15 bestanden und ID-Vertrag gesichert. Lange Bildunterbrechungen dokumentiert. Kaltstart nach Neustart und persönliche Probe offen. |
 
 ## Verbindliche Fortsetzung
 
 Die [vollständige Umsetzungsroadmap](K04-Roadmap.md) ersetzt den offenen Teil ab P04.4. Sie enthält Abhängigkeiten, Zuordnung der Altaufträge bis P17, T01–T16, V01–V25 und die Schlussabnahme.
 
-1. Abnahme von K04 und separate Freigabe P20. Bestand und Messstrecke sichern.
+1. K04 abgenommen und P20 freigegeben. Keine Folgephase ohne eigene Freigabe.
 2. P21–24 Rohstadt, Zugänge, volle Last, Königshof und Wachwechsel. Messgrenzen vor Detailproduktion.
 3. P25–26 nur freigegebene Muster. P27–29 erster freier Tag mit Folgen. P30–36 vertiefen, P37 zwei Tage persönlich abnehmen.
 4. P38 alle [Blocklose](K04-Register.md) bis zur bewohnten Kronfeste. Die Stadt bleibt durchgängig verbunden.

@@ -16,6 +16,8 @@ Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen,
 
 [Seed](../data/k04/seed.json) und tools/k04_* erzeugen den [Planstand](../data/k04/city.json). Die laufende Szene importiert ihn noch nicht. Erst nach Freigabe typisierte Definitionen mit geprüften ID-Verweisen erzeugen. Das [Migrationskonzept](K04-Technik.md) beschreibt Altleser, beidseitige Türen und Raumbrücke.
 
+[P20](P20.md) friert [Orte und Übergänge](../data/p20/legacy.json), [Musterstände](../data/p20/history.json) und [Zuordnungskandidaten](../data/p20/contract.json) außerhalb von lowborn/ ein. Der Altmodus bleibt maßgeblich. Eine Gebäudenummer allein bestimmt weder die Raumseite noch den Rechtszustand. Vor einer neuen Formatnummer muss ein eigener v4-Zweig den heutigen Gleichheitsvergleich ablösen. Bei ungeklärtem Ziel bleibt die Originalpartie in der alten Welt fortsetzbar.
+
 - Welt-ID und Definition trennen, Personen und Dinge im Zustand nur einmal besitzen. Nah- und Fernwechsel übergeben Kantenfortschritt und Termine zum gleichen Zeitpunkt.
 - 64-m-Ausschnitte und Ebenen getrennt adressieren. Stadtgraph, Portale und lokale Kollision in Reihenfolge prüfen. Ein gesperrtes Tor ändert nur betroffene Wege.
 - Simulation entscheidet über Ankunft, Rechte, Handlung, Wahrnehmung und Meldung. Die Kamera liest das Ergebnis. Speichern erhält Warteschlangen, lokale Kenntnis und einmalige Buchungs- und Fallnummern.

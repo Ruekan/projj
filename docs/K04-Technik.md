@@ -18,7 +18,7 @@ Annahme für die letzte Spalte ist ein abgenommener Modulsatz. Wege, Systeme, Be
 
 ## Verträge für die Umsetzung nach Abnahme
 
-1. **Daten importieren.** Seed und Generator bleiben Planungsquelle, erst P20 versioniert den Übergabevertrag. Export in typisierte Godot-Definitionen mit stabilen IDs und Katalogversion. Kein Parsen des Stadtbuchs pro Bild. Test lädt das tatsächliche Exportpaket und vergleicht ID-Mengen und Verbindungen. Unbekannte Referenz stoppt den Import mit Pfad.
+1. **Daten importieren.** Seed und Generator bleiben Planungsquelle, [P20](P20.md) versioniert den [Übergabevertrag](../data/p20/contract.json) für den Bestand. Export in typisierte Godot-Definitionen mit stabilen IDs und Katalogversion. Kein Parsen des Stadtbuchs pro Bild. Test lädt das tatsächliche Exportpaket und vergleicht ID-Mengen und Verbindungen. Unbekannte Referenz stoppt den Import mit Pfad.
 2. **Raum.** Meter → XZ über Faktor 16. Fußpunkt, Ebene und Portalanker getrennt. 64-m-Sektoren durch mathematisches Abrunden auch bei negativen Koordinaten. Um den Spieler 3 × 3 aktiv, Vorladeband bis 5 × 5 in Bewegungsrichtung. Bedarf nach Kamera und Höhe erweitern. Ladebudget 2 ms Hauptthread pro Bild, Aufbau portionieren. Kollision und benachbarte Schwellen vor Eintritt bereitstellen. Rückkehranker, offene Interaktion und sichtbare Geschosse halten ihren Sektor bis zum sicheren Wechsel. Nach zwei Ringen Abstand freigeben, Cache begrenzen.
 3. **Wege.** Öffentliches Straßennetz → erlaubte Portale nach Zeit und Rolle → lokale Navigation in Haus oder Straße. Terrasse über Tor und Durchfahrt haben verschiedene Flächen. Höhen über Rampen, Treppen oder explizite Ebenenwechsel. Bei 20–31 m am Hang zu steile Kanten verlängern, Wagen dürfen keine Treppen benutzen. Kosten aus Weg, Last, Steigung und Warteplatz. Türversion invalidiert betroffene Wege, deterministische Gleichstände nach ID. Kurze Warteschlange, blockierte Schwelle erneut prüfen, nach zwei Fehlversuchen Ausweichtermin. Keine Abkürzung durch Nachbarzimmer.
 4. **Eine Instanz je Person.** Dauerzustand hält ID, Ziel, Wegkante, Fortschritt, Zeit, Gewicht, Beobachtungen und Auftrags-ID. Nahe Figuren erhalten lokale Schritte, Sicht und Ton. Mittlere Entfernung nutzt Knoten und Türtermine, Ferne nur fällige Ereignisse. Eine Begegnung mit Beweiswirkung verlangt denselben rekonstruierten Ort und freie Wahrnehmung in jeder Stufe. Bei Konflikt Beteiligte vorübergehend genauer rechnen. Darstellung liest Zustand. Übergabe an einer Simulationsgrenze mit Besitzwechsel der Aktualisierung, kein paralleles Weiterlaufen. Ausblenden ist kein Vergessen.
@@ -52,7 +52,7 @@ Pfade relativ zu lowborn/, außer ausdrücklich genannten Projektpfaden. Aufwand
 
 ## Zielwerte und frühe Stopps
 
-**Keine Großstadt-Laufzeitmessung vorhanden.** Erst P20 erfasst reale CPU, GPU, Treiber, RAM, Windows-Build, Datenträger, Godot-Version, Auflösung und Energiemodus. Zielprofil zur Auswahl eines Referenzrechners ist Windows x64, sechs CPU-Kerne, 16 GiB RAM, 4 GiB Grafikspeicher, SSD. Die K02-Dreieckszahl einer Szene ist keine Prognose.
+**Keine Großstadt-Laufzeitmessung vorhanden.** Die [Vergleichsmessung P20](P20.md) für P04.3 erfasst reale CPU, GPU, Treiber, RAM, Windows-Build, Datenträger, Godot-Version, Auflösung und Energiemodus. Zielprofil zur Auswahl eines Referenzrechners ist Windows x64, sechs CPU-Kerne, 16 GiB RAM, 4 GiB Grafikspeicher, SSD. Die K02-Dreieckszahl einer Szene ist keine Prognose.
 
 | Probe | Messverfahren und Schwelle | Entscheidung bei Fehlschlag |
 |---|---|---|

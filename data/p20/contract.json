@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "source": "lowborn.p04.3",
+  "revision": "87e81da5f252e55d0b348c26e7f6d7d4f4237aed",
+  "candidate": "stadt.ashenfurt",
+  "policy": "legacy_only",
+  "save_version": 4,
+  "max_bytes": 131072,
+  "units_per_m": 16,
+  "footprint_m": [
+    561,
+    465
+  ],
+  "blocks": 63,
+  "buildings": 252,
+  "permanent": 420,
+  "castle_buildings": 22,
+  "houses": [
+    {
+      "id": "01",
+      "title": "Rathaus",
+      "to": "B-158",
+      "second": "back",
+      "second_to": "B-158.back"
+    },
+    {
+      "id": "02",
+      "title": "Taverne",
+      "to": "B-054",
+      "second": "back",
+      "second_to": "B-054.back"
+    },
+    {
+      "id": "03",
+      "title": "Krämer",
+      "to": "B-051",
+      "second": "back",
+      "second_to": "B-052.back"
+    },
+    {
+      "id": "04",
+      "title": "Markthalle",
+      "to": "B-030",
+      "second": "back",
+      "second_to": "B-030.back"
+    },
+    {
+      "id": "05",
+      "title": "Schmiede",
+      "to": "B-078",
+      "second": "gate",
+      "second_to": "B-078.back"
+    },
+    {
+      "id": "06",
+      "title": "Bäckerei",
+      "to": "B-050",
+      "second": "back",
+      "second_to": "B-050.back"
+    },
+    {
+      "id": "07",
+      "title": "Schreinerei",
+      "to": "B-079",
+      "second": "back",
+      "hold": "Hoftür fehlt"
+    },
+    {
+      "id": "08",
+      "title": "Schneiderei",
+      "to": "B-080",
+      "second": "back",
+      "hold": "Außentreppe nicht belegt"
+    },
+    {
+      "id": "09",
+      "title": "Lagerhaus",
+      "to": "B-053",
+      "second": "back",
+      "second_to": "B-053.back"
+    },
+    {
+      "id": "10",
+      "title": "Bürgerhaus I",
+      "to": "B-108",
+      "second": "back",
+      "second_to": "B-108.back"
+    },
+    {
+      "id": "11",
+      "title": "Bürgerhaus II",
+      "to": "B-109",
+      "second": "back",
+      "second_to": "B-109.back"
+    },
+    {
+      "id": "12",
+      "title": "Mietshaus",
+      "to": "B-116",
+      "second": "back",
+      "hold": "Außentreppe fehlt"
+    },
+    {
+      "id": "13",
+      "title": "Bürgerhaus IV",
+      "to": "B-117"
+    },
+    {
+      "id": "14",
+      "title": "Bürgerhaus V",
+      "to": "B-118",
+      "second": "back",
+      "hold": "Hoftür fehlt"
+    },
+    {
+      "id": "15",
+      "title": "Wohnhaus",
+      "to": "B-119",
+      "second": "back",
+      "hold": "Hoftür fehlt"
+    },
+    {
+      "id": "16",
+      "title": "Kate I",
+      "to": "B-004"
+    },
+    {
+      "id": "17",
+      "title": "Kate II",
+      "to": "B-017"
+    },
+    {
+      "id": "18",
+      "title": "Kate III",
+      "to": "B-018"
+    },
+    {
+      "id": "19",
+      "title": "Obdach",
+      "to": "B-003"
+    },
+    {
+      "id": "20",
+      "title": "Kirche",
+      "to": "B-110",
+      "second": "back",
+      "second_to": "B-110.back"
+    },
+    {
+      "id": "21",
+      "title": "Wachhaus",
+      "to": "B-161",
+      "second": "back",
+      "second_to": "B-161.back"
+    },
+    {
+      "id": "22",
+      "title": "Gefängnis",
+      "to": "B-163",
+      "second": "back",
+      "second_to": "B-163.back"
+    },
+    {
+      "id": "23",
+      "title": "Bauernhof",
+      "to": "B-120",
+      "second": "back",
+      "second_to": "B-120.back"
+    },
+    {
+      "id": "24",
+      "title": "Mühle",
+      "to": "B-229",
+      "second": "back",
+      "second_to": "B-229.back"
+    },
+    {
+      "id": "25",
+      "title": "Scheune",
+      "to": "B-121",
+      "second": "back",
+      "hold": "Rücktor fehlt"
+    }
+  ],
+  "room_exceptions": {
+    "03.eg.1": "B-052",
+    "03.eg.2": "B-052"
+  },
+  "districts": {
+    "05.market": "markt",
+    "05.lane": "handwerk",
+    "street.rat": "amt",
+    "street.trade": "handel",
+    "street.craft": "handwerk",
+    "street.north": "handel",
+    "street.south": "burger",
+    "street.poor": "arm",
+    "street.shrine": "burger",
+    "street.wall": null,
+    "street.land": null
+  },
+  "gate_layers": {
+    "west": {
+      "xz_m": [
+        -47,
+        23.5
+      ],
+      "candidate": "gate.west"
+    },
+    "east": {
+      "xz_m": [
+        82,
+        23.5
+      ],
+      "candidate": "gate.east"
+    }
+  },
+  "height_m": {
+    "ground": 0,
+    "deck": 3.6
+  },
+  "civic": [
+    "npc.guard.mara",
+    "npc.guard.jost",
+    "npc.clerk.elin"
+  ],
+  "smith": "npc.smith.hanno",
+  "hero": "npc.player",
+  "roles": [
+    "Stadtwache",
+    "Torwache",
+    "Schreiber"
+  ],
+  "station_candidates": {
+    "05.market/well": "market.well",
+    "05.market/bed": null,
+    "05.market/jobs": "B-005",
+    "05.market/bread": "B-039",
+    "05.market/box": "B-078",
+    "06.eg.0/bread": "B-050",
+    "19.eg.1/19.bed": "B-003",
+    "05.eg.shop/05.tresen": "B-078",
+    "05.eg.work/05.amboss": "B-078",
+    "05.eg.lager/05.lager.eisen": "B-078"
+  },
+  "iron": "p04.iron.1",
+  "iron_states": [
+    "stock",
+    "own",
+    "loan",
+    "stolen",
+    "delivered"
+  ],
+  "storable": [
+    "own",
+    "stolen"
+  ]
+}

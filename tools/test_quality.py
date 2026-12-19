@@ -67,6 +67,36 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 k04_plan.audit_matrix(road.replace(old,new))
 
+    def test_p20_contract(self):
+        import p20_contract as audit
+        city = audit.load("../k04/city.json")
+        for damage in [
+            lambda c: c["houses"][0].update(to="B-001"),
+            lambda c: c["houses"][2].update(second_to="B-051.back"),
+            lambda c: c["houses"][24].update(second_to="B-121.front"),
+            lambda c: c["roles"].reverse(),
+            lambda c: c["gate_layers"]["east"].update(xz_m=[-47,23.5]),
+            lambda c: c["station_candidates"].update({"05.market/bed":"B-001"}),
+        ]:
+            contract = audit.load("contract.json")
+            damage(contract)
+            with self.assertRaises(ValueError):
+                audit.validate(contract,audit.load("legacy.json"),city)
+        old = audit.load("legacy.json")
+        old["points"].pop("05.market/05.front")
+        with self.assertRaisesRegex(ValueError,"Schwelle"):
+            audit.validate(audit.load("contract.json"),old,city)
+        history = audit.load("history.json")
+        history[1]["envelope"] = history[1]["envelope"][:-1]
+        with self.assertRaisesRegex(ValueError,"Archivdatei"):
+            audit.check_history(history)
+        series = audit.load("baseline.json")
+        series["runs"][3]["gates"].pop()
+        with self.assertRaisesRegex(ValueError,"T01 Lauf"):
+            audit.check_series(series)
+        for path in ("tools/p20_replay.gd","data/p20/history.json"):
+            self.assertTrue({"planning","godot"} <= git_qa.areas([path]))
+
     def test_a05(self):
         blank, road = [0]*16, [1]*16
         open_edge = blank[:3] + road[3:13] + blank[13:]

@@ -1,6 +1,6 @@
 # LOWBORN · 19.12.2026
 
-**[K04.1–15](K04.md) zur Konzeptabnahme.** [Stadtbuch](K04-Stadtplan.html), [Ortsbuch](K04-Register.md), [Prüfprotokoll](K04-Pruefung.md) und [Roadmap bis M40](K04-Roadmap.md). P04.3 bleibt Spielstand. Keine Gameplay- oder Serienfreigabe. Erst nach Abnahme P20 separat anfordern, Reasoning sehr hoch. Plan, Offline-Browser, drei Kartenansichten und acht Selbsttests geprüft. --changed einschließlich isolierter Godot-4.8-Regression bestanden. Keine persönliche oder spielbare Großstadtabnahme.
+**[K04.1–15](K04.md) als Konzept abgenommen.** [Stadtbuch](K04-Stadtplan.html), [Ortsbuch](K04-Register.md), [Prüfprotokoll](K04-Pruefung.md) und [Roadmap bis M40](K04-Roadmap.md). [P20](P20.md) technisch und visuell geprüft. Altformate 1–4 und 258 Übergangsseiten bestanden. Sechs Nebenzugänge ohne sichere Übertragung. Drei Release-Rundgänge mit zwei Runden je Lauf, bis 974 ms Unterbrechung. Echter Kaltstart und persönliche F5/F6-Probe offen. P04.3 bleibt Spielstand. P21a, Gameplay und Serien ohne Freigabe.
 
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 
