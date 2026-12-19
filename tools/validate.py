@@ -116,6 +116,7 @@ def engine(exe,game,env):
                      ("Welt",["--fixed-fps","60","--script","res://tests/world.gd"]),
                      ("R01",["--script","res://tests/r01.gd"]),
                      ("R02",["--script","res://tests/r02.gd"]),
+                     ("R03",["--script","res://tests/r03.gd","--",game.parent/"stadt-test"]),
                      ("P20",["--fixed-fps","60","--script",ROOT/"tools/p20_replay.gd","--",
                              ROOT/"data/p20",game.parent/"p20-test"])]:
         result = subprocess.run([exe,"--headless","--path",game,*cmd],cwd=game,env=env,

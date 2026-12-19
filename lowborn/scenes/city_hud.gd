@@ -10,6 +10,7 @@ var walker: Walk
 var bearing := 0
 var show_plan := false
 var help := false
+var labels: Dictionary[Vector2,String] = {}
 var hint := ""
 var message := ""
 var location := ""
@@ -56,6 +57,13 @@ func _map() -> void:
 	_label("03    Westtor",36,503)
 	_label("93    Osttor",36,532)
 	_label("48    Südtor",36,561)
+	for j in range(Walk.Interiors.SAMPLES.size()):
+		var key: String = Walk.Interiors.SAMPLES[j]
+		var h := plan.houses[key]
+		var at := h.centre+Vector2(277,90)
+		draw_circle(at,10,INK)
+		_label(str(j+1),at.x-4,at.y+5,MINT,14)
+		_label("%d   %s" % [j+1,h.title],635 if j%2==1 else 313,573+floori(j/2.0)*22,MINT,14)
 	var player := walker.pos+Vector2(277,90)
 	draw_circle(player,9,INK)
 	draw_circle(player,6,Color.WHITE)
@@ -68,6 +76,17 @@ func _draw() -> void:
 	if show_plan:
 		_map()
 		return
+	if not help:
+		for at in labels:
+			var text := labels[at]
+			var width := ThemeDB.fallback_font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+18
+			var x := clampf(at.x-width/2,16,976-width)
+			var y := clampf(at.y-45,100,516)
+			draw_rect(Rect2(x,y,width,24),INK)
+			_label(text,x+9,y+17,MINT if not text.begins_with("×") else GOLD,14)
+	if walker.room:
+		var id := walker.book.houses[walker.room]
+		_label(id+"    "+walker.map.houses[id].title,32,93,GOLD,15)
 	var t := walker.minute%1440
 	_panel(Rect2(18,16,335,53))
 	_label("ASCHENFURT    /    %02d:%02d   ·   %ds%s" % [t/60,t%60,walker.seconds_per_minute,"   Last" if walker.loaded else ""],34,36,GOLD,13)
@@ -75,7 +94,7 @@ func _draw() -> void:
 	_panel(Rect2(785,16,188,39))
 	_label("Blick  "+COMPASS[bearing]+"    ·    M  Plan",799,41,MINT,15)
 	_panel(Rect2(18,610,955,44))
-	_label("WASD   Gehen      Umschalt   Laufen      Q / R   Drehen      Rad   Zoom      H   Hilfe",35,638,IVORY,15)
+	_label("WASD   Gehen      E   Benutzen      Q / R   Drehen      Rad   Zoom      H   Hilfe",35,638,IVORY,15)
 	if not message.is_empty() or not hint.is_empty():
 		var line := message if not message.is_empty() else hint
 		var width := ThemeDB.fallback_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+38
@@ -88,7 +107,8 @@ func _draw() -> void:
 			"Umschalt     Laufen       Strg     Schleichen",
 			"Q und R     Kamera drehen       Mausrad     Zoom",
 			"M     Stadtplan mit Standort       N     Tag / Nacht",
-			"E     Rampe betreten       L     Prüflast wechseln",
+			"E     Durchgang / Rampe       L     Prüflast",
+			"V     Riegel innen       K     Prüfschlüssel",
 			"T     Spielminute in drei oder vier Sekunden",
 			"H oder Esc     Weitergehen"]
 		for i in range(rows.size()):

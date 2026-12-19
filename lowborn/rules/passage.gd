@@ -2,6 +2,8 @@ extends Resource
 ## One definition for both sides. Anchors are arrival cells inside each room.
 
 @export var id: String
+## Weltanker der F6-Raumprobe, leer für innere Übergänge und P04.3.
+@export var entrance: String
 @export_enum("door", "stairs", "open") var kind: String
 @export var a: String
 @export var b: String

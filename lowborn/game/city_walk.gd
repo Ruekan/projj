@@ -1,8 +1,15 @@
 extends RefCounted
 ## Unabhängig von Kamera und Sichtweite. Weltposition in Metern, Fußpunkt in Spieleinheiten.
 const Atlas := preload("res://rules/city_atlas.gd")
+const Interiors := preload("res://rules/city_interiors.gd")
 const RADIUS := 0.30
 var map: Atlas
+var book: Interiors
+var latched: Dictionary[String,bool] = {}
+var inspection_key := false
+var room := ""
+var local := Vector2.ZERO
+var entry := ""
 var pos: Vector2
 var layer := Atlas.GROUND
 var closed: Dictionary[String,bool] = {}
@@ -12,12 +19,86 @@ var fraction := 0.0
 var seconds_per_minute := 4
 var facing := Vector2.DOWN
 var foot: Vector2:
-	get: return pos*Atlas.METRE
+	get: return current()*Atlas.METRE
 
 
 func _init(plan: Atlas) -> void:
 	map = plan
+	book = Interiors.new(map)
+	latched = book.initial.duplicate()
 	pos = plan.doors["B-001.front"].landing
+
+
+func threshold() -> Interiors.Passage:
+	if room:
+		return book.near(room,local)
+	if layer!=Atlas.GROUND:
+		return null
+	var door := door_near(pos)
+	return book.entries.get(door.id) if door else null
+
+
+func target(p: Interiors.Passage) -> String:
+	var id := book.other(p,room)
+	if not id:
+		return "Draußen · "+map.doors[p.entrance].kind
+	return book.rooms[id].title
+
+
+func allowed(p: Interiors.Passage) -> bool:
+	if not p or (room and p.id not in book.rooms[room].passages):
+		return false
+	if not room and (p.entrance.is_empty() or layer!=Atlas.GROUND):
+		return false
+	if not room and loaded and map.doors[p.entrance].kind=="Balkon":
+		return false
+	return not latched.get(p.id,false) or inspection_key or (p.free_from_b if room==p.b else p.free_from_a)
+
+
+func toggle() -> bool:
+	var p := threshold()
+	if not p or not latched.has(p.id) or room!=p.b:
+		return false
+	latched[p.id] = not latched[p.id]
+	return true
+
+
+func cross() -> bool:
+	var p := threshold()
+	if not allowed(p):
+		return false
+	var dest := book.other(p,room)
+	var at := book.point(p,dest)
+	if dest:
+		if not book.clear(dest,at):
+			return false
+		if room.is_empty():
+			entry = p.entrance
+			pos = map.doors[entry].landing
+		local = at
+		facing = at.direction_to(Vector2(book.rooms[dest].size)/32)
+	else:
+		if not clear(at):
+			return false
+		pos = at
+		entry = ""
+		local = Vector2.ZERO
+		facing = map.doors[p.entrance].normal
+	room = dest
+	return true
+
+
+func _inside(step: Vector2) -> void:
+	if book.clear(room,local+step):
+		local += step
+	else:
+		for slide: Vector2 in [Vector2(step.x,0),Vector2(0,step.y)]:
+			if book.clear(room,local+slide):
+				local += slide
+
+
+func current() -> Vector2:
+	return local if room else pos
 
 
 func ramp_height(p: Vector2,g: Atlas.Gate) -> float:
@@ -26,6 +107,8 @@ func ramp_height(p: Vector2,g: Atlas.Gate) -> float:
 
 
 func level() -> float:
+	if room:
+		return book.rooms[room].level*Interiors.HEIGHT
 	if layer==Atlas.WALL:
 		return map.height(pos)+Atlas.DECK
 	if layer in map.gates:
@@ -37,6 +120,8 @@ func level() -> float:
 
 
 func ramp_near() -> String:
+	if room:
+		return ""
 	for id: String in Atlas.GATES:
 		var g := map.gates[id]
 		if layer==Atlas.GROUND and pos.distance_to(g.base)<2.2:
@@ -174,12 +259,15 @@ func walk(direction: Vector2, dt: float, sneak := false, sprint := false) -> flo
 	facing = direction.normalized()
 	var speed := 34.0 if sneak else (102.0 if sprint else 66.0)
 	var offset := facing*dt*speed*(0.68 if loaded else 1.0)/Atlas.METRE
-	var start := pos
+	var start := current()
 	var count := maxi(1,ceili(offset.length()/0.16))
 	var step := offset/count
 	for i in range(count):
-		_stride(step)
-	return pos.distance_to(start)
+		if room:
+			_inside(step)
+		else:
+			_stride(step)
+	return current().distance_to(start)
 
 
 func route(start: String, end: String, court := false) -> PackedStringArray:

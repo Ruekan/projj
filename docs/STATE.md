@@ -4,6 +4,8 @@
 
 **[P21a–b](P21-P22.md)** umgesetzt. F6 bei scenes/aschenfurt.tscn startet am Schiefen Dach. 252 Hüllen, vier Brücken, Höhen und Kronfeste. R01 und R02 mit drei Release-Läufen bestanden. Wehrgang per E an den Treppen. Vier Sekunden je Minute. Persönliche Orientierung und Bedienprobe offen.
 
+**[P22a](P21-P22.md)** Drei Musterhäuser mit 14 Innenräumen, E für Übergänge, V für Riegel und K für den Prüfschlüssel. R03 und Szenenprobe bestanden. Persönliche Wegeprobe offen.
+
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 
 **[K01 · Sandbox und Gebäude](K01.md)** ist als Konzept abgeschlossen. [25 Hausprofile](K01-Stadt.md), [Beispielwege](K01-Wege.png), Zugangsrechte, Wahrnehmung und Prüfplan liegen vor. P04 setzt die 14 Obergeschosse und vier Keller mit angepassten Grundrissen um.

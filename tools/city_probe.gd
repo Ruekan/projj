@@ -99,6 +99,26 @@ func motion() -> void:
 	check(scene.sectors.size()<=25,"Sektorgrenze")
 
 
+func inside() -> void:
+	var w := scene.walker
+	for id: String in Game.Walk.Interiors.SAMPLES:
+		w.pos = scene.plan.doors[id+".front"].landing
+		key(KEY_E)
+		check(w.room!="" and w.book.houses.get(w.room,"")==id,"Haustür "+id)
+		await photo(id)
+		key(KEY_V)
+		key(KEY_E)
+		check(not w.room,"Freier Ausgang "+id)
+		key(KEY_E)
+		check(not w.room,"Riegel bleibt zu "+id)
+		key(KEY_K)
+		key(KEY_E)
+		key(KEY_K)
+		key(KEY_V)
+		key(KEY_E)
+		check(not w.room and not w.inspection_key,"Ausgang "+id)
+
+
 func run() -> void:
 	out = OS.get_cmdline_user_args()[0]
 	var t := Time.get_ticks_msec()
@@ -115,6 +135,7 @@ func run() -> void:
 		w.pos = scene.plan.points[id]
 		await photo(id)
 	await motion()
+	await inside()
 	scene.queue_free()
 	await process_frame
 	print("Aschenfurt Fehler ",errors)

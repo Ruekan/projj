@@ -3,9 +3,13 @@ extends Node3D
 const Atlas := preload("res://rules/city_atlas.gd")
 const Walk := preload("res://game/city_walk.gd")
 const Scenery := preload("res://scenes/city_scenery.gd")
+const Interior := preload("res://scenes/city_room.gd")
 const Actor := preload("res://scenes/k02/actor.gd")
 const Hud := preload("res://scenes/city_hud.gd")
 const Surface := preload("res://scenes/city.gdshader")
+var room_view := MeshInstance3D.new()
+var shown := ""
+var remaining := 0.0
 var plan: Atlas
 var walker: Walk
 var hero := Actor.new()
@@ -30,6 +34,13 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 	walker = Walk.new(plan)
+	if not walker.book.errors.is_empty():
+		push_error(str(walker.book.errors))
+		set_physics_process(false)
+		return
+	room_view.visible = false
+	room_view.material_override = material
+	add_child(room_view)
 	material.shader = Surface
 	var scenery := Scenery.new()
 	scenery.build(plan)
@@ -104,12 +115,116 @@ func _process(_dt: float) -> void:
 		peak_sector_us = maxi(peak_sector_us,Time.get_ticks_usec()-start)
 
 
-func refresh() -> void:
-	_focus()
+func _room() -> void:
+	var indoors := not walker.room.is_empty()
+	if room_view.visible!=indoors:
+		room_view.visible = indoors
+		view.environment.background_color = Color("252537") if indoors else Color("7a8775")
+		for id in sectors:
+			sectors[id].visible = false
+		focus_cell = Vector2i(-200,-200)
+	if indoors and shown!=walker.room:
+		room_view.mesh = Interior.make(walker)
+		shown = walker.room
+	elif not indoors:
+		shown = ""
+		_focus()
+
+
+func _caption() -> void:
+	hud.labels.clear()
+	hud.hint = ""
 	var p := walker.pos
+	var book := walker.book
+	if walker.room:
+		var r := book.rooms[walker.room]
+		var floor_name := "Keller" if r.level<0 else ("EG" if r.level==0 else "%d. OG" % r.level)
+		hud.location = floor_name+"    ·    "+r.title
+		for key in r.passages:
+			var pair := book.passages[key]
+			if walker.threshold()==pair:
+				continue
+			var at := book.point(pair,walker.room)
+			var pos3 := Vector3(at.x,walker.level()+1.1,at.y)
+			var text := walker.target(pair)
+			if walker.latched.get(key,false):
+				text = "× "+text
+			var at_screen := view.unproject_position(pos3)
+			var gap := at_screen-Vector2(0,33)-view.unproject_position(hero.position+Vector3.UP)
+			if absf(gap.x)>103 or absf(gap.y)>68:
+				hud.labels[at_screen] = text
+		var desk := book.bounds[walker.room].get_center()
+		if walker.local.distance_to(desk)<1.9:
+			hud.hint = book.furnishing[walker.room]
+	else:
+		hud.location = plan.district(p)
+		if plan.points["33"].distance_to(p)<9:
+			hud.hint = "Kornmarkt    ·    Marktbrunnen"
+		var door := walker.door_near(p)
+		if door and walker.layer==Atlas.GROUND:
+			var detail := "Fenster" if door.kind=="Fenster" else "Rohbau"
+			hud.hint = door.house+"    "+plan.houses[door.house].title+"    ·    "+detail
+		if walker.layer==Atlas.WALL:
+			hud.location = "Wehrgang    ·    "+hud.location
+		if walker.layer in plan.gates:
+			hud.hint = "Rampe    ·    In Laufrichtung weitergehen"
+		elif not walker.ramp_near().is_empty():
+			hud.hint = "E    Abstieg zur Stadt" if walker.layer==Atlas.WALL else "E    Hinauf zum Wehrgang"
+	var passage := walker.threshold()
+	if passage:
+		var nameplate := walker.target(passage)
+		if walker.room.is_empty():
+			nameplate = plan.houses[book.houses[passage.b]].title+"    ·    "+nameplate
+		var status := ""
+		if walker.latched.get(passage.id,false):
+			status = "    ·    verriegelt"
+		if passage.b==walker.room and walker.latched.has(passage.id):
+			status += "    V    Riegel"
+		hud.hint = "E    "+nameplate+status
+	hud.queue_redraw()
+
+
+func _notice(text: String) -> void:
+	hud.message = text
+	remaining = 2.3
+
+
+func _action(code: Key) -> void:
+	match code:
+		KEY_E:
+			if walker.enter_ramp():
+				return
+			var pair := walker.threshold()
+			if not pair:
+				_notice("Hier gibt es keinen begehbaren Übergang.")
+			elif not walker.cross():
+				if walker.loaded and walker.room=="" and plan.doors[pair.entrance].kind=="Balkon":
+					_notice("Mit Last bleibt nur der Weg durch das Haus.")
+				else:
+					_notice("Verriegelt. K wechselt den Prüfschlüssel.")
+			else:
+				hero.reset_motion(walker.facing,walker.loaded)
+		KEY_V:
+			if walker.toggle():
+				shown = ""
+				_notice("Riegel umgelegt.")
+			else:
+				_notice("Der Riegel wird von der Innenseite bedient.")
+		KEY_K:
+			walker.inspection_key = not walker.inspection_key
+			_notice("Prüfschlüssel an" if walker.inspection_key else "Prüfschlüssel aus")
+
+
+func refresh() -> void:
+	_room()
+	var p := walker.current()
 	hero.position = Vector3(p.x,walker.level()+0.16,p.y)
-	view.size = zoom
+	view.size = zoom if not walker.room else clampf(zoom*0.59,9.5,17.0)
 	var target := hero.position+Vector3.UP*0.8
+	if walker.room:
+		var mid := Vector2(walker.book.rooms[walker.room].size)/32
+		view.size = maxf(view.size,mid.length()*2.23)
+		target = Vector3(mid.x,walker.level()+0.55,mid.y)
 	view.position = target+Vector3(0,54,40).rotated(Vector3.UP,yaw*PI/4)
 	view.look_at(target)
 	var night := 1.0-smoothstep(310,450,walker.minute%1440)+smoothstep(1020,1170,walker.minute%1440)
@@ -117,20 +232,7 @@ func refresh() -> void:
 	material.set_shader_parameter("night",night)
 	sun.light_energy = 1.1-night*0.76
 	hud.bearing = yaw
-	hud.location = plan.district(p)
-	hud.hint = ""
-	if plan.points["33"].distance_to(p)<9:
-		hud.hint = "Kornmarkt    ·    Marktbrunnen"
-	var door := walker.door_near(p)
-	if door:
-		hud.hint = door.house+"    "+plan.houses[door.house].title+"    ·    "+door.kind
-	if walker.layer==Atlas.WALL:
-		hud.location = "Wehrgang    ·    "+hud.location
-	if walker.layer in plan.gates:
-		hud.hint = "Rampe    ·    In Laufrichtung weitergehen"
-	elif not walker.ramp_near().is_empty():
-		hud.hint = "E    Abstieg zur Stadt" if walker.layer==Atlas.WALL else "E    Hinauf zum Wehrgang"
-	hud.queue_redraw()
+	_caption()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -148,7 +250,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				if hud.help or hud.show_plan:
 					return
 				match event.keycode:
-					KEY_E: walker.enter_ramp()
+					KEY_E,KEY_V,KEY_K:
+						hud.message = ""
+						_action(event.keycode)
 					KEY_T: walker.seconds_per_minute = 7-walker.seconds_per_minute
 					KEY_L: walker.loaded = not walker.loaded
 					KEY_N: walker.minute = 480 if walker.minute%1440>=1080 else 1170
@@ -172,12 +276,17 @@ func _direction() -> Vector2:
 func _physics_process(dt: float) -> void:
 	if hud.show_plan or hud.help:
 		return
-	var old := walker.pos
+	if remaining>0:
+		remaining -= dt
+		if remaining<=0:
+			hud.message = ""
+			hud.queue_redraw()
+	var old := walker.current()
 	var time := walker.minute
 	var quiet := Input.is_key_pressed(KEY_CTRL)
 	var running := Input.is_key_pressed(KEY_SHIFT)
 	walker.walk(_direction(),dt,quiet,running)
 	walker.advance(dt)
-	hero.advance(dt,walker.pos-old,walker.facing,quiet,running,walker.loaded)
-	if old!=walker.pos or time!=walker.minute:
+	hero.advance(dt,walker.current()-old,walker.facing,quiet,running,walker.loaded)
+	if old!=walker.current() or time!=walker.minute:
 		refresh()
