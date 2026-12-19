@@ -34,7 +34,7 @@ A00 bis A05, Q00, K01, P00 bis P04.3, K02 bis einschließlich K02.6 und das Konz
 
 Die [vollständige Umsetzungsroadmap](K04-Roadmap.md) ersetzt den offenen Teil ab P04.4. Sie enthält Abhängigkeiten, Zuordnung der Altaufträge bis P17, T01–T16, V01–V25 und die Schlussabnahme.
 
-1. K04 abgenommen und P20 freigegeben. Keine Folgephase ohne eigene Freigabe.
+1. K04 abgenommen. P20 geprüft. [P21a–P22b](P21-P22.md) als Paket freigegeben. Keine Folgephase ohne eigene Freigabe.
 2. P21–24 Rohstadt, Zugänge, volle Last, Königshof und Wachwechsel. Messgrenzen vor Detailproduktion.
 3. P25–26 nur freigegebene Muster. P27–29 erster freier Tag mit Folgen. P30–36 vertiefen, P37 zwei Tage persönlich abnehmen.
 4. P38 alle [Blocklose](K04-Register.md) bis zur bewohnten Kronfeste. Die Stadt bleibt durchgängig verbunden.

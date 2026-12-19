@@ -14,7 +14,7 @@ Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen,
 
 ## Zielarchitektur K04
 
-[Seed](../data/k04/seed.json) und tools/k04_* erzeugen den [Planstand](../data/k04/city.json). Die laufende Szene importiert ihn noch nicht. Erst nach Freigabe typisierte Definitionen mit geprüften ID-Verweisen erzeugen. Das [Migrationskonzept](K04-Technik.md) beschreibt Altleser, beidseitige Türen und Raumbrücke.
+[Seed](../data/k04/seed.json) und tools/k04_* erzeugen den [Planstand](../data/k04/city.json). Die [F6-Raumprobe](P21-P22.md) lädt die geprüfte räumliche Teilmenge in CityAtlas. F5 und P04.3 verwenden weiterhin ihre bisherigen Definitionen. Das [Migrationskonzept](K04-Technik.md) beschreibt Altleser, beidseitige Türen und Raumbrücke.
 
 [P20](P20.md) friert [Orte und Übergänge](../data/p20/legacy.json), [Musterstände](../data/p20/history.json) und [Zuordnungskandidaten](../data/p20/contract.json) außerhalb von lowborn/ ein. Der Altmodus bleibt maßgeblich. Eine Gebäudenummer allein bestimmt weder die Raumseite noch den Rechtszustand. Vor einer neuen Formatnummer muss ein eigener v4-Zweig den heutigen Gleichheitsvergleich ablösen. Bei ungeklärtem Ziel bleibt die Originalpartie in der alten Welt fortsetzbar.
 

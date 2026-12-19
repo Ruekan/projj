@@ -97,6 +97,14 @@ class Checks(unittest.TestCase):
         for path in ("tools/p20_replay.gd","data/p20/history.json"):
             self.assertTrue({"planning","godot"} <= git_qa.areas([path]))
 
+    def test_p21_export(self):
+        import p21_export
+        plan = json.loads((ROOT/"data/k04/city.json").read_text("utf8"))
+        plan["edges"][0]["b"] = "fehlend"
+        with self.assertRaisesRegex(ValueError,r"edges\[0\].b"):
+            p21_export.build(plan)
+        self.assertIn("planning",git_qa.areas(["lowborn/rules/aschenfurt.tres"]))
+
     def test_a05(self):
         blank, road = [0]*16, [1]*16
         open_edge = blank[:3] + road[3:13] + blank[13:]

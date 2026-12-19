@@ -107,7 +107,8 @@ RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
 def areas(names):
     result = {'quick'}
     for path in names:
-        if path.startswith(("data/p20/", "docs/P20", "tools/p20",
+        if path.startswith(("lowborn/rules/aschenfurt.", "tools/p21_export", "docs/P21",
+                            "data/p20/", "docs/P20", "tools/p20",
                             "data/k04/", "docs/K04", "assets/k04_plan", "tools/k04", "tools/codex/",
                             "docs/ROADMAP", "docs/DESIGN", "docs/QUALITY", "docs/ARCHITECTURE",
                             "docs/ART_DIRECTION", "docs/K0", "docs/P04", "AGENTS.md")):
@@ -123,7 +124,7 @@ def areas(names):
             result.add('godot')
         if path.startswith(('lowborn/scenes/','lowborn/game/','lowborn/assets/','lowborn/project.godot',
                             'lowborn/data/','lowborn/audio/','art/a0','tools/visual','tools/q00_visual',
-                            'tools/capture_', 'tools/check_a05', 'tools/review_a05', 'tools/review_k02')):
+                            'tools/city_', 'tools/capture_', 'tools/check_a05', 'tools/review_a05', 'tools/review_k02')):
             result.add('visual')
         if path.startswith(('lowborn/addons/', 'tools/mcp_', 'tools/godot_mcp', 'tools/check_mcp')):
             result.add('mcp')
