@@ -1,6 +1,6 @@
 # K03.9 bis K03.11 · Arbeitsweise, Gegenproben und Abnahme
 
-> **K04-Übernahme:** T01–T16 bleiben Sollfälle und werden in [K04-Roadmap](K04-Roadmap.md) den Nachfolgepaketen zugeordnet. Sie belegen weiterhin keine implementierte Mechanik.
+> **Einordnung für K04.** T01–T16 bleiben Sollfälle. [Neue Pakete und Zeitbezug](K04-Roadmap.md). Der Zusatzriegel in T08 braucht eine anwesende Person. [S03](K04-Spiel.md) prüft den Ausfall.
 
 [Spielentwurf](K03.md) · [Technische Grenzen](K03-Technik.md) · [Arbeitspakete](ROADMAP.md)
 

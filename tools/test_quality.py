@@ -20,7 +20,7 @@ class Checks(unittest.TestCase):
             folder = Path(tmp)/"skills"
             shutil.copytree(ROOT/"tools/codex/skills",folder)
             validate.check_skills(folder)
-            for role in ("crime-stealth","npc-perception","crime-justice"):
+            for role in validate.SKILLS:
                 name = "lowborn-"+role
                 path = folder/name/"SKILL.md"
                 original = path.read_text("utf8")
@@ -42,6 +42,30 @@ class Checks(unittest.TestCase):
         self.assertEqual(k04_plan.validate(city), [])
         city["people"][0]["home"] = "B-999"
         self.assertTrue(any(x.startswith("ORT_FEHLT") for x in k04_plan.validate(city)))
+
+    def test_k04_damage(self):
+        import k04_plan
+        import copy
+        baseline=k04_plan.build(k04_plan.load())
+        for code,damage in [
+            ("BETT",lambda c:c["people"][1].update(bed=c["people"][0]["bed"])),
+            ("BAUFELD",lambda c:c["buildings"][0]["footprint"].__setitem__(0,[-10,-10])),
+            ("SCHICHTLÜCKE",lambda c:c["shifts"][0]["days"].pop()),
+            ("WEG",lambda c:c["posts"][4]["route"].__setitem__(1,"93")),
+            ("ZEIT",lambda c:c["people"][0]["plans"]["Werktag"][0].__setitem__(0,1)),
+            ("LÄNGE",lambda c:c["edges"][0].update(m=1)),
+            ("KAPAZITÄT",lambda c:c["buildings"][183].update(capacity=1)),
+        ]:
+            with self.subTest(code=code):
+                city=copy.deepcopy(baseline)
+                damage(city)
+                self.assertTrue(any(x.startswith(code) for x in k04_plan.validate(city)),code)
+        for path in ("tools/k04_space.py","docs/K04.md","tools/codex/agents/qa_reviewer.toml"):
+            self.assertIn("planning",git_qa.areas([path]))
+        road=(ROOT/"docs/K04-Roadmap.md").read_text("utf8")
+        for old,new in (("| P29a | R07","| P98 | R07"),("V13 Eigentum","V77 Eigentum"),("T15 ab erster","T88 ab erster")):
+            with self.assertRaises(ValueError):
+                k04_plan.audit_matrix(road.replace(old,new))
 
     def test_a05(self):
         blank, road = [0]*16, [1]*16

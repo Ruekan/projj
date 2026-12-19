@@ -1,6 +1,6 @@
-# LOWBORN · 18.12.2026
+# LOWBORN · 19.12.2026
 
-**K04.1 bis K04.15 · Großstadt der Diebe** ist als Konzept-, Daten- und Prüfpaket ausgearbeitet. [K04](K04.md), [K04-Roadmap](K04-Roadmap.md), die Offline-[Karte](K04-Stadtplan.html) und 192 Gebäude/228 Personen unter `data/k04/` liegen vor. Die Planung ist mit `python tools/k04_plan.py --check` geprüft; sie beweist keine Laufzeitmechanik. **Gameplay bleibt bis Konzeptabnahme blockiert.** Nächste Freigabe: P20 Grundlage, Reasoning hoch.
+**[K04.1–15](K04.md) zur Konzeptabnahme.** [Stadtbuch](K04-Stadtplan.html), [Ortsbuch](K04-Register.md), [Prüfprotokoll](K04-Pruefung.md) und [Roadmap bis M40](K04-Roadmap.md). P04.3 bleibt Spielstand. Keine Gameplay- oder Serienfreigabe. Erst nach Abnahme P20 separat anfordern, Reasoning sehr hoch. Plan, Offline-Browser, drei Kartenansichten und acht Selbsttests geprüft. --changed einschließlich isolierter Godot-4.8-Regression bestanden. Keine persönliche oder spielbare Großstadtabnahme.
 
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 
@@ -18,7 +18,7 @@ A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbind
 
 **[P04.1 bis P04.3 · Eine gemeinsame Außenkarte](P04-Welt.md)** umgesetzt und in Godot geprüft. F5 öffnet die Stadt mit 25 Gebäuden, zwei Toren, Wehrgang, Feldern und Waldweg. Vom Brunnen zu Fuß nach Westen zum Rathaus, nach Osten zur Mühle. E an Türen, keine Straßenmenüs. Spielstände ab Version 4 speichern die Höhe am Tor. Ältere Stände werden übernommen. Die persönliche Wegeprobe bleibt offen.
 
-**[K03.1 bis K03.11 · Ein Leben als Dieb](K03.md)** als ein Konzeptpaket ausgearbeitet und am Bestand geprüft. Erste Fassung mit fünf vertieften Häusern und zehn Personen geplant. [Technik und Übernahme](K03-Technik.md), [Gegenproben](K03-Pruefung.md) und [Roadmap](ROADMAP.md) sind aktualisiert. Neun Projektanleitungen und sechs Werkzeugselbsttests geprüft. Die neuen Spielmechaniken sind noch nicht implementiert. Nächster offener Schritt ist P04.4, danach P05 mit ersten echten Tageswegen. Persönlicher Spieltest vor P16. Berufsaufstieg bleibt zurückgestellt.
+**[K03](K03.md)** bleibt Konzeptbasis für Diebeshandlungen und T01–T16. Fünf Häuser, zehn und 40 Menschen sind interne Meilensteine. P04.4/P05 gehen in der neuen Roadmap auf.
 
 - Q00 eingerichtet. Prüfergebnisse und Grenzen in docs/Q00.md. Die Freigabe zur öffentlichen Bereitstellung des geprüften Stands in Ruekan/projj liegt vor. Beim Fortsetzen immer zuerst Branch, Schreibrechte und tatsächlichen Remote-Stand prüfen. Bei leerem main im ursprünglichen geschützten Arbeitsordner liegt die Git-Arbeitskopie unter local-backup/q00-git. Keine zweite Historie eröffnen.
 - Start über lowborn/project.godot in Godot 4.8. F5 öffnet scenes/markttag.tscn am Brunnen oder mit der Auswahl zum Fortsetzen. F6 bei scenes/day.tscn für 2D oder scenes/k02.tscn für den Stil- und Lichtvergleich. WASD oder Pfeile, E benutzen, H Hilfe und Pause. F6 bei scenes/a01.tscn bis scenes/a03.tscn für ältere Studien.

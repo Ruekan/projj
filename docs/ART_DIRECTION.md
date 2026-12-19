@@ -2,7 +2,9 @@
 
 ## K02.3 bis K02.6 · Schiefer & Glut
 
-**K04-Planungsbedarf.** Die Stadt übernimmt Schiefer & Glut; [`assets/k04_plan.json`](../assets/k04_plan.json) führt ausschließlich offenen Modulbedarf nach Viertel und Burg. Er ist keine Produktion, ändert weder A04/A05 noch `production.json` und wird erst nach einzelner Grafikfreigabe in den seriengeprüften Katalog überführt.
+**K04 und Schiefer & Glut.** [Bedarf je Viertel](../assets/k04_plan.json) verbindet vorhandene Kataloggruppen mit neuen Silhouetten, Zuständen und Klängen. Bei der Auswahl erst im Gesamtbild Tor, Handwerk, Kirche und Burg unterscheiden, dann im Nahbild Lichtkante, Riegel und Körperhaltung lesen. Armut über Flickstellen und Enge, Wohlstand über Hofraum und Material zeigen. Die blaue Burgfarbe des Plans ist ein Kartenzeichen. Der Spielstil behält Schieferdächer und warme Lichtinseln.
+
+P25 prüft Bestand, P26 nur ausdrücklich freigegebene Originalmuster. Pro [Block](K04-Register.md) Freigabe, Katalog-ID, Original unter art/, deterministische Varianten, zwei Kameradistanzen und Nachtbild nachweisen. Serien erst nach P37 und Auftrag. Die frühere MVP-Bezeichnung im A-Katalog bezeichnet den historischen Bestand.
 
 D ist der Stil des [2,5D-Markttags](K02.md) und die Vorgabe für den weiteren Ausbau. F6 in der Vergleichsszene erhält die drei älteren Varianten.
 

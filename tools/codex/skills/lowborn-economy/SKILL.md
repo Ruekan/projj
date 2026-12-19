@@ -5,7 +5,7 @@ description: Für LOWBORN-Balancing, Preisbildung, Produktionsketten, Geld- und 
 
 # LOWBORN · economy
 
-In K04 erst die modellierte Kette und S02 prüfen; Preise, Kassen und Erträge bleiben Annahmen, bis P34 sie mit produktiven Regeln misst.
+**K04.** Brotlos aus docs/K04-Spiel.md erst einzeln, dann auf 421 Esser bilanzieren. Fehlmenge, Notlieferung, Lohn und Gegenkonto protokollieren. S02 mit eigenem Einzelstück und T12 mit Fennas Kasse getrennt abgleichen. Auch den Ausfall einer Schicht prüfen.
 
 1. Nutze die Regeln aus docs/DESIGN.md und die Testprofile in docs/QUALITY.md. Teste nur implementierte produktive GDScript-Regeln. Python koordiniert und wertet aus.
 2. Vergleiche dieselben Profile und Seeds vor und nach einer Änderung. Bilanziere Anfangsbestand, Quellen, Senken, Transfers und Endbestand je Ware und Geld. Prüfe Rundungen, negative Bestände, Duplikate, wiederholbare Handelskreise und fehlgeschlagene Transaktionen.

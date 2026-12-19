@@ -5,7 +5,7 @@ description: Für neue oder geänderte LOWBORN-Pixelgrafiken, OpenPixel-Original
 
 # LOWBORN · pixelart
 
-Für K04 nur assets/k04_plan.json als offenen Bedarf nutzen; keine Stadtserie oder Produktionsstatus ohne die jeweilige P25/P26-Freigabe.
+**K04.** Für das Los in docs/K04-Register.md zuerst die Kataloggruppen in assets/k04_plan.json prüfen. Muster bei Tag, Fackellicht und beiden Zoomgrenzen mit Eingang, Höhe und Silhouette abnehmen lassen. Vor P26 keine Serie, neue Originale nur nach eigener Freigabe.
 
 1. Hole die ID und Vorgaben aus assets/catalog.json. Prüfe aktuelle Maße, Anker und Referenz in docs/ART_DIRECTION.md. A01 bleibt historisch.
 2. Suche wiederverwendbare Module. Verwende OpenPixel mit passender Palette, getrennten Ebenen und Snapshot. Arbeite an einer Kopie. Erzeuge Serienvarianten deterministisch erst nach Freigabe.

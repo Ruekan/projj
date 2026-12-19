@@ -1,15 +1,146 @@
 {
-  "schema": 1,
+  "schema": 2,
   "status": "planungsbedarf; keine Serienproduktion und keine Fertigmeldung",
   "style": "Schiefer & Glut",
   "modules": [
-    ["k04.wall", "Mauer, Wehrgang, drei Tore, Zugbrücke und Flusskai", "P21"],
-    ["k04.street", "Pflaster, Erde, Rinnen, Marktstände, Stege und Brücken", "P21"],
-    ["k04.house", "acht Fassadenfamilien, Dächer, Höfe, Brandspuren und Schilder", "P22"],
-    ["k04.interior", "Wohnung, Werkstatt, Lager, Zelle, Sakralraum und Burgdienst", "P23"],
-    ["k04.castle", "Vorburg, Palas, Küche, Vorrat, Garnison, Archiv und Schatzkammer", "P24"],
-    ["k04.people", "Rollenlesbarkeit für 228 Personen; kein neues Porträt je Person", "P25"],
-    ["k04.crime", "Fensterzustände, Schlüssel, Behälter, Beuteherkunft, Licht und Warnungen", "P26"]
+    [
+      "k04.wall",
+      "Mauer, Wehrgang, drei Tore, Zugbrücke und Flusskai",
+      "P21"
+    ],
+    [
+      "k04.street",
+      "Pflaster, Erde, Rinnen, Marktstände, Stege und Brücken",
+      "P21"
+    ],
+    [
+      "k04.house",
+      "acht Fassadenfamilien, Dächer, Höfe, Brandspuren und Schilder",
+      "P22"
+    ],
+    [
+      "k04.interior",
+      "Wohnung, Werkstatt, Lager, Zelle, Sakralraum und Burgdienst",
+      "P22"
+    ],
+    [
+      "k04.castle",
+      "Vorburg, Palas, Küche, Vorrat, Garnison, Archiv und Schatzkammer",
+      "P24"
+    ],
+    [
+      "k04.people",
+      "Kleidung, Beruf und Gang für wiedererkennbare Individuen",
+      "P25"
+    ],
+    [
+      "k04.crime",
+      "Fensterzustände, Schlüssel, Behälter, Beuteherkunft, Licht und Warnungen",
+      "P26"
+    ]
   ],
-  "rules": ["A04/A05-Originale bleiben unverändert.", "Neue OpenPixel-Originale erst nach paketweiser Freigabe.", "Jedes neue Modul erhält Katalog-ID, Quelle, technische und visuelle Prüfung."]
+  "rules": [
+    "A04/A05-Originale bleiben unverändert.",
+    "Neue OpenPixel-Originale erst nach paketweiser Freigabe.",
+    "Jedes neue Modul erhält Katalog-ID, Quelle, technische und visuelle Prüfung.",
+    "inspect nennt vorhandene Gruppen zur Sichtung. Bedarf, Varianten und Klang sind ungeprüft. P25 Inventur, P26 nur Muster, je Los eigene Produktionsfreigabe."
+  ],
+  "districts": [
+    {
+      "code": "P",
+      "package": "P38.P",
+      "inspect": [
+        "fence",
+        "wear",
+        "furniture"
+      ],
+      "needed": "geflickte Kate, Hinterhof, Suppenkessel",
+      "variants": "nass und trocken, offen und vernagelt",
+      "sound": "Holzeimer, Schleifschritt"
+    },
+    {
+      "code": "M",
+      "package": "P38.M",
+      "inspect": [
+        "food",
+        "bake",
+        "sign"
+      ],
+      "needed": "Marktdach, Waage, Brotauslage",
+      "variants": "voll, knapp und leer, Morgenschatten",
+      "sound": "Verkaufsruf, Wagen"
+    },
+    {
+      "code": "T",
+      "package": "P38.T",
+      "inspect": [
+        "trade",
+        "storage",
+        "wood"
+      ],
+      "needed": "Kran, Steg, Fassstiege, Packtor",
+      "variants": "Last und Leerlauf, Flutmarke, Riegel",
+      "sound": "Kette, Wasser, Fass"
+    },
+    {
+      "code": "H",
+      "package": "P38.H",
+      "inspect": [
+        "forge",
+        "tools",
+        "raw"
+      ],
+      "needed": "Rad, Wehr, Schmiedehof, Kohleluke",
+      "variants": "Stillstand und Arbeit, Rußgrad",
+      "sound": "Hammer, Mühlrad"
+    },
+    {
+      "code": "B",
+      "package": "P38.B",
+      "inspect": [
+        "room",
+        "windows",
+        "decor"
+      ],
+      "needed": "Mietstiege, Krankenbett, Kirchenschiff",
+      "variants": "Vorhang, Innenlicht und dunkle Etage",
+      "sound": "Glocke, knarrende Stufe"
+    },
+    {
+      "code": "R",
+      "package": "P38.R",
+      "inspect": [
+        "facade",
+        "roof",
+        "clothes"
+      ],
+      "needed": "Galerie, Gartenpforte, Siegelkästchen",
+      "variants": "Balkongitter, Fest- und Dienstkleid",
+      "sound": "Kies, feines Metall"
+    },
+    {
+      "code": "A",
+      "package": "P38.A",
+      "inspect": [
+        "uniform",
+        "doors",
+        "status"
+      ],
+      "needed": "Ratshalle, Haftgang, Verwahrfach",
+      "variants": "Fallzeichen, Riegel und beide Türseiten",
+      "sound": "Schlüssel, Papier"
+    },
+    {
+      "code": "C",
+      "package": "P38.C",
+      "inspect": [
+        "wall",
+        "landmark",
+        "light"
+      ],
+      "needed": "Torhaus, Palas, Marstall, Küche, Kapelle, Schatzhof",
+      "variants": "Kronfarben, Wache und Dienst, Fackelstufen",
+      "sound": "Torwinde, Hall und Geschirr"
+    }
+  ]
 }

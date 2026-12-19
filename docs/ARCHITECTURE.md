@@ -12,11 +12,14 @@ game/save_store.gd schreibt pro Platz zwei Generationen mit gemeinsamer fortlauf
 
 Format 3 speichert zusätzlich Türzustände, die drei Rathausposten samt Wegen, Suche, individuellen Zeugeneinträgen und dem letzten bekannten Vorfall. Beim Laden älterer Formate ergänzt F5 die neuen Türen und Posten passend zur Spielzeit. Das Laden allein schreibt keine Datei. Die isolierten F6-Studien behalten ihren bisherigen Umfang.
 
-## Ausbau
+## Zielarchitektur K04
 
-**K04-Architekturentscheidung.** [`data/k04/city.json`](../data/k04/city.json) ist bis zur späteren Godot-Resource-Übernahme die verbindliche statische Stadtplanung: 192 Gebäude, 228 Personen, Tagespläne und Szenarien. `tools/k04_plan.py` validiert nur Planung, nie Gameplay. Das Ziel trennt fein simulierte aktive Sektoren, grobe entfernte Ereignisse und Darstellung; Details, Migration v5 und Laufzeitgrenzen sind in [K04](K04.md) und [K04-Roadmap](K04-Roadmap.md) festgelegt.
+[Seed](../data/k04/seed.json) und tools/k04_* erzeugen den [Planstand](../data/k04/city.json). Die laufende Szene importiert ihn noch nicht. Erst nach Freigabe typisierte Definitionen mit geprüften ID-Verweisen erzeugen. Das [Migrationskonzept](K04-Technik.md) beschreibt Altleser, beidseitige Türen und Raumbrücke.
 
-[Die technische Bestandsprüfung K03.8](K03-Technik.md) legt für den ersten Ausbau die Reihenfolge fest. Zuerst reale Tageswege, übertragbare Dinge und getrenntes Wissen der Beobachter verbinden. Die Systemnamen unten beschreiben Zuständigkeiten im Zielbild. Ein eigener Dienst je Name ist nicht erforderlich.
+- Welt-ID und Definition trennen, Personen und Dinge im Zustand nur einmal besitzen. Nah- und Fernwechsel übergeben Kantenfortschritt und Termine zum gleichen Zeitpunkt.
+- 64-m-Ausschnitte und Ebenen getrennt adressieren. Stadtgraph, Portale und lokale Kollision in Reihenfolge prüfen. Ein gesperrtes Tor ändert nur betroffene Wege.
+- Simulation entscheidet über Ankunft, Rechte, Handlung, Wahrnehmung und Meldung. Die Kamera liest das Ergebnis. Speichern erhält Warteschlangen, lokale Kenntnis und einmalige Buchungs- und Fallnummern.
+- P20 sichert die ältere F5/F6-Linie. P21/P23 messen Vollfläche und Last vor den detaillierten Übernahmen. [K03-Technik](K03-Technik.md) bleibt Bestandsbeleg.
 
 Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Szenen für Präsentation und Eingabe, Simulation ohne UI, Custom Resources für statische Definitionen. Veränderlicher Zustand getrennt nach stabilen IDs. Keine pauschalen Autoloads.
 - TimeSystem liefert geordnete Ereignisse auch bei Zeitsprüngen. ScheduleSystem wählt Ziele aus Regeln und Prioritäten. TileMapLayer, AStarGrid2D, Eingangsanker und getrennte Innenräume.
@@ -24,7 +27,7 @@ Godot 4.8, Windows, statisch typisiertes GDScript. Offline und lokalisierbar. Sz
 - JobSystem und SkillSystem vergeben Erfahrung, NeedsSystem steuert Verbrauch und Erholung. PropertySystem prüft Miete, Zutritt und Möbelplätze. CrimeSystem erzeugt Beobachtungen. JusticeSystem verarbeitet belastbare Berichte. RelationshipSystem hält persönliche Werte unabhängig vom Stadtruf.
 - SaveSystem mit Versionsnummer, Migrationen, temporärer Datei und Sicherung. Zustand einschließlich Uhr, geplanter Ereignisse und Zufallszustand speichern. Tests über deterministische Schritte, Integrationsfälle, Langzeitläufe und Save-Roundtrip.
 
-## K01 · Anforderungen an die P-Phasen
+## K01 · Weiter gültige Schnittstellen der Altprobe
 
 Die beiden [Gebäudeproben](K01.md) setzen dieselben Schnittstellen voraus. [P00](P00.md) führt für die statischen Daten typisierte Godot-Ressourcen unter lowborn/rules/ ein. Site hält Room, Passage, Station und Grant in einer Textressource je Standort zusammen. Der Validator arbeitet ohne Szene und schreibt keine Zustände. Die folgenden veränderlichen Daten sind weiterhin geplant.
 

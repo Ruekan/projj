@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aschenfurt · LOWBORN | K04</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192935;color:#f5ebd6;font:15px/1.45 system-ui}
+main{display:grid;grid-template-columns:1fr 320px;height:100dvh}aside{padding:20px;overflow:auto;background:#243949}
+section{display:flex;flex-direction:column;min-width:0}header{padding:10px 15px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;background:#f8eed8;color:#213744;border:0;border-radius:4px;padding:5px 10px;cursor:pointer}
+input[type=search]{width:100%;margin-bottom:8px}label{font-size:13px}h1,h2{font:26px Georgia;margin:6px 0 15px}
+h2{font-size:21px;color:#ffdb91}#view{flex:1;min-height:0}svg{width:100%;height:100%;touch-action:none;user-select:none;display:block}
+#haeuser g{cursor:pointer}#haeuser g:hover .dach,.chosen .dach{stroke:#162530;stroke-width:2;fill:#ffd152}
+#namen,#zugang,#orte,#hoehe,#sicherheit{pointer-events:none}
+#info button{display:block;text-align:left;width:100%;margin:4px 0;font-size:14px}
+p{margin:10px 0}summary{cursor:pointer;color:#f5cd83}small{color:#e8c484}hr{border:0;border-top:1px solid #536775}
+@media(max-width:850px){main{display:block}section{height:74dvh}aside{min-height:26dvh}}
+</style>
+<main><section><header id="bar"><button id="all">Gesamt</button><button id="plus">+</button><button id="minus">−</button><button id="home">Start</button><button id="keep">Burg</button></header>
+<div id="view">@@MAP@@</div></section>
+<aside><small>LOWBORN   /   K04</small><h1>Stadtbuch</h1>
+<input type="search" id="search" placeholder="Haus, Nummer oder Person" aria-label="Suche">
+<div id="info">Wähle ein Dach oder suche nach einem Namen. Mit dem Mausrad zoomen, mit gedrückter Taste verschieben.<p>Die Wachebene zeigt Streifen und den Blick am Ausgangspunkt vor Verdeckung. Gelbe Punkte markieren besondere Zugänge.</p><p>Die Pläne beschreiben Sollzeiten. Öffne eine Person für ihren Tagesweg.</p></div></aside></main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), map=$('atlas'), info=$('info'), initial=map.getAttribute('viewBox')
+const people=new Map(data.people.map(p=>[p.id,p])), houses=new Map(data.buildings.map(b=>[b.id,b]))
+const layers={viertel:'Viertel',parzellen:'Parzellen',wege:'Wege',haeuser:'Häuser',sicherheit:'Wachen',zugang:'Zugänge',hoehe:'Höhen',namen:'Namen',orte:'Ziffern'}
+for(const [id,title] of Object.entries(layers)){
+ let label=document.createElement('label'), box=document.createElement('input')
+ box.type='checkbox';box.checked=true;label.append(box,title);$('bar').append(label)
+ box.onchange=()=>{for(const n of id==='haeuser'?[id,'orte','zugang']:[id])$(n).style.display=box.checked?'':'none'}
+}
+function frame(x,y,w,h){map.setAttribute('viewBox',[x,y,w,h].join(' '))}
+function zoom(f,p){
+ const {x,y,width:w,height:h}=map.viewBox.baseVal
+ if(w*f<35||w*f>1100)return
+ let {x:a,y:b}=p||{x:x+w/2,y:y+h/2}
+ frame(a+(x-a)*f,b+(y-b)*f,w*f,h*f)
+}
+$('plus').onclick=()=>zoom(.7);$('minus').onclick=()=>zoom(1.43)
+$('all').onclick=()=>{ $('spur')?.remove();map.setAttribute('viewBox',initial) }
+$('home').onclick=()=>show('B-001',true);$('keep').onclick=()=>{ $('spur')?.remove();frame(321,-24,280,210) }
+const local=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())
+map.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.85:1.18,local(e))}
+let drag
+map.onpointerdown=e=>{drag={p:local(e),el:e.target.closest('[data-zone]'),x:e.clientX,y:e.clientY};map.setPointerCapture(e.pointerId)}
+map.onpointermove=e=>{if(!drag)return;let p=local(e),v=map.viewBox.baseVal;frame(v.x+drag.p.x-p.x,v.y+drag.p.y-p.y,v.width,v.height)}
+map.onpointercancel=()=>drag=null
+map.onpointerup=e=>{if(drag?.el&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)show(drag.el.id);drag=null}
+function add(parent,tag,s){let el=document.createElement(tag);el.textContent=s;parent.append(el);return el}
+function pick(id){
+ if(id==='npc.player'){add(info,'p','Dein Bett · 18 Jahre · 0 Kupfer');return}
+ let p=people.get(id),b=houses.get(id)
+ add(info,'button',p?p.name+' · '+p.role:b.id+' · '+b.use).onclick=()=>p?person(p):show(id,true)
+}
+function show(id,focus){
+ $('spur')?.remove()
+ document.querySelector('.chosen')?.classList.remove('chosen');$(id).classList.add('chosen')
+ let b=houses.get(id),[x,y]=b.position_m
+ if(focus)frame(x-72,y-52,144,104)
+ info.replaceChildren();add(info,'small',id+' / '+data.districts.find(d=>d.id===b.district).name)
+ add(info,'h2',b.use);add(info,'p',b.access+' · '+b.floors+' Geschosse'+(b.cellar?' + Keller':''))
+ add(info,'p',b.entrances.map(e=>e.kind).join(' · '));add(info,'p',b.beds+' Betten · '+b.capacity+' Plätze')
+ add(info,'small','WOHNEN ODER ARBEITEN HIER');b.users.forEach(pick)
+}
+const time=t=>[Math.floor((t+1440)%1440/60),(t+1440)%60].map(n=>String(n).padStart(2,'0')).join(':')
+const segments=new Map(data.edges.map(e=>[[e.a,e.b].sort().join('/'),e]))
+function draw(route){
+ $('spur')?.remove()
+ const pts=[data.nodes[route[0]]]
+ for(let i=1;i<route.length;i++){
+  const a=route[i-1],b=route[i],e=segments.get([a,b].sort().join('/'))
+  pts.push(...(e.a===a?e.via:e.via.slice().reverse()),data.nodes[b])
+ }
+ const ns=map.namespaceURI,g=document.createElementNS(ns,'g')
+ g.id='spur';g.style.pointerEvents='none'
+ for(let [stroke,width] of [['#fff4d9',4],['#125492',2]]){
+  let line=document.createElementNS(ns,'polyline');line.setAttribute('points',pts.join(' '))
+  line.setAttribute('stroke',stroke);line.setAttribute('stroke-width',width);line.setAttribute('fill','none')
+  g.append(line)
+ }
+ for(let [p,color] of [[pts[0],'#125492'],[pts.at(-1),'#fbb433']]){
+  let mark=document.createElementNS(ns,'circle')
+  for(let [k,v] of Object.entries({cx:p[0],cy:p[1],r:3,stroke:'#122738',fill:color}))mark.setAttribute(k,v)
+  g.append(mark)
+ }
+ map.append(g)
+ const [x,y]=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))-38)
+ frame(x,y,Math.max(...pts.map(p=>p[0]))-x+38,Math.max(...pts.map(p=>p[1]))-y+38)
+}
+function person(p){
+ $('spur')?.remove()
+ info.replaceChildren();add(info,'h2',p.name);add(info,'p',p.role+' · '+p.means_cu+' Kupfer · Ruhetag '+p.rest)
+ for(let [s,k] of [['Wohnung','home'],['Arbeit','work']]){add(info,'small',s);pick(p[k])}
+ for(let [s,id] of p.relations){add(info,'small',s);pick(id)}
+ add(info,'p','Weg anklicken, um ihn auf der Karte zu sehen. Blau ist der Start, Gold das Ziel.')
+ for(const [key,intervals] of Object.entries(p.plans)){
+ let d=add(info,'details','');d.open=key!=='frei'
+ const duty=data.shifts.find(s=>s.person===p.id&&s.post===key),post=data.posts.find(w=>w.id===key)
+ const alt=Object.keys(p.exceptions||{}).filter(day=>p.exceptions[day]===key)
+ add(d,'summary',key+(duty?' · '+post.name+' · Tag '+duty.days.join(', '):alt.length?' · Tag '+alt.join(', '):''))
+ if(post&&post.route.length>1)add(d,'button','Runde '+post.route.join(' → ')).onclick=()=>draw(post.route)
+ for(const [a,b,n,v,route] of intervals){
+  let row=add(d,route?'button':'p',time(a)+'–'+time(b)+' '+v+' · '+(route?route.join(' → '):houses.get(n)?.use||n))
+  if(route)row.onclick=()=>draw(route)
+ }
+ }
+}
+$('search').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase();info.replaceChildren()
+ const matches=[...houses.values(),...people.values()].filter(o=>[o.id,o.name,o.use,o.role].join(' ').toLowerCase().includes(q))
+ add(info,'small',matches.length+' Treffer');matches.forEach(o=>pick(o.id))
+}
+if(location.hash==='#burg')$('keep').click()
+if(location.hash==='#start')$('home').click()
+</script></html>

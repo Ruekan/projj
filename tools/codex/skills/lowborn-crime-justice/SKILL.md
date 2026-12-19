@@ -5,7 +5,7 @@ description: Für Eigentumsverletzung, Zeugenaussagen, Meldungen, Fahndung, Besc
 
 # LOWBORN · Eigentum und Recht
 
-Für den K04-Siegelring und das Scheitern gilt: Planungsdaten belegen nur Zuständigkeiten; Fallabschluss, Einzug und Haft werden erst P35 getestet.
+**K04.** Für S02 und S04 in docs/K04-Spiel.md Gegenstandsweg und Täterbeweis separat führen. Empfang des Berichts je Empfänger datieren. Bei zwei Zeugen, Laden und später Quittung dieselbe Fall-ID, genau eine Sanktion und einen erreichbaren Heimweg verlangen.
 
 1. Bestimme aus docs/K03.md die betroffene Handlung, das Recht zum Tatzeitpunkt und das konkrete Gut. Verfolge Besitzer, Eigentümer, Verwahrung, Herkunft und Menge vor und nach der Handlung. Prüfe eine rechtmäßige Vergleichshandlung.
 2. Erstelle eine Zeile je Vorfall, Zeuge und Empfänger mit Zeitpunkt, tatsächlich bekannter Handlung, Personenbezug, Übermittlungsweg und Bearbeitungsstand. Unterscheide Fehlbestand, unbekannte Person, lokale Suche und bestätigte Meldung. Zwei unverbundene Beobachtungen dürfen keine Identifikation erzeugen.

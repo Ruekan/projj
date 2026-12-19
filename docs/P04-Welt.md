@@ -1,6 +1,6 @@
 # P04.1 bis P04.3 · Eine gemeinsame Außenkarte
 
-> **K04-Status:** Die 229 × 181-m-Außenkarte bleibt die historische Laufprobe. Aschenfurts Zielausdehnung, Burg und Datenschema stehen in [K04](K04.md); kein K04-Gameplay hat diesen Stand geändert.
+> **Einordnung für K04.** Die 229 × 181 m mit Umland bleiben historische Vergleichsstrecke. P04.4 geht in P20 und P21b der [Roadmap](K04-Roadmap.md) auf.
 
 ## P04.1 · Entscheidungen vor dem Umbau
 

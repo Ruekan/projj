@@ -5,7 +5,7 @@ description: Für Architektur, GDScript, Szenen, Ressourcen, Speicherstände, Pe
 
 # LOWBORN · godot
 
-Bei Großstadtarbeit zuerst `python tools/k04_plan.py --check` und docs/K04.md lesen. 192/228 sind Zielplanungsdaten; erst P20 übernimmt sie in Godot-Ressourcen und Save v5.
+**K04.** Vor dem Import docs/K04-Technik.md lesen. F5 und F6 isoliert prüfen, Referenzroute mit Gerät erfassen, Tor oben und unten laden. Bei 1×, 12× und Sprung gleiche Zustandsfolge über die Sektorgrenze verlangen. Kein Spielumbau allein aus Planungsdaten.
 
 1. Prüfe docs/ARCHITECTURE.md und den betroffenen Datenfluss. Trenne statische Ressourcen mit stabilen IDs, veränderliche Simulation und Darstellung. Weise jede Mutation einem Verantwortlichen zu. Bevorzuge bestehende Komponenten und lokale Szenen vor neuen Autoloads.
 2. Typisiere GDScript statisch. Prüfe fragliche APIs anhand der installierten 4.8 oder versionspassender Godot-Doku. Bei Speicherformatänderungen Migration und Roundtrip testen. Miss Performance vor Optimierung.

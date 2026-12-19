@@ -1,6 +1,6 @@
 # K03.8 · Häuser und technische Umsetzung
 
-> **K04-Übernahme:** Diese technische Prüfung bleibt für T01–T16 und die P04.3-Regression gültig. Zielgröße, Sektormodell und Migrationsreihenfolge sind ab jetzt in [K04](K04.md) maßgeblich.
+> **Einordnung für K04.** Historische Pfade und fünf Proben erhalten. Ortsbrücke, Speichergrenzen und Umsetzung folgen [K04-Technik](K04-Technik.md). B-051 und B-052 liegen am selben Hof.
 
 [Spielentwurf](K03.md) · [Prüfplan](K03-Pruefung.md) · [Reihenfolge](ROADMAP.md)
 

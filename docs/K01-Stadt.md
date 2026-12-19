@@ -1,5 +1,7 @@
 # K01 · Die 25 Häuser
 
+> **Einordnung für K04.** Nummern 01–25 sind Alt-IDs. [Ortsbrücke und neue Nutzung](K04-Technik.md). Die neue Figur lebt in B-001.
+
 [Zur Konzeptphase](K01.md) · Entwurfsstand vom 18.12.2026 · [Spielbarer Stand und Abweichungen in P04](P04.md)
 
 Die Nummern entsprechen den letzten beiden Stellen der Katalog-ID `buildings_NN`. Die Namen dienen der Orientierung. Ein Haus braucht so viel Platz, wie sein Alltag und seine Entscheidungen verlangen. Der Schmied hat gute Gründe, Kunden, Lieferungen und Familie zu trennen. Wer in einer Kate lebt, teilt sich womöglich sogar den Schlafraum.

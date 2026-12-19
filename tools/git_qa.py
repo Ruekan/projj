@@ -107,7 +107,9 @@ RULE_PATHS = ('lowborn/rules/', 'lowborn/tests/p00.gd')
 def areas(names):
     result = {'quick'}
     for path in names:
-        if path.startswith(("data/k04/", "docs/K04", "assets/k04_plan", "tools/k04_plan")):
+        if path.startswith(("data/k04/", "docs/K04", "assets/k04_plan", "tools/k04", "tools/codex/",
+                            "docs/ROADMAP", "docs/DESIGN", "docs/QUALITY", "docs/ARCHITECTURE",
+                            "docs/ART_DIRECTION", "docs/K0", "docs/P04", "AGENTS.md")):
             result.add("planning")
         if path.startswith(RULE_PATHS):
             result.add('rules')
@@ -175,7 +177,7 @@ def pre_push(lines):
         if not int(sha,16):
             raise ValueError("Löschen von Remote-Refs ist nicht Teil dieses Ablaufs")
         if not int(old,16):
-            checks = {"quick","assets","rules","godot","visual","mcp","selftest"}
+            checks = {"quick","assets","rules","godot","visual","mcp","selftest","planning"}
             revisions = [sha]
         else:
             git("merge-base","--is-ancestor",old,sha)
@@ -193,6 +195,8 @@ if __name__=="__main__":
         if sys.argv[1:] == ["pre-commit"]:
             checks = {"quick"}
             staged = paths(git("diff","--cached","--name-only","--no-renames","-z"))
+            if any(path.startswith(("data/k04/","docs/K04")) for path in staged):
+                checks.add("planning")
             if any(path.startswith(RULE_PATHS) for path in staged):
                 checks.add("rules")
             snapshot(git("write-tree").decode().strip(),checks)

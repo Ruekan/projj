@@ -5,7 +5,7 @@ description: Für reproduzierbare Godot-Laufzeit-, Interaktions- und visuelle Re
 
 # LOWBORN · playtesting
 
-K04 trennt Planungsprüfung von Laufzeitprobe: vor P21/P23 nur Datenfehler melden, erst produktive P-Pakete dürfen T01–T16 als Spieltest ausführen.
+**K04.** Route und Anker aus docs/K04-Register.md nennen. Erst freier Lauf ohne Lösungsweg, danach der Gegenlauf in docs/K04-Spiel.md. Bericht trennt geplante Wege, selbst beobachtete Bilder und persönliche Abnahme. P37 und M40 brauchen getrennte Protokolle.
 
 1. Beschreibe Startszene, isolierten Zustand, Seed, FPS, Eingaben, Zeitpunkte und erwartete Messwerte. Trenne objektive Fehler von Geschmack.
 2. Nutze python tools/validate.py --visual für Bildfolgen und --mcp für den isolierten Verbindungstest. Interaktionen über echte Eingaben mit Vorher-/Nachher-Zustand, Konsole und gezielten Screenshots prüfen. Ein Standbild beweist weder Kollision noch Transaktion.

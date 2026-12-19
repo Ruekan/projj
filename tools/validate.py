@@ -23,7 +23,7 @@ NAMES = ("quick","planning","assets","rules","godot","visual","mcp","selftest")
 
 
 SKILLS = ("game-design","godot","pixelart","playtesting","qa","economy",
-          "crime-stealth","npc-perception","crime-justice")
+          "crime-stealth","npc-perception","crime-justice","city-planning")
 
 
 def check_skills(folder):
@@ -54,9 +54,7 @@ def structure():
 
 def planning():
     import k04_plan
-    city = k04_plan.build(k04_plan.load())
-    errors = k04_plan.validate(city)
-    require(not errors, "K04 " + ", ".join(errors[:4]))
+    city = k04_plan.check()
     require((ROOT / "docs/K04.md").is_file() and (ROOT / "docs/K04-Stadtplan.html").is_file(), "K04 Einstieg/Karte")
     print(f"K04 Planung: {len(city['buildings'])} Gebäude, {len(city['people'])} Personen, Fehler 0")
 

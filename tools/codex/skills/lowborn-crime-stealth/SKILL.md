@@ -5,7 +5,7 @@ description: Für spielbare Einbrüche, Schlossproben, Taschendiebstahl, Beuteau
 
 # LOWBORN · Einbruch und Heimlichkeit
 
-S01/S03 in docs/K04.md ergänzen K03; bis P30/P31 sind sie Papierfälle und dürfen nicht als vorhandene Interaktion ausgegeben werden.
+**K04.** S01 und S03 aus docs/K04-Spiel.md vor und nach dem letzten Bestätigungsschritt trennen. Beobachtbarkeit, Abbruch, Last, Schlüsselgruppe und einen freien Innenausgang prüfen. Kontrollgang mit abwesendem Bewohner und nach Laden wiederholen.
 
 1. Lies in docs/K03.md die betroffene Entscheidung und das Ziel der aktuellen Phase aus docs/ROADMAP.md. Gleiche die Orts- und Türkennungen mit dem aktuellen Spiel ab. Beschreibe, was ein mittelloser Spieler am Ort erkennen kann, bevor er sich festlegt.
 2. Vergleiche mindestens zwei spielbare Wege zu demselben Ziel. Ändere einen Faktor wie Tageszeit, Last oder verfügbaren Schlüssel. Benenne pro Weg Gewinn, Zeit, Geräusch, mögliche Zeugen und einen Rückweg. Ein abgebrochener Versuch muss eine sinnvolle weitere Entscheidung erlauben.

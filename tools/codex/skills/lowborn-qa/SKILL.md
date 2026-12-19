@@ -5,7 +5,7 @@ description: Für LOWBORN-Fehlerdiagnose, gezielte Reviews, Regressionstests, Te
 
 # LOWBORN · qa
 
-Für K04 zuerst `tools/k04_plan.py --check`; ein bestandener Plan ist weder Sicht-, Kollisions-, Speicher- noch Wahrnehmungsnachweis.
+**K04.** Für K04 zuerst python tools/validate.py --planning --selftest. Nach Änderungen an Geometrie, Wegen oder Zeiten die drei Kartenansichten und das betroffene Kontaktfenster aus docs/K04-Register.md gegenprüfen. Bei Drift Ursache am Seed oder Generator korrigieren.
 
 1. Bestimme das verletzte Kriterium. Reproduziere den Fehler mit kleinstem Eingabesatz und protokolliere Ist und Soll. Verfolge die Ursache bis zur verantwortlichen Schnittstelle.
 2. Wo sinnvoll zuerst einen scheiternden Regressionstest ergänzen. Behebe die Ursache, wiederhole den Test und prüfe abhängige Systeme über python tools/validate.py --changed oder explizite Bereiche gemäß docs/QUALITY.md.

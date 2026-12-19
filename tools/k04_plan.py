@@ -1,94 +1,162 @@
-"""Generate and validate reproducible K04 city planning data; never touches game data."""
-from __future__ import annotations
-import argparse, json, sys
+"""K04 · Stadtbuch erzeugen oder ausschließlich gegen den abgelegten Stand prüfen."""
+from k04_checks import validate
+from k04_register import register
 from pathlib import Path
+import argparse
+import json
+from k04_space import bid, roads
+from k04_life import calendar, populate
+from k04_map import svg
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC, OUT = ROOT / "data/k04/seed.json", ROOT / "data/k04/city.json"
-FIRST = ("Ada Alwin Berta Conrad Dora Eberhard Frieda Gebhard Hedda Ivo Jutta Konrad Lene"
-         " Marga Norbert Oda Pera Quirin Rike Sif Theda Ulrich Vera Waldemar Ysolde").split()
-LAST = ("Acker Berg Dorn Eber Falk Gans Hain Ilg Joch Kern Linde Mauer Noll Ort Pforte Quell"
-        " Rabe Stein Tann Ufer Voss Wacht Zorn").split()
+SRC, OUT = ROOT/"data/k04/seed.json", ROOT/"data/k04/city.json"
+
+
+def unique(pairs):
+    result={}
+    for key,v in pairs:
+        if key in result:
+            raise ValueError(f"Doppeltes Feld {key}")
+        result[key]=v
+    return result
+
 
 def load():
-    return json.loads(SRC.read_text(encoding="utf8"))
+    return json.loads(SRC.read_text("utf8"),object_pairs_hook=unique)
 
-def buildings(seed):
-    result=[]; n=1
-    for did, name, box, purpose in seed["districts"]:
-        count={"arm":28,"markt":22,"handel":27,"handwerk":30,"burger":30,"reich":20,"amt":14,"burg":21}[did]
-        for index in range(count):
-            bid=f"B-{n:03d}"; n+=1
-            floors=1 if did=="arm" else 3 if did in ("burg","amt") else 2
-            use = {"arm":"Wohnung/Herberge","markt":"Laden/Wohnung","handel":"Packhof/Lager","handwerk":"Werkstatt/Wohnung","burger":"Wohnung/Hof","reich":"Stadthaus/Hof","amt":"Amt/Wache","burg":"Hof/Burg"}[did]
-            deep = bid in {"B-001","B-018","B-019","B-050","B-051","B-052","B-054","B-074","B-142","B-143","B-144","B-145","B-148","B-161","B-166"}
-            x=box[0]+12+((index*23)%(box[2]-24)); y=box[1]+38+((index*31)%(box[3]-52))
-            result.append({"id":bid,"district":did,"position_m":[x,y],"use":use,"floors":floors,"access":["street","yard"],"interior":"deep" if deep else "standard","users":[]})
-    return result
-
-def schedule(role, home, work):
-    if role=="wache": return [[0,360,home,"sleep"],[360,840,work,"watch"],[840,960,"market.well","meal"],[960,1440,home,"rest"]]
-    if role=="dienst": return [[0,330,home,"sleep"],[330,900,work,"service"],[900,1020,"market.well","meal"],[1020,1440,home,"rest"]]
-    return [[0,390,home,"sleep"],[390,480,"market.well","meal"],[480,1020,work,"work"],[1020,1140,"tavern.common","social"],[1140,1440,home,"rest"]]
-
-def people(seed, bs):
-    by_d={};
-    for b in bs: by_d.setdefault(b["district"],[]).append(b["id"])
-    result=[]
-    for row in seed["special_people"]:
-        pid,name,role,district,home,work,task,tag,note=row
-        result.append({"id":pid,"name":name,"role":role,"means":"low" if role in ("arbeiter","dienst") else "middle","home":home,"bed":home+".bed", "work":work,"relations":["house."+home,"work."+work],"task":task,"tag":tag,"note":note,"schedule":schedule(role,home,work)})
-    i=0
-    for role,label,district,count,home_use,work_d,task in seed["roles"]:
-        needed=count-sum(1 for p in result if p["role"]==role)
-        for _ in range(needed):
-            i+=1; home=by_d[district][i%len(by_d[district])]; work=by_d[work_d][(i*3)%len(by_d[work_d])]
-            name=FIRST[i%len(FIRST)]+" "+LAST[(i*7)%len(LAST)]
-            result.append({"id":f"npc.{role}.{i:03d}","name":name,"role":role,"means":"low" if role in ("arbeiter","dienst") else "middle","home":home,"bed":home+".bed","work":work,"relations":[f"house.{home}"],"task":task,"tag":"resident","note":"deterministisch aus Berufsprofil und Individual-ID","schedule":schedule(role,home,work)})
-    return result
 
 def build(seed):
-    bs=buildings(seed); ps=people(seed,bs)
-    for p in ps:
-        next(b for b in bs if b["id"]==p["home"])["users"].append(p["id"])
-    return {"schema":1,"city":seed["city"],"districts":[{"id":a,"name":b,"bounds_m":c,"purpose":d} for a,b,c,d in seed["districts"]],"anchors":seed["anchors"],"buildings":bs,"people":ps,"scenarios":[{"id":a,"people":b,"buildings":c,"purpose":d} for a,b,c,d in seed["scenarios"]],"guard_posts":[["gate.west",0,720],["gate.east",0,720],["castle.outer_gate",0,1440],["market.scale",360,1320],["watch.house",720,1440]]}
+    roads(seed)
+    populate(seed)
+    calendar(seed)
+    seed["scenarios"]=[
+        dict(id=key,people=["npc."+n for n in names.split()],buildings=[bid(i) for i in places])
+        for key,names,places in [
+            ("S01.window","player grocer.lenz courier.rika",[51,52]),
+            ("S02.ring","player mayor.hedwig herald.diet goldsmith.oswin buyer.otto fence.mira",[138,158,74,71,19]),
+            ("S03.key","player grocer.lenz host.grete tap.tilo",[51,52,54]),
+            ("S04.failure","player jailer.tomas guard.mara sister.luz",[1,2,163,161]),
+            ("S05.light","player clerk.elin guard.veit",[108,30]),
+            ("S06.city","porter.annet miller.urs cook.sana king.alrik guard.jost page.ivo steward.uta dienst.116",[64,229,184,185,173])]]
+    return seed
 
-def validate(city):
-    errors=[]
-    def unique(items,key,label):
-        vals=[x[key] if isinstance(x,dict) else x[0] for x in items]
-        if len(vals)!=len(set(vals)): errors.append("DOPPELTE_"+label)
-    unique(city["buildings"],"id","GEBAEUDE"); unique(city["people"],"id","PERSONEN")
-    b={x["id"] for x in city["buildings"]}; p={x["id"] for x in city["people"]}; a=set(city["anchors"])
-    if len(city["people"])!=city["city"]["simulated_population"]: errors.append("PERSONENZAHL")
-    for x in city["buildings"]:
-        if not x["district"] or not x["access"] or x["floors"]<1: errors.append("GEBAEUDE_UNVOLLSTAENDIG:"+x["id"])
-    for x in city["people"]:
-        if not all(x.get(k) for k in ("name","role","means","home","bed","work","relations","task","schedule")): errors.append("PERSON_UNVOLLSTAENDIG:"+x["id"])
-        if x["home"] not in b or x["work"] not in b: errors.append("ORT_FEHLT:"+x["id"])
-        last=0
-        for start,end,place,action in x["schedule"]:
-            if start!=last or end<=start or end>1440 or (place not in b and place not in a): errors.append("ZEITPLAN:"+x["id"]); break
-            last=end
-        if last!=1440: errors.append("TAG_UNVOLLSTAENDIG:"+x["id"])
-    for s in city["scenarios"]:
-        if not set(s["people"])<=p or not set(s["buildings"])<=b: errors.append("SZENARIO_REF:"+s["id"])
-    if not city["guard_posts"]: errors.append("WACHABDECKUNG")
-    return errors
 
-def svg(city):
-    colors={"arm":"#76584b","markt":"#b4936c","handel":"#506b87","handwerk":"#75422e","burger":"#93a096","reich":"#e4c398","amt":"#a33636","burg":"#394e69"}
-    out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800"><rect width="1000" height="800" fill="#e4d1a8"/><g stroke="#2f4051" stroke-width="10" fill="none"><rect x="25" y="25" width="950" height="750" rx="14"/></g><path d="M0 250 C220 220 520 260 1000 220" stroke="#506b87" stroke-width="28" fill="none"/><g font-family="serif" font-size="18" fill="#18232e">']
-    for d in city["districts"]:
-        x,y,w,h=d["bounds_m"]; out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{colors[d["id"]]}" fill-opacity=".72" stroke="#394e69" stroke-width="2"/><text x="{x+8}" y="{y+24}">{d["name"]}</text>')
-    out.append('<text x="42" y="70" font-size="30">ASCHENFURT · Planungsstand K04</text><text x="42" y="745">N ↑ · 1 Kästchen ≈ 10 m · Mauern, Tore, Wasser und Viertel sind Planungsdaten, keine Spielwelt.</text></g></svg>')
-    return ''.join(out)
+def products(c):
+    d={}
+    errors=validate(c,d)
+    if errors:
+        raise ValueError(errors[:8])
+    picture=svg(c)
+    rows={k:c[k] for k in ("districts","people","buildings","nodes","edges","shifts","posts")}
+    dump=lambda v:json.dumps(v,ensure_ascii=False,separators=(",",":"))
+    html=(ROOT/"tools/k04_atlas.html").read_text("utf8").replace("@@MAP@@",picture).replace(
+        "@@DATA@@",dump(rows).replace("<",r"\u003c"))
+    encoded="{\n"+",\n".join('  '+dump(k)+': '+("[\n    "+",\n    ".join(map(dump,v))+"\n  ]"
+                         if isinstance(v,list) else dump(v)) for k,v in c.items())+"\n}\n"
+    return {OUT:encoded,ROOT/"docs/K04-Register.md":register(c,d),
+            ROOT/"docs/K04-Stadtplan.svg":picture,ROOT/"docs/K04-Stadtplan.html":html}
+
+
+def audit_matrix(road):
+    import re
+    rows=[[col.strip() for col in line.split("|")[1:-1]] for line in road.splitlines() if line.startswith("|")]
+    packages=[row[0].split()[0] for row in rows if len(row)==5 and re.match(r"[PM]\d",row[0])]
+    expected=set("""P20 P21a P21b P22a P22b P23a P23b P24a P24b P25 P26 P27 P28 P29a P29b
+        P30a P30b P31a P31b P32 P33 P34a P34b P35 P36 P37 P39a P39b P39c P39d P39e M40""".split())
+    expected.update("P38."+k for k in "PMTHBARC")
+    if set(packages)!=expected or len(packages)!=len(expected):
+        raise ValueError("Paketfolge unvollständig")
+    req=[row for row in rows if len(row)==4 and re.match("V[0-9]",row[0])]
+    old=[row for row in rows if len(row)==3 and row[0].startswith(("P0","P1","Jede Format"))]
+    if [r[0].split()[0] for r in req]!=[f"V{i:02}" for i in range(1,26)]:
+        raise ValueError("Anforderungsfolge")
+    if [r[0] for r in old]!=["P04.4"]+[f"P{i:02}" for i in range(5,18)]+["Jede Formatänderung"]:
+        raise ValueError("Altauftrag fehlt")
+    if {t for r in old for t in re.findall(r"T\d+",r[2])}!={f"T{i:02}" for i in range(1,17)}:
+        raise ValueError("Altprobe fehlt")
+    valid={f"{kind}{i:02}" for kind,n in [("S",6),("T",16),("R",17)] for i in range(1,n+1)}
+    for row in req+old:
+        if not all(row) or not set(row[1].split())<=expected or (len(row)==4 and not set(row[2].split())<=valid):
+            raise ValueError("Zuordnung "+row[0])
+    if {x for r in req for x in r[2].split()}!=valid:
+        raise ValueError("Prüfmatrix unvollständig")
+    for row in rows:
+        if len(row)==5 and row[0].split()[0] in expected:
+            if not all(row) or "A " not in row[3] or "M " not in row[3] or not re.match(r"\d+–\d+",row[4]):
+                raise ValueError("Paketvertrag "+row[0])
+
+
+def check():
+    import re
+    import hashlib
+    import xml.etree.ElementTree as ET
+    stored=json.loads(OUT.read_text("utf8"),object_pairs_hook=unique)
+    errors=validate(stored)
+    if errors:
+        raise ValueError(errors[:8])
+    docs=ROOT/"docs"
+    for path,body in products(build(load())).items():
+        if path.read_text("utf8")!=body:
+            raise ValueError("Erzeugnis veraltet "+path.name)
+    picture=ET.parse(docs/"K04-Stadtplan.svg")
+    zones={e.get("id"):e.get("data-zone") for e in picture.iter() if e.get("data-zone")}
+    if zones!={b["id"]:b["district"] for b in stored["buildings"]}:
+        raise ValueError("Kartenzuordnung")
+    preview=json.loads((SRC.parent/"preview.json").read_text("utf8"))
+    for name in ("K04-Burg.png","K04-Stadtplan.png","K04-Stadtplan.svg"):
+        f=docs/name
+        data=f.read_bytes() if name.endswith(".png") else f.read_text("utf8").encode()
+        if hashlib.sha256(data).hexdigest()!=preview[name]:
+            raise ValueError("Vorschau veraltet "+name)
+    doc=lambda name:(docs/(name+".md")).read_text("utf8")
+    road=doc("K04-Roadmap")
+    audit_matrix(road)
+    if f'Alle {len(zones)} Häuser und {len(stored["people"])} NPC' not in road:
+        raise ValueError("Mengen V07")
+    if sorted(re.findall(r"^### (S\d+\.\w+)",doc("K04-Spiel"),re.M))!=sorted(x["id"] for x in stored["scenarios"]):
+        raise ValueError("Papierszenarien")
+    assets=json.loads((ROOT/"assets/k04_plan.json").read_text("utf8"))
+    catalog=json.loads((ROOT/"assets/catalog.json").read_text("utf8"))
+    groups={g["id"] for g in catalog["groups"]}
+    rows=assets["districts"]
+    if sorted(x["code"] for x in rows)!=sorted(d["code"] for d in stored["districts"]):
+        raise ValueError("Grafikbedarf")
+    for row in rows:
+        if (row["package"]!="P38."+row["code"] or not all(row.values()) or
+                not set(row["inspect"])<=groups or "| "+row["package"]+" ·" not in road):
+            raise ValueError("Viertelbedarf "+row["code"])
+    for f in [*docs.glob("K*.md"),*docs.glob("P04*.md"),
+              *(docs/(n+".md") for n in ("ARCHITECTURE","STATE","ART_DIRECTION","QUALITY","ROADMAP","DESIGN"))]:
+        body=f.read_text("utf8")
+        for link in re.findall(r"\]\(([^ )]+)\)",body):
+            if ":" not in link and not (docs/link.split("#")[0]).exists():
+                raise ValueError(f"{f.name} verweist ins Leere {link}")
+        if f.name.startswith("K04") and re.search(r"192 (?:Baukörper|Gebäude)|228 (?:Personen|NPC)",body):
+            raise ValueError("Altes Mengenziel "+f.name)
+    for f in (ROOT/"tools/codex/skills").glob("lowborn-*/SKILL.md"):
+        body=f.read_text("utf8")
+        for path in re.findall(r"(?:docs|assets|data)/[\w/.-]+\.(?:md|json)",body):
+            if not (ROOT/path).is_file():
+                raise ValueError(f"{f.parent.name} verweist ins Leere {path}")
+        if "192/228" in body or "V01–V07" in body:
+            raise ValueError("Alte Planung "+f.parent.name)
+    return stored
+
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("--check",action="store_true"); parser.add_argument("--write",action="store_true"); args=parser.parse_args()
-    city=build(load()); errors=validate(city)
-    if args.write: OUT.write_text(json.dumps(city,ensure_ascii=False,indent=2)+"\n",encoding="utf8"); (ROOT/"docs/K04-Stadtplan.svg").write_text(svg(city),encoding="utf8")
-    print(f"K04 Planung: {len(city['buildings'])} Gebäude, {len(city['people'])} Personen, {len(city['scenarios'])} Fälle")
-    if errors: print("\n".join(errors)); return 1
-    print("K04 Fehler 0"); return 0
-if __name__=="__main__": sys.exit(main())
+    parser=argparse.ArgumentParser()
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--check",action="store_true")
+    group.add_argument("--write",action="store_true")
+    args=parser.parse_args()
+    if args.write:
+        c=build(load())
+        for path,body in products(c).items():
+            path.write_text(body,encoding="utf8",newline="\n")
+    else:
+        c=check()
+    print(c["city"])
+
+
+if __name__=="__main__":
+    main()
