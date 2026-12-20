@@ -1,4 +1,4 @@
-# LOWBORN · 19.12.2026
+# LOWBORN · 20.12.2026
 
 **[K04.1–15](K04.md) als Konzept abgenommen.** [Stadtbuch](K04-Stadtplan.html), [Ortsbuch](K04-Register.md), [Prüfprotokoll](K04-Pruefung.md) und [Roadmap bis M40](K04-Roadmap.md). [P20](P20.md) technisch und visuell geprüft. Altformate 1–4 und 258 Übergangsseiten bestanden. Sechs Nebenzugänge ohne sichere Übertragung. Drei Release-Rundgänge mit zwei Runden je Lauf, bis 974 ms Unterbrechung. Echter Kaltstart und persönliche F5/F6-Probe offen. P04.3 bleibt Spielstand. Freigabe endet mit P22b. Keine Folgephase oder Serie.
 
@@ -6,7 +6,9 @@
 
 **[P22a–b](P21-P22.md)** Acht Musterhäuser mit 43 Innenräumen und 118 Übergangsseiten. E für Übergänge, V für Riegel und K für den Prüfschlüssel. P/O speichern und laden nur die Raumprobe. R03 und Szenenprobe mit Prozessneustart bestanden. Persönliche Wegeprobe offen.
 
-**Markttag · Schrittgeräusche.** Erde, Stein und Holz mit −26 bis −28 dB und leichter Tonhöhenvariation. Hörweite der Wachen unverändert. Tonfolge in Godot angehört, Markttag mit 109 Prüfungen und Bildvergleich bestanden. Aschenfurt hat weiterhin keine Schrittwiedergabe.
+**Markttag · Schrittgeräusche.** Wiedergabe für Erde, Stein und Holz vorerst aus. Hörweite der Wachen unverändert. Godot-Tonprobe beim Gehen und Rennen stumm, Tür hörbar. 113 Markttag-Prüfungen und Bildvergleich bestanden.
+
+**Stadtbild · Rückmeldung aus der Spielprobe.** Die gewünschte Wirkung einer gewachsenen spätmittelalterlichen Stadt fehlt. Der F5-Markt wirkt zu glatt und aufgeräumt. In der F6-Probe liegen rund 6,2 m zwischen der Haustür B-001 und dem Rand der Gasse 05–06. Bei einer künftigen Gestaltungsprobe zuerst Straßenbreite, Hausabstände, Hofzugänge und sichtbare Nutzung im Aschenwinkel beurteilen. Keine Änderung am Stadtplan oder Freigabe weiterer Phasen.
 
 A00 validiert. A01 bis A03 technisch und visuell geprüft. Schieferlicht verbindet Architektur aus A mit Lichtstimmung aus C. A04 umgesetzt und geprüft. A05 technisch abgeschlossen. Persönliche Grafikabnahme offen.
 

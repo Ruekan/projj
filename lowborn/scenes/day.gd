@@ -4,8 +4,7 @@ const Quarter := preload("res://scenes/quarter.gd")
 const PanelView := preload("res://scenes/day_hud.gd")
 const Day := preload("res://game/day.gd")
 const Map := Day.Map
-const STEP_DB := -26.0
-const STEP_PITCH: Array[float] = [0.98, 0.95, 1.0, 0.97, 0.99, 0.94]
+const FOOTSTEPS: Array[int] = [10, 11, 12]
 var day := Day.new()
 var world := Quarter.new()
 var hud: PanelView
@@ -15,7 +14,6 @@ var selection := 0
 var pending := ""
 var channels: Array[AudioStreamPlayer] = []
 var channel := 0
-var _step_index := 0
 var sounds: Dictionary[int, AudioStream] = {}
 
 
@@ -57,18 +55,14 @@ func refresh() -> void:
 	if day.audio:
 		var id := day.audio
 		day.audio = 0
+		# Schritte bleiben für Wachen hörbar. Nur die Wiedergabe entfällt.
+		if id in FOOTSTEPS:
+			return
 		if not sounds.has(id):
 			sounds[id] = load("res://audio/audio_%02d.ogg" % id)
 		var player := channels[channel]
 		player.stream = sounds[id]
-		# Nur die Wiedergabe variiert. Die Wachen hören weiterhin jeden Schritt.
-		if id in [10, 11, 12]:
-			player.volume_db = STEP_DB - 2.0 * (_step_index % 2)
-			player.pitch_scale = STEP_PITCH[_step_index]
-			_step_index = (_step_index + 1) % STEP_PITCH.size()
-		else:
-			player.volume_db = -14.0 if id < 10 else -6.0
-			player.pitch_scale = 1.0
+		player.volume_db = -14.0 if id <= 12 else -6.0
 		player.play()
 		channel = (channel + 1) % channels.size()
 
