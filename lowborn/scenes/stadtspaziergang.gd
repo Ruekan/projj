@@ -34,9 +34,13 @@ func _init() -> void:
 	storage = CitySave.new("user://aschenfurt/spaziergang")
 
 
+func _overlay() -> TourHud:
+	return TourHud.new()
+
+
 func _ready() -> void:
 	hud.free()
-	hud = TourHud.new()
+	hud = _overlay()
 	zoom = 20
 	super._ready()
 	if not street:

@@ -19,6 +19,10 @@ var fire: ShaderMaterial
 var layout: Layout
 
 
+func _extras() -> int:
+	return LIMIT
+
+
 func setup(front: Layout,vents: PackedVector3Array) -> void:
 	layout = front
 	hearths = vents
@@ -34,7 +38,7 @@ func setup(front: Layout,vents: PackedVector3Array) -> void:
 		stack.material_override = fire
 		add_child(stack)
 		smoke.append(stack)
-	for i in range(LIMIT):
+	for i in range(_extras()):
 		var actor := Actor.new()
 		var look := Actor.Look.new([0,2,0,3,1,0,4][i%7])
 		if i%7!=6:

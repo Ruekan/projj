@@ -1,5 +1,6 @@
 extends RefCounted
 ## Unabhängig von Kamera und Sichtweite. Weltposition in Metern, Fußpunkt in Spieleinheiten.
+const SimClock := preload("res://game/sim_clock.gd")
 const Atlas := preload("res://rules/city_atlas.gd")
 const Interiors := preload("res://rules/city_interiors.gd")
 const RADIUS := 0.30
@@ -17,7 +18,8 @@ var closed: Dictionary[String,bool] = {}
 var loaded := false
 var minute := 480
 var fraction := 0.0
-var seconds_per_minute := 4
+var seconds_per_minute := SimClock.PACE
+var fast := false
 var facing := Vector2.DOWN
 var foot: Vector2:
 	get: return current()*Atlas.METRE
@@ -188,7 +190,7 @@ func _stride(step: Vector2) -> void:
 
 
 func advance(dt: float) -> void:
-	fraction += dt/seconds_per_minute
+	fraction += SimClock.minutes(dt,seconds_per_minute,fast)
 	var delta := floori(fraction)
 	minute += delta
 	fraction -= delta
@@ -260,8 +262,8 @@ func walk(direction: Vector2, dt: float, sneak := false, sprint := false) -> flo
 	if direction.is_zero_approx():
 		return 0
 	facing = direction.normalized()
-	var speed := 34.0 if sneak else (102.0 if sprint else 66.0)
-	var offset := facing*dt*speed*(0.68 if loaded else 1.0)/Atlas.METRE
+	var speed := SimClock.pace(sneak,sprint)
+	var offset := facing*dt*speed*(SimClock.LOAD_FACTOR if loaded else 1.0)/Atlas.METRE
 	var start := current()
 	var count := maxi(1,ceili(offset.length()/0.16))
 	var step := offset/count

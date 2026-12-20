@@ -19,6 +19,8 @@ class Result:
 	var turn: int
 	var zoom: float
 	var serial: int
+	var simulation: RefCounted
+	var tracked := ""
 
 
 func _init(path := FOLDER) -> void:
@@ -122,11 +124,27 @@ static func restore(data: Dictionary,source: Walk) -> Result:
 	return result
 
 
+func _limit() -> int:
+	return Envelope.MAX_BYTES
+
+
+func _compatible(row: Dictionary,w: Walk) -> bool:
+	return row.get("format")==FORMAT and row.get("catalog")==w.map.source.catalog and row.get("world_id")==w.map.source.city.id
+
+
+func _state(w: Walk,turn: int,zoom: float) -> Dictionary:
+	return snapshot(w,turn,zoom)
+
+
+func _decode(row: Dictionary,w: Walk) -> Result:
+	return restore(row,w)
+
+
 func _read(path: String,w: Walk) -> Result:
 	var file := FileAccess.open(path,FileAccess.READ)
 	if not file:
 		return null
-	if file.get_length()>Envelope.MAX_BYTES:
+	if file.get_length()>_limit():
 		protected_version = true
 		return null
 	var raw := file.get_buffer(file.get_length())
@@ -138,10 +156,10 @@ func _read(path: String,w: Walk) -> Result:
 	if parser.parse(parts[2])!=OK or not parser.data is Dictionary:
 		return null
 	var data: Dictionary = parser.data
-	if data.get("format")!=FORMAT or data.get("catalog")!=w.map.source.catalog or data.get("world_id")!=w.map.source.city.id:
+	if not _compatible(data,w):
 		protected_version = true
 		return null
-	return restore(data,w)
+	return _decode(data,w)
 
 
 func read(w: Walk) -> Result:
@@ -179,10 +197,10 @@ func write(w: Walk,turn: int,zoom: float) -> bool:
 	problem = "Prüfstand konnte nicht geschrieben werden."
 	if DirAccess.make_dir_recursive_absolute(folder)!=OK:
 		return false
-	var row := snapshot(w,turn,zoom)
+	var row := _state(w,turn,zoom)
 	row.serial = sequence+1
 	var text := Envelope.envelope(row)
-	if text.to_utf8_buffer().size()>Envelope.MAX_BYTES:
+	if text.to_utf8_buffer().size()>_limit():
 		return false
 	for i in range(2):
 		if i==newest:

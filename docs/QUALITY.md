@@ -1,5 +1,11 @@
 # LOWBORN · Qualität
 
+## Stadtleben · P23
+
+- `python tools/validate.py --planning` gleicht den Wochenplan samt Schichten, Ausnahmen und Betten mit den 420 K04-Einträgen ab. Nur bei absichtlicher Änderung der Quelle mit `python tools/p23_export.py --write` neu ableiten und den Unterschied prüfen.
+- `--godot` führt P23a und P23b einschließlich Wochenlauf, wechselnder Entfernung, Speicherschäden und 100 Tagen aus. `--visual` ergänzt die Eingabeprobe mit Prozessneustart. Einzelne Bildserie mit `python tools/p23_qa.py` unter `local-backup/qa/stadtleben/`.
+- `python tools/p23_measure.py` misst die isolierte Windows-Releaseversion bei 1080p bis einschließlich zehn Spielstunden im Zeitraffer. Rohdaten liegen unter `local-backup/qa/p23/<Zeitstempel>/run/`. `--quick` ist nur eine kurze Vorprobe. [Ablauf, Grenzen und persönliche Probe](P23.md).
+
 ## Ablauf
 
 Python 3.11+, Node und Godot 4.8. Aus der Projektwurzel `python tools/validate.py` mit kombinierbaren Optionen starten. Standard ist --quick. Exit 0 bestanden, 1 Fehler, 2 blockiert oder Aufruffehler. Nicht gewählte Bereiche werden übersprungen. Einzelprotokolle und result.json in local-backup/qa/, letzter Lauf je Bereich. --verbose zeigt Details.

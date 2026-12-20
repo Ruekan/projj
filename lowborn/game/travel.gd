@@ -1,5 +1,6 @@
 extends RefCounted
 
+const SimClock := preload("res://game/sim_clock.gd")
 const Map := preload("res://game/smithy_map.gd")
 const Site := Map.Site
 var map: Map
@@ -23,10 +24,10 @@ func near() -> String:
 
 
 func walk(direction: Vector2, seconds: float, loaded: bool, sneak: bool, run: bool, tired: bool) -> float:
-	var speed := 34.0 if sneak else (102.0 if run else 66.0)
+	var speed := SimClock.pace(sneak,run)
 	var offset := direction.normalized() * seconds * speed
 	if loaded:
-		offset *= 0.68
+		offset *= SimClock.LOAD_FACTOR
 	if tired:
 		offset *= 0.6
 	if direction.x != 0:

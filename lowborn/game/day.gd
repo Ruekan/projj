@@ -1,5 +1,6 @@
 extends RefCounted
 
+const SimClock := preload("res://game/sim_clock.gd")
 const Travel := preload("res://game/travel.gd")
 const Watch := preload("res://game/watch.gd")
 const Map := Travel.Map
@@ -8,7 +9,7 @@ const City := preload("res://game/city.gd")
 var city: City
 const OPEN := 480
 const CLOSE := 1080
-const DAY := 1440
+const DAY := SimClock.DAY
 const PRICE := 8
 const BREAD_PRICE := 2
 enum Iron { STOCK, OWN, LOAN, STOLEN, DELIVERED }
@@ -183,7 +184,7 @@ func tick(seconds: float, move: Vector2, quiet: bool, sprint: bool) -> void:
 			city.sound(radius)
 		if audio == 0 and not quiet:
 			audio = 12 if wooden else 10
-	fraction += seconds * (12 if fast else 1)
+	fraction += SimClock.minutes(seconds,1,fast)
 	if fraction >= 1:
 		var whole := floori(fraction)
 		fraction -= whole
