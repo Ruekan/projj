@@ -73,6 +73,14 @@ func _map() -> void:
 	var used: Array[Vector2] = [player]
 	draw_circle(Vector2(43,392),6,Color.WHITE)
 	_label("Dein Standort",66,398)
+	_places(used)
+	draw_circle(player,9,INK)
+	draw_circle(player,6,Color.WHITE)
+	_label("M    Plan schließen",35,630,MINT)
+
+
+func _places(used: Array[Vector2]) -> void:
+	var plan := walker.map
 	for key: String in ["33","72","03","93","48"]:
 		var at := plan.points[key]+Vector2(277,90)
 		_marker(at,key,used,GOLD)
@@ -87,9 +95,6 @@ func _map() -> void:
 		var at := h.centre+Vector2(277,90)
 		_marker(at,str(j+1),used,MINT)
 		_label("%d   %s" % [j+1,h.title],635 if j%2==1 else 313,573+floori(j/2.0)*22,MINT,14)
-	draw_circle(player,9,INK)
-	draw_circle(player,6,Color.WHITE)
-	_label("M    Plan schließen",35,630,MINT)
 
 
 func _draw() -> void:

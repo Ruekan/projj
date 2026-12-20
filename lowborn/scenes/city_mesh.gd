@@ -1,5 +1,7 @@
 extends RefCounted
 ## Ein gemeinsames farbiges Dreiecksnetz je Ausschnitt. Flächen sind beidseitig.
+var slice := PackedVector2Array()
+var uv := PackedVector2Array()
 var vertices := PackedVector3Array()
 var colours := PackedColorArray()
 var indices := PackedInt32Array()
@@ -63,6 +65,12 @@ func mesh() -> ArrayMesh:
 	data[Mesh.ARRAY_VERTEX] = vertices
 	data[Mesh.ARRAY_COLOR] = colours
 	data[Mesh.ARRAY_INDEX] = indices
+	if not uv.is_empty():
+		uv.resize(vertices.size())
+		data[Mesh.ARRAY_TEX_UV] = uv
+	if not slice.is_empty():
+		slice.resize(vertices.size())
+		data[Mesh.ARRAY_TEX_UV2] = slice
 	var result := ArrayMesh.new()
 	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
 	return result

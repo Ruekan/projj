@@ -94,6 +94,7 @@ static func restore(data: Dictionary,source: Walk) -> Result:
 	if not _vector(data.get("pos")) or not _vector(data.get("local")) or not _vector(data.get("facing")):
 		return null
 	var w := Walk.new(source.map,source.book)
+	w.street_blocked = source.street_blocked
 	w.facing = Atlas.vec(data.facing)
 	if not w.facing.is_normalized() or data.latched.size()!=w.latched.size():
 		return null

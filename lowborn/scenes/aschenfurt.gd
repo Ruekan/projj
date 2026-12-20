@@ -28,6 +28,14 @@ var zoom := 20.0
 var focus_cell := Vector2i(-200,-200)
 
 
+func _scenery() -> Scenery:
+	return Scenery.new()
+
+
+func _offset() -> Vector3:
+	return Vector3(0,54,40)
+
+
 func _ready() -> void:
 	get_window().content_scale_size = Vector2i(992,672)
 	plan = load(Atlas.FILE) as Atlas
@@ -44,7 +52,7 @@ func _ready() -> void:
 	room_view.material_override = material
 	add_child(room_view)
 	material.shader = Surface
-	var scenery := Scenery.new()
+	var scenery := _scenery()
 	scenery.build(plan)
 	for id in scenery.batches:
 		shapes[id] = scenery.batches[id].mesh()
@@ -244,7 +252,7 @@ func refresh() -> void:
 		var mid := Vector2(walker.book.rooms[walker.room].size)/32
 		view.size = maxf(view.size,mid.length()*2.23)
 		target = Vector3(mid.x,walker.level()+0.55,mid.y)
-	view.position = target+Vector3(0,54,40).rotated(Vector3.UP,yaw*PI/4)
+	view.position = target+_offset().rotated(Vector3.UP,yaw*PI/4)
 	view.look_at(target)
 	var night := 1.0-smoothstep(310,450,walker.minute%1440)+smoothstep(1020,1170,walker.minute%1440)
 	material.set_shader_parameter("focus",hero.position)

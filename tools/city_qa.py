@@ -4,6 +4,7 @@ import subprocess
 import argparse
 
 from validate import ROOT, isolated
+import tour_qa
 
 OUT = ROOT / "local-backup/qa/aschenfurt"
 
@@ -21,10 +22,13 @@ def views(exe,game,env):
         if p.returncode or "ERROR:" in log or "Aschenfurt Fehler 0" not in log:
             raise RuntimeError(f"Stadtprobe, siehe {name}.log")
 
+    tour_qa.views(exe,game,env)
+
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--godot",type=Path,default=Path.home()/"Desktop/Godot_v4.8-stable_win64.exe")
     args=parser.parse_args()
     with isolated(args.godot) as tmp:
+        tour_qa.prepare(*tmp)
         views(*tmp)

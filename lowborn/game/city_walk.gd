@@ -3,6 +3,7 @@ extends RefCounted
 const Atlas := preload("res://rules/city_atlas.gd")
 const Interiors := preload("res://rules/city_interiors.gd")
 const RADIUS := 0.30
+var street_blocked: Callable
 var map: Atlas
 var book: Interiors
 var latched: Dictionary[String,bool] = {}
@@ -225,6 +226,8 @@ func _gate(p: Vector2, royal: bool) -> bool:
 
 
 func clear(p: Vector2) -> bool:
+	if street_blocked.is_valid() and street_blocked.call(p):
+		return false
 	if not Atlas.LIMIT.has_point(p) or _water(p):
 		return false
 	for id in map.wells:
