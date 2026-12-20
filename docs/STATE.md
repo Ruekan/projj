@@ -1,6 +1,6 @@
 # LOWBORN · 20.12.2026
 
-**[P23a und P23b · Stadtleben](P23.md)** Eigene F6-Szene scenes/stadtleben.tscn. 420 Wochenpläne, 9.530 Wege in sieben Tagen. B Lenz, C Rika, G Veit, F hinreisen, T Zeitraffer, U belegte Ladentür. Eigener Speicher. 100 Tage, Neustart, Überholen, Rückweg und R04 im Windows-Release geprüft. Persönliche Probe offen. Freigabe endet mit P23b. Keine Serie.
+**[P23a und P23b · Stadtleben](P23.md)** Eigene F6-Szene scenes/stadtleben.tscn. 420 Wochenpläne, 9.530 Wege in sieben Tagen. Überarbeitetes Ausweichen, Treffpunkte und individuelle Kleidung in acht Vierteln geprüft. B Lenz, C Rika, G Veit, F hinreisen, T Zeitraffer, U belegte Ladentür. Eigener Speicher. 100 Tage, Neustart, Überholen, Rückweg und R04 im Windows-Release geprüft. Persönliche Probe offen. Freigabe endet mit P23b. Keine Serie.
 
 **[Stadtspaziergang](Stadtspaziergang.md)** als eigene Atmosphärenprobe. F6 bei scenes/stadtspaziergang.tscn. 1–8 für Viertel, M für Karte, N für Licht und J für den anfangs ausgeschalteten Umgebungston. Eigener Speicher. 501 Wege, 358 Zugangspunkte, sechs Kontrollorte und Windows-Start geprüft. Statisten ohne Alltag, acht Häuser mit Innenräumen. Persönliche Sichtung offen.
 
