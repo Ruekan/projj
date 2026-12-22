@@ -2,11 +2,11 @@
 
 [Zielbild](K04.md) · [Technik und Messgrenzen](K04-Technik.md) · [Gegenproben](K03-Pruefung.md) · [Papierfälle](K04-Spiel.md) · [genaue Baulose](K04-Register.md)
 
-**Freigabegrenze.** K04.1–15 ist als Konzept abgenommen. Nach [P20](P20.md) sind [P21a bis P22b](P21-P22.md) und anschließend [P23a und P23b](P23.md) freigegeben. [P24 bis einschließlich P38](P24-P38.md) sind nun als Gesamtpaket freigegeben. Der Spieler hat alle persönlichen Abnahmen auf nach P38 verschoben. Für dieses Paket übersteuert das die früheren persönlichen Zwischenstopps und die Einteilung nach Einzelchats. Die technischen Prüfungen gelten weiter. P39 braucht eine neue Freigabe. Ein Paket endet mit geprüften eigenen Pfaden, Änderungsprüfung, Prüfprotokoll, aktualisiertem STATE und gesichertem Stand nach AGENTS. Keine bezahlten Dienste. Das Windows-Paket bleibt lokal.
+**Freigabegrenze.** K04.1–15 ist als Konzept abgenommen. [P20](P20.md), [P21a bis P22b](P21-P22.md), [P23a und P23b](P23.md) und [P24 bis P38](P24-P38.md) haben einen dokumentierten Stand. Für die Fortsetzung gilt der neue [Entwurf P39.0 bis 1.0](RPG-Roadmap.md). Nur die Planung ist beauftragt. Die technische Umsetzung ab P39, neue Grafikserien und die Veröffentlichung sind offen.
 
-**Leseregel pro Zeile.** ID und Ziel, Voraussetzung, zuständiges System und Schritte in Reihenfolge, ausdrückliche Grenze, dann Ergebnis mit automatischer Probe A und persönlicher Probe M. Alle A führen zusätzlich die betroffene Regression und ab erster Speicheränderung T15 aus. Persönliche Ergebnisse protokolliert der Spieler getrennt. Aufwand in Personentagen einer erfahrenen Person mit bestehender Werkzeugkette, inklusive Tests und einer Korrektur, ohne Wartezeit. H = hoch, X = sehr hoch. Hinter der Stufe steht die Bündelgruppe. Gleichnamige Gruppen dürfen gemeinsam beauftragt werden, die Prüfpunkte bleiben getrennt. Einzeln heißt eigener Chat. Jede Zeile beginnt mit dem letzten geprüften Commit und dem noch offenen Fehlfall, keine Gesamtwelt in einen Auftrag nehmen.
+**Leseregel pro Zeile.** ID und Ziel, Voraussetzung, zuständiges System und Schritte, Ausschluss, Ergebnis mit automatischer Probe A und persönlicher Probe M. A umfasst die betroffene Regression und ab erster Speicheränderung T15. Der Zeitpunkt aller M-Proben ist auf den abschließenden Spieltest P50d verschoben. Der Hauptagent spielt die Wege vorab selbst durch und trennt seine Belege vom persönlichen Urteil. Tage, Risiken H und X sowie Bündel der letzten Spalte dokumentieren die ursprüngliche K04-Schätzung. Sie enthalten keine RPG-Erweiterungen und schreiben keine Chatgrenzen vor.
 
-**Kritischer Pfad** P20 → P21 → P22 → P23 → P24 → P27 → P28 → P29 → P30 → P31 → P32 → P33 → P34 → P35 → P36 → P37 → alle P38-Lose → P39 → M40. P25 und P26 bilden nach P24 einen eigenen Ast, der vor P37 mit der Spielprobe zusammenläuft. Nummern mit Buchstaben sind getrennte Arbeitspakete der jeweiligen Phase. Bei rotem Befund denselben Auftrag nachbessern. Erst nach begehbarer Vollfläche, Lastprobe, Torprobe, Musterfreigabe und persönlicher P37-Abnahme darf die Viertelproduktion beginnen.
+**Kritischer Pfad.** P20 → P21 → P22 → P23 → P24 → P27 → P28 → P29 → P30 → P31 → P32 → P33 → P34 → P35 → P36 → P37 → alle P38-Lose → P39.0–e → M40 → P41–P49 → P50a–c → persönlicher Test P50d → P50e und 1.0. Der Ast P25 und P26 mündet vor P37 in die Spielprobe. Die technischen Stopps und die Grenzen der Grafikfreigaben bleiben erhalten. Für die Fortsetzung gelten [Arbeitskarte und Prüffälle](RPG-Pruefung.md).
 
 ## Grundlage, Vollfläche und Last
 
@@ -44,13 +44,13 @@
 | P34b · Die Stadt muss morgen wieder essen | P34a | Warenbuch und Arbeitsaufträge. Ein Brotlos, 14 lokale Lose, vier Importlose, Brennstoff, Wasser, zweite Mahlzeit, Abgabe, Abfall, Ersatz. Keine Berufskarriere | A R09 S06 sieben Tage, Tagesabschluss je Konto und Ware auf null Differenz, Ausfall und Reserve sichtbar. M leeren Stand und Ersatz beobachten | 8–15 · Preis- und Hungerkrise · X · Handel |
 | P35 · Nach Haft geht es weiter | P34b | Gericht, Verwahrung, Zeit, save_store. Beweise bewerten, Sanktion wählen, Frist, Entlassung. Kein Hochgericht | A T13/T15 S04 zwei Zeugen, eine Sanktion, einmal frei mit rechtmäßiger Habe. M mit null Kupfern heimgehen | 5–10 · Doppelstrafe · X · Folgen |
 | P36 · Ich kann mir einen besseren Plan leisten | P35 | Fortschritt, Kontakte, Ausstattung, Miete. Übung deduplizieren, Gegenstände und Unterkunft wechseln, Verlust und Rückkehr. Keine Meisterlaufbahn | A T14 R10 wiederholter Griff ohne Gewinn, drei verschiedene Chancen, Mietverlust. M früher Eliteversuch und späterer Gegenlauf | 5–10 · Stufenzwang · H · Folgen |
-| P37 · Meine Geschichte trägt zwei Tage | P36 und P26 | Markttag, Tests, Auswertung. Fünf tiefe Ziele mit zehn Personen, dann 40 im selben Netz, zwei Starts und eine misslungene Nacht. Keine Gebietskürzung | A R11 T01–15 im passenden Modus, T16 erste Woche mit 40, alle S-Fälle soweit besetzt. M zwei Tage frei spielen und ausdrücklich für Ausbau abnehmen | 5–10 · Pflichtpfad · X · einzeln |
+| P37 · Meine Geschichte trägt zwei Tage | P36 und P26 | Markttag, Tests, Auswertung. Fünf tiefe Ziele mit zehn Personen, dann 40 im selben Netz, zwei Starts und eine misslungene Nacht. Keine Gebietskürzung | A R11 T01–15 im passenden Modus, T16 erste Woche mit 40, alle S-Fälle soweit besetzt. M zwei Tage frei spielen und bei P50d getrennt beurteilen | 5–10 · Pflichtpfad · X · einzeln |
 
-**Stopp nach P29b und P37.** Zuerst muss der kleine Diebstahl mit Verkauf, Reaktion, Heimweg und verändertem Morgen tragen. Danach prüft der Spieler den erweiterten Ablauf ohne Lösungshinweise. Die fünf K03-Orte sind Rathaus, Schmiede, Taverne, Laden mit Packhof und Fennas Kate B-017 nach der [K03-Zuordnung](K03-Technik.md). Weitere Räume als Hilfsorte sind erlaubt. Sonderrollen für Gegenproben kommen aus dem Vollregister.
+**Interne Prüfungen nach P29b und P37.** Zuerst muss der kleine Diebstahl mit Verkauf, Reaktion, Heimweg und verändertem Morgen tragen. Den erweiterten Ablauf ohne Lösungshinweise kann der Spieler am Ende beurteilen. Die fünf K03-Orte sind Rathaus, Schmiede, Taverne, Laden mit Packhof und Fennas Kate B-017 nach der [K03-Zuordnung](K03-Technik.md). Weitere Räume als Hilfsorte sind erlaubt. Sonderrollen für Gegenproben kommen aus dem Vollregister.
 
 ## P38 · Die ganze Stadt
 
-**Vertrag für jedes Los.** Die 63 Zeilen im [Baubuch](K04-Register.md) ergänzen die acht folgenden Aufträge. Jedes Los erbt Spielerziel, Abhängigkeit, Ausschluss, Risikofall, Stufe und beide Proben seiner Viertelzeile. Ein Chat pro Block. Start mit der unten genannten Ankerstelle, weitere Blöcke nach angrenzender Straße, bei Gleichstand nach Feldnummer. Bestehende Muster anpassen statt ein zweites Haus daneben zu stellen. Übergang zum nächsten Viertel erst nach vollständiger Prüfung des vorherigen. Der Rest des Rohbaus und die Ferntermine bleiben währenddessen aktiv.
+**Vertrag für jedes Los.** Die 63 Zeilen im [Baubuch](K04-Register.md) ergänzen die acht folgenden Aufträge. Jedes Los erbt Spielerziel, Abhängigkeit, Ausschluss, Risikofall, Stufe und beide Proben seiner Viertelzeile. Je Block ein getrenntes Ergebnis. Start mit der unten genannten Ankerstelle, weitere Blöcke nach angrenzender Straße, bei Gleichstand nach Feldnummer. Bestehende Muster anpassen statt ein zweites Haus daneben zu stellen. Übergang zum nächsten Viertel erst nach vollständiger Prüfung des vorherigen. Der Rest des Rohbaus und die Ferntermine bleiben währenddessen aktiv.
 
 1. Über Block-ID in city.json exakt die Häuser, deren users und Haushalte wählen. Zusätzlich alle Figuren mit Wohnung, Arbeit oder Sondertermin dort und durchlaufende Wege beider Nachbarseiten aufnehmen. Person nur einmal am Wohnort erzeugen. Falls Arbeit zuerst fertig wird, dieselbe ID aus dem Rohbau anfordern.
 2. In rules und Stadtgraph alle Türen, Betten, Geschosse, Nutzungsrechte und reservierbaren Plätze ausarbeiten. Standardhaus 1–3 Tage, ★ 4–9 Tage. Bei mehr als einem ★ jedes tiefe Haus als eigenen Teilauftrag mit angehängter B-ID prüfen. Bei leerem Marktblock stattdessen 2–4 Tage für Standorte und Besucherströme.
@@ -60,7 +60,7 @@
 
 | Paket und Spielerziel | Voraussetzung | System, erster Block und Warenübergang · Ausschluss | Zusätzliche Prüfung A / M | Tage · Risiko · R · Bündel |
 |---|---|---|---|---|
-| P38.P · Ich komme auch arm zurecht | P37 persönlich und Produktionsfreigabe | Aschenwinkel ab P38.P05, dann alle P-Lose. B-001/002/003, Luz, Lasten, Fenna, Mira. Flickwerk und Brunnen an Backweg binden. Keine Karriere | A R12 S04 Bett und Hilfe trotz Ausfall von Luz. M vom Obdach zu Tilo und zurück bei Nacht | 2–4 · Notstand · H · je Block |
+| P38.P · Ich komme auch arm zurecht | P37 intern und Freigabe je Grafikserie | Aschenwinkel ab P38.P05, dann alle P-Lose. B-001/002/003, Luz, Lasten, Fenna, Mira. Flickwerk und Brunnen an Backweg binden. Keine Karriere | A R12 S04 Bett und Hilfe trotz Ausfall von Luz. M vom Obdach zu Tilo und zurück bei Nacht | 2–4 · Notstand · H · je Block |
 | P38.M · Ich finde Brot und Gedränge | P38.P | M25 Kornmarkt. Ida, Waage, Händler, B-030 und Platz 33, Brot nach Süden, Mehl aus Westen. Keine Dauerfüllung | A R12 28 stationäre Personen plus Passanten am Knoten 43 unter Last. M am Stand wählen, Gasse bei Sperrung finden | 2–4 · Gedränge · X · je Block |
 | P38.T · Ich kann Ware verfolgen | P38.M | T53 Brückenhandel über T55 nach T75. Lenz, Rika, Tilo, Oswin, Otto, Annet, Korn und Tuch. Kein Außengebiet | A R12 S01/S03 Lager einmal geleert, Kai bei Brückensperre erreichbar. M vom Fasskeller zur gegenüberliegenden Goldschmiede | 2–4 · Hofgasse · X · je Block |
 | P38.H · Ich nutze die wechselnde Werkstatt | P38.T | H03 Schmiedegasse, Mühle, Holz, Kohle und Hanno in H12. Lasten vom Steg, Mehl retour. Keine Meisterstufe | A R12 T03 und S06 Rückgabe nach Dienst, Mahlgang bei Fehlmenge. M Hämmer als Geräuschdeckung vergleichen | 2–4 · Materialkopie · H · je Block |
@@ -69,20 +69,22 @@
 | P38.R · Ich riskiere den Ring | P38.A | R52 Sonnenhang. Hedwig, Gartenpersonal und W09, Tuchlieferung, Aushang nach T75, Steigung nach 72. Kein Allwissen | A R12 S02 vor und nach Nachricht mit denselben Waren. M Garten, Balkon und beobachtete Rückkehr | 2–4 · Macht als Beweis · X · je Block |
 | P38.C · Ich erlebe einen arbeitenden Hof | P38.R | C71 Stall → C60 Garnison → C61 Vorrat/Küche → C81 Dienste → C70 König, Rat und Tafel → C80 Schatz und Archiv. Keine Thronquest | A R12 alle 22 Hofbauten, beide Zugänge, W10–12, Tafel mit und ohne Sana. M bis zum Tor, als Lieferant hinein, Rückweg und gesicherte Schatzschwelle | 2–4 · Pflichtweg · X · je Block |
 
-## P39 und M40 · Eine Windows-Fassung abnehmen
+## P39 und M40 · Eine Windows-Fassung intern absichern
+
+**Vorlauf P39.0.** Vor P39a den Stand von P37 und aller acht P38-Lose gegen die ursprünglichen Ziele prüfen, Abweichungen reproduzieren und fehlende Pflichten schließen. Die folgenden K04-Zeilen behalten ihre Prüfnummern. Alle zusätzlichen Aufgaben, Reihenfolge und Gegenproben stehen in [P39](RPG-Roadmap.md#p39) und [M40](RPG-Roadmap.md#m40).
 
 | Paket und Spielerziel | Voraussetzung | System und Schritte · Ausschluss | Ergebnis A / M | Tage · Risiko · R · Bündel |
 |---|---|---|---|---|
-| P39a · Ich überstehe Rückschläge | alle acht P38-Abschlüsse | Wirtschaft, Bedürfnisse, Justiz, Übung. Profile arm, legal, kleiner Diebstahl, Elite und wiederholte Haft vergleichen. Keine neuen Berufe | A R13 je drei Startvarianten, sieben Tage, kein unwiderruflicher Hunger oder doppelter Erlös. M vermögend werden, alles verlieren, weiterspielen | 5–10 · optimaler Einheitsweg · X · Balance |
-| P39b · Ich verstehe und höre die Stadt | P39a | HUD, Eingabe, Kamera, Ton, A05 und Stadtbilder. Vier Blickrichtungen, Zoomgrenzen, Menüs, Schatten und Schall prüfen. Keine Stiländerung | A R14 8 Viertel × 2 Tageszeiten × 4 Winkel, keine fehlende Referenz, 30 Tonpositionen prüfen. M Deutsch, rot lesbar, Ton ortbar, stumm ohne Spielnachteil | 4–9 · unsichtbare Schwelle · H · Abnahme |
+| P39a · Ich überstehe Rückschläge | P39.0 mit allen acht P38-Abschlüssen | Wirtschaft, Bedürfnisse, Justiz, Übung. Beutel, Brot am Stand, 21. Hoflieferung und 41. Last absichern. Profile arm, legal, kleiner Diebstahl, Elite und wiederholte Haft vergleichen. Keine neuen Berufe | A R13 je drei Startvarianten, sieben Tage, kein unwiderruflicher Hunger oder doppelter Erlös. M vermögend werden, alles verlieren, weiterspielen | 5–10 · optimaler Einheitsweg · X · Balance |
+| P39b · Ich verstehe und höre die Stadt | P39a | Erstes Inventar mit Schuhwechsel, Brot und Truhe. HUD, Eingabe, Kamera, Ton, A05 und Stadtbilder. Vier Blickrichtungen, Zoomgrenzen, Menüs, Schatten und Schall prüfen. Keine Stiländerung | A R14 8 Viertel × 2 Tageszeiten × 4 Winkel, keine fehlende Referenz, 30 Tonpositionen prüfen. M Deutsch, rot lesbar, Ton ortbar, stumm ohne Spielnachteil | 4–9 · unsichtbare Schwelle · H · Abnahme |
 | P39c · Meine Stadt bleibt nach Wochen intakt | P39b | Simulation und Speicher. Läufe 7/30/100 Tage, ohne Eingriff, mit Diebstahl und mittellos. Kontrolllauf mit Schlaf, Störung und Laden. Keine Testabkürzung | A T15/T16 R15 je Lauf Bilanz, Hunger, Ausfälle, Dienste, Fallende und Speichergrenzen, null doppelte Ereignisse. M nach 100 Tagen einsteigen und bekannte Person verfolgen | 6–14 · Zustandswachstum · X · einzeln |
 | P39d · Die Stadt bleibt bedienbar | P39c | Release-Profil, Sektoren, Zeit und Speicher. Alte Messroute plus Marktdruck, Burgwechsel, Sprung. Kein Herabsetzen der Grenzen | A R02/R04 alle Grenzwerte aus Technik, Messgerät und Rohdaten. M flüssige volle Runde nach kaltem Start | 4–10 · Spitzen · X · Abnahme |
 | P39e · Ich starte ohne Editor | P39d | Windows-Export, Ressourcen und neue Testprofile. Lokales Release exportieren, Herkunft prüfen, isoliert offline starten, speichern, beenden und erneut öffnen. Keine Veröffentlichung | A R16 zwei Prozesse, keine Abhängigkeit vom Projektpfad, Fortsetzung gleich, ältere Daten geschützt. M ohne Godot vom Desktop laden und Tasten prüfen | 3–7 · fehlende Importdatei · H · einzeln |
-| M40 · Ich nehme die Großstadt als Ganzes ab | P39e und alle Belege | Release-Stand fixieren, Nachweismatrix ausfüllen, Liste unten persönlich durchgehen. Keine Weiterentwicklung | A R17 vollständiger Lauf am identischen Stand und null blockierende Defekte. M ausdrückliche persönliche Freigabe mit Versionskennung | 2–5 · nur Teilwelt geprüft · X · einzeln |
+| M40 · Ich kann die ganze Stadt durchspielen | P39e und alle technischen Belege | Release-Stand fixieren, Nachweismatrix ausfüllen und Vergleich sichern. Keine persönliche Freigabe vorwegnehmen | A R17 vollständiger Lauf am identischen Stand und null blockierende Defekte. M ausdrückliche persönliche Beurteilung mit Versionskennung bei P50d | 2–5 · nur Teilwelt geprüft · X · einzeln |
 
 ## Rückverfolgung
 
-Die ersten sieben V-IDs bleiben erhalten. Ihre Reichweite folgt jetzt der gesamten Stadt. A und M der genannten Pakete sind beide erforderlich. R bezeichnet eine neue Sollprobe in der jeweiligen Zeile. T bleibt die [historische Prüfanweisung](K03-Pruefung.md), S der [verzweigte Papierfall](K04-Spiel.md).
+Die ersten sieben V-IDs bleiben erhalten. Ihre Reichweite folgt jetzt der gesamten Stadt. A bleibt für den internen Abschluss erforderlich. M bleibt bis zur persönlichen Beurteilung offen. R bezeichnet eine neue Sollprobe in der jeweiligen Zeile. T bleibt die [historische Prüfanweisung](K03-Pruefung.md), S der [verzweigte Papierfall](K04-Spiel.md).
 
 | Anforderung | Paket | Prüffall | Abnahmekriterium |
 |---|---|---|---|
@@ -109,7 +111,7 @@ Die ersten sieben V-IDs bleiben erhalten. Ihre Reichweite folgt jetzt der gesamt
 | V21 Schiefer & Glut | P25 P26 P39b | R06 R14 | Eigenständige 2,5D-Welt, Ton, Q/R, Mausrad, deutsche Hilfe und rote Gründe |
 | V22 Dauerbetrieb | P39c | T16 R15 | 7, 30 und 100 Tage ohne Dopplung oder Versorgungssackgasse |
 | V23 Offline-Windows | P39e | R16 | Ohne Netz, Laufzeit-KI oder Editor starten und fortsetzen |
-| V24 Persönliche Abnahme | P37 M40 | R11 R17 | Kleine Probe und komplette Großstadt getrennt angenommen |
+| V24 Persönliche Abnahme | P37 M40 | R11 R17 | Kleine Probe und komplette Großstadt beim Abschlusstest P50d getrennt beurteilen. Nur ausdrücklich angenommene Versionen so kennzeichnen. |
 | V25 Mehrere Wege | P22a P22b P38.H | R03 T03 | Rückweg vom Hof und aus dem Obergeschoss, legale Schmiede erhalten |
 
 ### Alte Aufträge und ihre Nachfolger
@@ -132,15 +134,15 @@ Die ersten sieben V-IDs bleiben erhalten. Ihre Reichweite folgt jetzt der gesamt
 | P17 | P39c P39d P39e M40 | T16 Export und Langzeit im gesamten Umfang |
 | Jede Formatänderung | P20 P23b P35 P39c | T15 ab erster Änderung und vor Export, auch laufende Interaktion |
 
-## Letzter Meilenstein M40
+## Interner Meilenstein M40
 
-- [ ] Aktuelle Windows-Kennung und Prüfprotokoll stimmen überein. Alle V-Zeilen haben automatische und persönliche Belege oder bleiben offen.
+- [ ] Windows-Kennung und Prüfprotokoll stimmen überein. Alle technischen V-Pflichten sind belegt. Offene persönliche Bewertungen sind getrennt markiert.
 - [ ] Alle P38-Zeilen aus dem Baubuch enthalten ihre realen Bewohner, Betten, Zugänge, Dienste und Güter. Krone und Rat arbeiten auch ohne Spieler.
-- [ ] Am ersten Tag frei bis zur Burg, Arbeit fakultativ. Drei Diebeswege, Abbruch, Flucht, Scheitern und Wiedereinstieg ohne Geld nach Verlust persönlich erlebt.
+- [ ] Am ersten Tag frei bis zur Burg, Arbeit fakultativ. Drei Diebeswege, Abbruch, Flucht, Scheitern und Wiedereinstieg ohne Geld nach Verlust nachgespielt.
 - [ ] Die sechs Gegenproben und T01–16 laufen produktiv. Keine unendliche Suche, doppelte Ware oder doppelte Strafe. Langzeit und Messbudgets bestanden.
-- [ ] Deutsche Bedienung, Ton, Nacht, Kameradrehung, Zoom und Fehlermeldungen persönlich geprüft. Altpartien und F6 bleiben erreichbar.
-- [ ] Lokaler Windows-Export startet ohne Editor und Netzwerk, speichert und setzt fort. Lizenzliste, bekannte Restfehler und ausdrückliche persönliche Abnahme liegen vor.
+- [ ] Deutsche Bedienung, Ton, Nacht, Kameradrehung, Zoom und Fehlermeldungen geprüft. Altpartien und F6 bleiben erreichbar.
+- [ ] Lokaler Windows-Export startet ohne Editor und Netzwerk, speichert und setzt fort. Lizenzliste, bekannte Restfehler und Vergleichskopie liegen vor.
 
-## Danach
+## Fortsetzung bis 1.0
 
-Kampf kann an Festsetzung und Verletzung anschließen, Berufswege an Arbeitsaufträge und Übung, Bürgerrecht und Hauskauf an Miete und Rat. Diese Optionen sind eigene Entscheidungen nach M40.
+[P41–P49](RPG-Roadmap.md#p41) vertiefen die Welt zum Diebes-RPG. [P50](RPG-Roadmap.md#p50) wiederholt die Nachweise an der fertigen Fassung, bevor der Spieler den Kandidaten erhält. Die [Testkarte](RPG-Spieltest.md) ist freiwillig. Die persönlichen Eindrücke der kleinen Probe und der Großstadt sowie die ausdrückliche Abnahme der fertigen Version bleiben getrennt.

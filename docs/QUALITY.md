@@ -51,7 +51,7 @@ Die zehn projektbezogenen Anleitungen und ihre [Einsatzgebiete](K04-Pruefung.md)
 
 ## Diebesfassung
 
-Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). Die persönliche Probe der kleinen Besetzungen wird zusammen mit der Stadt nach P38 durchgeführt. Die spätere Abnahme bei M40 bleibt offen.
+Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). M40 ist im [Konzept ab P39](RPG-Roadmap.md) der interne Stadtvergleich. Die persönliche Beurteilung der kleinen Besetzungen und der ganzen Stadt ist zusammen mit dem fertigen Spiel in P50d vorgesehen. [G01–G16 und die Arbeitsübergabe](RPG-Pruefung.md) ergänzen die bisherigen Proben.
 
 ## Spätere Testbereiche
 
@@ -63,7 +63,7 @@ Wirtschaft über 7/30/100/365 Spieltage, mehrere feste Seeds je Profil. Tagelöh
 
 - `python tools/validate.py --planning --selftest` liest den abgelegten Datensatz und vergleicht ihn mit einer Neuberechnung. Manipulierte Wege, Belegung, Wachen, Querverweise und Anleitungstexte müssen auffallen. Vor Commit Planung am Index, beim Push am Commit prüfen.
 - Nur zur bewussten Neuerzeugung `python tools/k04_plan.py --write`. Bei geänderter Geometrie anschließend `python tools/k04_render.py "C:/Program Files/Google/Chrome/Application/chrome.exe"`. Das rendert ausschließlich K04-Druckbilder samt Prüfsummen und die lokale Startansicht. Die Browserprobe nutzt ein temporäres Profil. Gesamtbild, Burg und Start selbst ansehen, dann erneut --planning ausführen. Alte Referenzen bleiben unverändert.
-- Ab P20 die [Messvorschrift](K04-Technik.md) mit Maschine, Rohzeiten und Spitzen anwenden. Ab P23 1×, 12×, Schlaf und Laden fachlich vergleichen. Vor M40 alle [Gegenläufe](K04-Spiel.md) produktiv und persönlich nachweisen. Getrennt angeben, welche Stufe aussteht.
+- Ab P20 die [Messvorschrift](K04-Technik.md) mit Maschine, Rohzeiten und Spitzen anwenden. Ab P23 1×, 12×, Schlaf und Laden fachlich vergleichen. Vor M40 alle [Gegenläufe](K04-Spiel.md) produktiv nachweisen. In P50 am vollständigen Kandidaten wiederholen. Die persönliche Beurteilung bis zum abschließenden Spieltest separat offen halten.
 
 ## P20 nachstellen
 

@@ -1,5 +1,11 @@
 # Reihenfolge und Abnahme
 
+**Jetzt spielbar** ist [P38 mit den nachgebesserten Spielhilfen](P24-P38.md). **Ab P39 gilt der [Konzeptentwurf für das vollständige Diebes-RPG](RPG-Roadmap.md)**. Die Umsetzung ist offen. Der einzige geplante persönliche Spieltest liegt nach dem fertigen Windows-Kandidaten in P50c.
+
+[Spielregeln](RPG-Spiel.md) · [Prüfplan](RPG-Pruefung.md) · [Abnahmekarte](RPG-Spieltest.md) · [Arbeitsstand](STATE.md)
+
+## Bisheriger Weg
+
 A00 bis A05, Q00, K01, P00 bis P04.3, K02 bis einschließlich K02.6 und das Konzeptpaket K03 freigegeben. Schieferlicht verbindet Architektur aus A mit Licht aus C. Der begehbare Test ist in [A03.md](A03.md) dokumentiert. Die [A04-Serie](A04.md) hat die [Gesamtprüfung A05](A05.md) bestanden. Persönliche Grafikabnahme und K01-Wegeprobe offen.
 - A00 IDs, Bedarf, Abhängigkeiten, Zählung und Methoden validieren. A01 acht Motive prüfen, Export und Editorimport belegen, Animation bewerten. Freigabe einholen.
 - A02 Stilbilder bei gleichem Maßstab vergleichen, Auswahl fixieren. A03 erst dann Tag/Nacht, Innenraum, Markt, drei NPCs, Kamera, Y-Sort, Kollision und Zugang prüfen. Freigabe vor A04.
@@ -29,15 +35,22 @@ A00 bis A05, Q00, K01, P00 bis P04.3, K02 bis einschließlich K02.6 und das Konz
 | [K03.1 bis K03.11](K03.md) | Ein freigegebenes Konzeptpaket für die erste Diebesfassung. Fünf vertiefte Orte, zehn Personen, [technische Bestandsprüfung](K03-Technik.md) und [16 geplante Testfälle](K03-Pruefung.md). Keine neue Spielmechanik implementiert. |
 | [K04.1–15](K04.md) | Konzept für die ganze Stadt am 19.12.2026 abgenommen. |
 | [P20](P20.md) | P04.3 mit T01 vermessen, T15 bestanden und ID-Vertrag gesichert. Lange Bildunterbrechungen dokumentiert. Kaltstart nach Neustart und persönliche Probe offen. |
+| [P21a–P22b](P21-P22.md) | Begehbare Stadt und Zugänge als eigene Raumprobe. |
+| [P23a–P23b](P23.md) | Zeit, Stadtleben, Begegnungen und Ausweichen als eigene Bewohnerprobe. |
+| [P24–P38](P24-P38.md) | Zusammenhängendes freies Spiel mit 420 Bewohnern, Nacharbeit und Bedienhilfen. Ausstehende Nachweise in P39.0 abgleichen. |
 
-## Verbindliche Fortsetzung
+## Entwurf bis zur fertigen Fassung
 
-Die [vollständige Umsetzungsroadmap](K04-Roadmap.md) ersetzt den offenen Teil ab P04.4. Sie enthält Abhängigkeiten, Zuordnung der Altaufträge bis P17, T01–T16, V01–V25 und die Schlussabnahme.
+Die [K04-Matrix](K04-Roadmap.md) hält die früheren Paketpflichten, T01–T16, R01–R17, S01–S06 und V01–V25 fest. Die [neue Roadmap](RPG-Roadmap.md) regelt den weiteren Verlauf einschließlich der RPG-Erweiterungen und des persönlichen Tests. Das abgenommene Stadtziel bleibt erhalten.
 
-1. K04 abgenommen. P20 geprüft. [P21a–P22b](P21-P22.md) als Raumprobe in F6 umgesetzt. [P23a und P23b](P23.md) als eigene Stadtleben-Probe in F6. Persönliche Abnahme offen. Ab P24 ist eine neue Freigabe erforderlich.
-2. P21–24 Rohstadt, Zugänge, volle Last, Königshof und Wachwechsel. Messgrenzen vor Detailproduktion.
-3. P25–26 nur freigegebene Muster. P27–29 erster freier Tag mit Folgen. P30–36 vertiefen, P37 zwei Tage persönlich abnehmen.
-4. P38 alle [Blocklose](K04-Register.md) bis zur bewohnten Kronfeste. Die Stadt bleibt durchgängig verbunden.
-5. P39 Balance, Bedienung, Langzeit, Leistung und lokaler Windows-Export. M40 verlangt die persönliche Gesamtprobe.
+| Etappe | Ergebnis der geplanten Arbeit |
+|---|---|
+| [P39.0–e](RPG-Roadmap.md#p39) | Offene Befunde aus P38 bearbeiten, Wirtschaft und erste Inventarhandlungen verbinden, Dauertest und Windows-Fassung prüfen. |
+| [M40](RPG-Roadmap.md#m40) | Technisch geprüfte Großstadt als interner Vergleich. |
+| [P41–P43](RPG-Roadmap.md#p41) | Eigentum und Ausrüstung, Lernen und Auftreten, Wohnung und unmittelbare Interaktionen in der Stadt. |
+| [P44–P46](RPG-Roadmap.md#p44) | Wirtschaft, Beziehungen, Diebeswege und Recht unterscheiden sich je nach Vorbereitung und Umständen. |
+| [P47–P49](RPG-Roadmap.md#p47) | Alle Viertel, langfristige Ziele, verständlicher Einstieg, Einstellungen und verlässliche Spielstände. |
+| [P50a–c](RPG-Roadmap.md#p50) | Vollständigen Kandidaten eigenständig prüfen, nacharbeiten und lokal startbereit übergeben. |
+| P50d–e | Persönliches freies Spiel, Rückmeldung und gegebenenfalls Korrekturen. Nur die ausdrücklich angenommene Version wird lokal 1.0. |
 
-Kampf und ausgebaute Karrieren gehören in spätere Entscheidungen.
+Bei einer späteren Gesamtfreigabe bis P50c kann der Hauptagent den freigegebenen Umfang ohne regelmäßige Teilabnahmen abarbeiten. Die Umsetzung ab P39 und eine etwaige Veröffentlichung bleiben eigene Entscheidungen.

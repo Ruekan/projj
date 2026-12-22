@@ -52,7 +52,7 @@ Pfade relativ zu lowborn/, außer ausdrücklich genannten Projektpfaden. Aufwand
 
 ## Zielwerte und frühe Stopps
 
-**Keine Großstadt-Laufzeitmessung vorhanden.** Die [Vergleichsmessung P20](P20.md) für P04.3 erfasst reale CPU, GPU, Treiber, RAM, Windows-Build, Datenträger, Godot-Version, Auflösung und Energiemodus. Zielprofil zur Auswahl eines Referenzrechners ist Windows x64, sechs CPU-Kerne, 16 GiB RAM, 4 GiB Grafikspeicher, SSD. Die K02-Dreieckszahl einer Szene ist keine Prognose.
+**Messziele aus K04.** Bisherige Messwerte der Stadt stehen in [P23](P23.md) und [P24–P38](P24-P38.md). Für P39 und die fertige Fassung sind die folgenden Grenzen erneut nachzuweisen. Die [Vergleichsmessung P20](P20.md) für P04.3 erfasst reale CPU, GPU, Treiber, RAM, Windows-Build, Datenträger, Godot-Version, Auflösung und Energiemodus. Zielprofil zur Auswahl eines Referenzrechners ist Windows x64, sechs CPU-Kerne, 16 GiB RAM, 4 GiB Grafikspeicher, SSD. Die K02-Dreieckszahl einer Szene ist keine Prognose.
 
 | Probe | Messverfahren und Schwelle | Entscheidung bei Fehlschlag |
 |---|---|---|
