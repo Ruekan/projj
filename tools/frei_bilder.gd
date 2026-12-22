@@ -44,6 +44,29 @@ func _go() -> void:
 	s._key(KEY_ESCAPE)
 	s._key(KEY_H)
 	await _pic("hilfe")
+	var minute := s.walker.minute
+	for i in range(s.board.GUIDE.size()):
+		s._key((KEY_1+i) as Key)
+		if not s.board.help or s.board.topic!=i:
+			failed += 1
+		await _pic("hilfe-"+str(i+1))
+		for group: Array in s.board.GUIDE[i].slice(1):
+			for line: String in group:
+				if ThemeDB.fallback_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x>590:
+					printerr("Zu breit ",line)
+					failed += 1
+	s._key(KEY_DOWN)
+	if s.board.topic!=0 or s.walker.minute!=minute:
+		failed += 1
+	s.board.guide_click(Vector2(111,185))
+	if s.board.topic!=1:
+		failed += 1
+	s._key(KEY_ESCAPE)
+	s._key(KEY_SPACE)
+	s._key(KEY_H)
+	s._key(KEY_ESCAPE)
+	if s.board.menu!="Handeln" or s.board.help:
+		failed += 1
 	s._key(KEY_ESCAPE)
 	var home := s.walker.pos
 	var local := s.walker.local

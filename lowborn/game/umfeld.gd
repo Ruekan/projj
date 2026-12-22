@@ -92,6 +92,9 @@ func place(r: Life.Resident,now: float) -> Vector2:
 
 func _near(ctx: Dictionary) -> void:
 	var fresh := current_room==w.room and absi(last-life.tick)<=1
+	# Bei einer einminütigen Handlung gilt für dieselbe ruhende Person noch
+	# ihr sichtbarer Platz. Der gemeinsame Raumanker ist kein Körperstandort.
+	var recent := current_room==w.room and last>=0 and life.tick>=last and life.tick-last<=Life.STEP
 	var now := life.now()
 	var point := w.current()
 	var closest := 3.8
@@ -103,7 +106,8 @@ func _near(ctx: Dictionary) -> void:
 			continue
 		# Beim Ausweichen kann der Wochenplan der Figur weit voraus sein.
 		# Solange sie im selben Bild steht, gilt ihr tatsächlicher Standort.
-		if fresh and positions.has(r.id) and (last==life.tick or at.distance_squared_to(positions[r.id])<144.0):
+		var stayed: bool = recent and r.mode==Life.Mode.STAY and r.start<=last and not posts.has(r.id)
+		if (fresh or stayed) and positions.has(r.id) and (last==life.tick or at.distance_squared_to(positions[r.id])<144.0):
 			at = positions[r.id]
 			if faces.has(r.id):
 				ctx.faces[r.id] = faces[r.id]

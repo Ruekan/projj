@@ -11,6 +11,7 @@ var board: FreeHud
 var stamp := 0.0
 var waiting := 0
 var assignment := ""
+var decision_opened := 0
 
 
 func _init() -> void:
@@ -75,7 +76,8 @@ func _ready() -> void:
 	initial.start()
 	_attach(initial)
 	get_window().title = "LOWBORN   ·   Aschenfurt   /   Freies Leben"
-	_notice("Du bist 18. Annet, Luz und Tilo kennen dich.   ·   H   Hilfe")
+	game.message = ""
+	_notice("Du bist 18 und hast kein Kupfer.   ·   H   Erste Schritte   ·   M   Orte und Ziele")
 
 
 func _refresh_party() -> void:
@@ -149,6 +151,10 @@ func _door_hint(c: Dictionary,label: String,permit: String) -> String:
 				if option.id=="a.tip":
 					return hint+"    ·    Leertaste    Nach dem Ankauf fragen"
 			return hint+"    ·    Ankauf 16–21 Uhr · mittwochs frei"
+		"B-054.front":
+			return hint+"    ·    Leertaste    Gästebett für 2 K" if game.day.data.guest<=walker.minute else hint+"    ·    Bett in der Gästestube"
+		"B-078.front":
+			return hint+"    ·    Leertaste    Bei Hanno nach Arbeit und Werkzeug sehen"
 		"B-019.front":
 			if not game.day.data.introduced:
 				return hint+"    ·    Fenna kann dich bei Mira vorstellen"
@@ -159,6 +165,128 @@ func _door_hint(c: Dictionary,label: String,permit: String) -> String:
 			if c.inside and game.day.data.items["pass.court"].holder=="player":
 				return "Leertaste    Lieferbrief abgeben    ·    E    Zurück ins Freie"
 	return hint
+
+
+func _guidance(c: Dictionary) -> void:
+	var d := game.day.data
+	board.guidance = ""
+	board.blocked = false
+	board.need = ""
+	if game.day.exhausted() and not d.jail:
+		if int(d.thirst)>=85:
+			board.need = "Durst · Wasser am Brunnen oder in B-001"
+		elif int(d.hunger)>=85:
+			board.need = "Hunger · Brot essen oder Suppe in B-002 / B-003"
+		else:
+			board.need = "Müde · Schlafboden B-001 oder Obdach B-003"
+	if board.urgent:
+		board.guidance = "Leertaste   Verfahren und Versorgung" if d.jail else "Leertaste   Dich stellen    ·    Oder entferne dich von der Wache"
+		return
+	if board.pending:
+		board.guidance = "Versuch läuft weiter · Bleib in Reichweite oder brich mit Esc ab."
+		if d.job.type=="sale":
+			board.guidance = "Angebot offen · Leertaste für die Übergabe oder Esc zum Ablehnen"
+		return
+	if c.target:
+		var reason := game.day.pocket_reason(c,c.target)
+		# Aufrunden, damit außerhalb der Reichweite nie 1,65 m angezeigt wird.
+		var gap := ("%.2f"%(ceilf(float(c.distance)*100.0-0.00001)/100.0)).replace(".",",")
+		var title: String = life.residents[c.target].person.title
+		board.blocked = not reason.is_empty()
+		var prompt := "Leertaste   Taschendiebstahl · Beute wählen" if not reason else "Taschendiebstahl · "+reason
+		board.guidance = title+"    /    "+gap+" m    ·    "+prompt
+		return
+	if c.room=="b001.stube" and not c.door:
+		board.guidance = "Geh zur grünen Tür und drücke E    ·    Leertaste   Wasser trinken    ·    H   Erste Schritte"
+	elif c.well:
+		board.guidance = "Leertaste    Kostenlos trinken"
+	elif c.desk:
+		board.guidance = "Leertaste    Handlungen am Möbel anzeigen"
+	elif c.door:
+		board.guidance = "Leertaste    Angebote und Zugang prüfen    ·    H   Hilfe zum Ort"
+	elif board.pin and not walker.room:
+		board.guidance = "Der Pfeil zeigt zum Eingang. Auf der Karte mit M kannst du das Ziel wechseln."
+	elif not c.inside:
+		board.guidance = "M   Ort suchen    ·    Leertaste   Handeln    ·    H   Spielhilfe"
+
+
+func _decision() -> void:
+	var j: Dictionary = game.day.data.job
+	board.decision = ""
+	board.detail = ""
+	board.shortcut = ""
+	if board.menu!="Handeln" or j.is_empty() or game.day.data.jail:
+		return
+	var piece := "2 Kupfer"
+	if j.item and j.item!="cash":
+		piece = game.day.data.items[j.item].name
+	match j.type:
+		"pocket":
+			board.decision = "Taschendiebstahl    /    2 von 2"
+			var name_tag: String = life.residents[j.target].person.title
+			board.detail = "%s   ·   %s   ·   Unruhe %d/100"%[name_tag,piece,game.day.data.alert.get(j.target,0)]
+			board.shortcut = "F   Beute einstecken"
+		"search":
+			board.decision = "Fach durchsuchen    /    2 von 2"
+			board.detail = piece+"    ·    "+board.context_name
+			board.shortcut = "F   Beute einstecken"
+		"sale":
+			board.decision = "Verkauf    /    2 von 2"
+			board.detail = "%s bietet %d Kupfer für %s"%[Game.Alltag.BUYERS[j.trader][0],j.price,piece]
+			board.shortcut = "F   Verkauf abschließen"
+		"probe":
+			board.decision = "Schloss    /    %d von 3"%(int(j.stage)+1)
+			board.detail = "Werkzeug angesetzt   ·   %d Versuche übrig   ·   Schloss öffnen ist hörbar"%game.day.data.uses
+	if board.decision:
+		# Auch bei einem weiteren Eintrag (z. B. Aushang) bleibt Abbrechen die sichere Vorgabe.
+		for i in range(board.options.size()):
+			if board.options[i].id=="a.cancel":
+				board.cursor = i
+				break
+
+
+func _topic() -> int:
+	if board.urgent:
+		return 6
+	if board.show_plan:
+		return 0
+	if board.menu=="Tasche und Chronik":
+		return 7
+	var c := game.context(false)
+	var job: Dictionary = game.day.data.job
+	if job:
+		return 1 if job.type=="pocket" else (5 if job.type=="sale" else 2)
+	if board.menu=="Handeln" and board.cursor<board.options.size():
+		var id := str(board.options[board.cursor].id).get_slice("/",0)
+		match id:
+			"a.pocket","a.empty","guide.range": return 1
+			"a.probe","a.key","a.search","a.latch","a.cross","a.inspect","a.close": return 2
+			"a.work","a.keep","a.courier","a.report","a.unload","a.loan","a.deliver","a.forge","a.return": return 3
+			"a.sleep","a.rest","a.bread","a.eat","a.drink","a.soup","a.inn": return 4
+			"a.offer","a.tip","a.intro","a.intro_info","a.rent","a.claim","a.fetch","a.store": return 5
+			"a.shoes","a.kit","a.wear","a.buy": return 7
+			"watch.read": return 6
+	if c.target:
+		return 1
+	if game.day.exhausted() or c.house in ["B-002","B-003","B-039","B-054"] or c.well or c.stall:
+		return 4
+	if c.house in ["B-005","B-064","B-078","B-184"] or assignment:
+		return 3
+	if c.house in ["B-017","B-019","B-071","B-074","B-109"]:
+		return 5
+	return 2 if not c.home and (c.door or c.desk) else 0
+
+
+func _help_key(k: Key) -> void:
+	if k in [KEY_H,KEY_ESCAPE]:
+		board.help = false
+	elif k in [KEY_UP,KEY_LEFT]:
+		board.turn_page(-1)
+	elif k in [KEY_DOWN,KEY_RIGHT]:
+		board.turn_page(1)
+	elif k>=KEY_1 and k<=KEY_9:
+		board.topic = k-KEY_1
+	board.queue_redraw()
 
 
 func _facts() -> void:
@@ -172,6 +300,7 @@ func _facts() -> void:
 	board.risk = game.watch.summary(c)
 	board.urgent = not game.watch.data.warning.is_empty() or game.day.data.jail
 	board.pending = not game.day.data.job.is_empty()
+	_guidance(c)
 	board.subject = ""
 	board.activity = "Auf der Straße   ·   nähere dich einer Person oder einer Tür"
 	board.marker = Vector2.INF
@@ -281,7 +410,11 @@ func _open(action: bool) -> void:
 	board.cursor = 0
 	var c := game.context()
 	board.options = game.actions(c)
+	if action and c.target and not board.pending and not board.urgent and c.distance>Game.Alltag.REACH:
+		board.options.insert(board.options.size()-1,{"id":"guide.range","label":"Taschendiebstahl",
+			"disabled":game.day.pocket_reason(c,c.target)})
 	board.context_name = plan.houses[c.house].title if c.house and not c.inside else board.location
+	_decision()
 	board.motif = null
 	var art: Array = game.area.book.register.motifs.get(c.district,[])
 	if not art.is_empty():
@@ -306,12 +439,17 @@ func _open(action: bool) -> void:
 func _perform(id: String) -> void:
 	board.menu = ""
 	board.message = ""
-	game.act(id)
+	var accepted := game.act(id)
 	waiting = game.pending_minutes
 	game.pending_minutes = 0
 	_refresh_party()
 	if waiting<=0:
 		_message()
+		# Nur nach einem begonnenen Schritt anhalten. Die Spielregel prüft beim
+		# Bestätigen erneut Ziel, Ort und Besitz. Kein Weiterklicken über eine Warnung.
+		if accepted and board.pending and not board.urgent and id.begins_with("a."):
+			_open(true)
+			decision_opened = Time.get_ticks_msec()
 
 
 func _choose(i: int) -> void:
@@ -335,8 +473,31 @@ func _scroll(amount: int) -> void:
 func _key(k: Key) -> void:
 	if waiting>0:
 		return
+	if board.help:
+		_help_key(k)
+		return
+	if k==KEY_H:
+		board.visible = true
+		board.topic = _topic()
+		board.help = true
+		board.queue_redraw()
+		return
 	if board.menu:
+		if board.decision:
+			if k==KEY_ESCAPE:
+				_perform("a.cancel")
+				return
+			if k==KEY_F and board.shortcut:
+				_perform("a.confirm")
+				return
+			if k>=KEY_1 and k<=KEY_8 and Time.get_ticks_msec()-decision_opened<320:
+				return
 		match k:
+			KEY_TAB:
+				if board.menu=="Handeln" and not board.pending and not board.urgent:
+					game.cycle()
+					_facts()
+					_open(true)
 			KEY_ESCAPE,KEY_SPACE,KEY_I:
 				board.menu = ""
 			KEY_UP: _scroll(-1)
@@ -351,9 +512,8 @@ func _key(k: Key) -> void:
 						_choose(board.cursor/FreeHud.PAGE*FreeHud.PAGE+k-KEY_1)
 		board.queue_redraw()
 		return
-	if board.help or board.show_plan:
-		if k in [KEY_H,KEY_ESCAPE,KEY_M]:
-			board.help = false
+	if board.show_plan:
+		if k in [KEY_ESCAPE,KEY_M]:
 			board.show_plan = false
 			board.queue_redraw()
 		return
@@ -362,7 +522,6 @@ func _key(k: Key) -> void:
 		return
 	board.visible = true
 	match k:
-		KEY_H: board.help = true
 		KEY_M: board.show_plan = true
 		KEY_Q: yaw = posmod(yaw-1,8)
 		KEY_R: yaw = posmod(yaw+1,8)
@@ -378,6 +537,7 @@ func _key(k: Key) -> void:
 			if game.day.data.job:
 				_perform("a.cancel")
 			else:
+				board.topic = _topic()
 				board.help = true
 		KEY_E:
 			if not game.day.data.jail and not game.day.data.job and walker.enter_ramp():
@@ -389,6 +549,8 @@ func _key(k: Key) -> void:
 		KEY_N:
 			if not game.day.data.jail and not game.day.data.job:
 				_perform("wait")
+			else:
+				_notice("Leertaste   Verfahren fortsetzen" if game.day.data.jail else "Erst den Versuch beenden · Esc bricht ab")
 		KEY_P:
 			life.sync()
 			_notice("Aschenfurt gespeichert." if storage.write(walker,yaw,zoom) else storage.problem.replace("Prüfstand","Spielstand"))
@@ -409,15 +571,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index==MOUSE_BUTTON_RIGHT:
 			_key(KEY_ESCAPE)
 		elif event.button_index==MOUSE_BUTTON_LEFT:
-			if board.show_plan:
+			if board.help:
+				board.guide_click(event.position)
+			elif board.show_plan:
 				board.over(event.position)
 				board.pin = "" if board.pin==board.hovered else board.hovered
 				board.queue_redraw()
 			elif board.menu=="Handeln":
+				if board.decision and (event.double_click or Time.get_ticks_msec()-decision_opened<320):
+					return
 				_choose(board.choice(event.position))
 		elif event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			var diff := 1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1
-			if board.menu:
+			if board.help:
+				board.turn_page(diff)
+			elif board.menu:
 				_scroll(diff)
 			elif not board.show_plan and not board.help:
 				zoom = clampf(zoom+2*diff,12,38)

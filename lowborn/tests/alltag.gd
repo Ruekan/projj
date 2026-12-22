@@ -183,6 +183,33 @@ func locks() -> void:
 	check(not ready(g,"cross",c),"S01 · mit Eisen kein Balkon")
 
 
+func pickup_hints() -> void:
+	var c := at(1110,"B-054","b054.saal",Game.LENZ)
+	var g := setup(c)
+	var action := "pocket/cash/"+Game.LENZ
+	c.people[Game.LENZ] = 1.66
+	check(g.pocket_reason(c,Game.LENZ).contains("1,65") and not ready(g,action,c),"Tasche · Abstand statt Zugriff")
+	c.people[Game.LENZ] = 1.65
+	check(g.pocket_reason(c,Game.LENZ).is_empty() and ready(g,action,c),"Tasche · Reichweite inklusive Grenze")
+	c.moving = true
+	check("stehen" in g.pocket_reason(c,Game.LENZ) and not ready(g,action,c),"Tasche · bewegtes Ziel")
+	c.moving = false
+	g.data.items[Game.CARGO].holder = "player"
+	check("Hände" in g.pocket_reason(c,Game.LENZ) and not ready(g,action,c),"Tasche · Last zuerst ablegen")
+	g.data.items[Game.CARGO].holder = "B-005"
+	g.data.alert[Game.LENZ] = 100
+	check("aufgebracht" in g.pocket_reason(c,Game.LENZ) and not ready(g,action,c),"Tasche · Unruhe erklärt")
+	g.data.alert.clear()
+	perform(g,action,c)
+	check(g.data.cash==0 and ready(g,"cancel",c) and ready(g,"confirm",c),"Tasche · vor Bestätigung kein Kupfer")
+	var saved := loaded(g,c)
+	perform(g,"cancel",c)
+	check(g.data.cash==0 and g.data.alert[Game.LENZ]>0,"Tasche · Abbruch lässt Unruhe")
+	c.time = saved.data.time
+	perform(saved,"confirm",c)
+	check(saved.data.cash==2 and not ready(saved,"confirm",c),"Tasche · nach Laden nur einmal einstecken")
+
+
 func pocket() -> void:
 	var c := at(1110,"B-054","b054.saal",Game.LENZ)
 	var g := setup(c)
@@ -532,6 +559,7 @@ func _initialize() -> void:
 	life()
 	window()
 	locks()
+	pickup_hints()
 	pocket()
 	search()
 	seal()

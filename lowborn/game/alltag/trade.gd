@@ -160,7 +160,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 	if ctx.get("well",false) or water or (counter and _free_food(house)):
 		_option(list,"drink","Wasser trinken","Kostenlos · 1 Min")
 	if _free_food(house) and counter:
-		var reason := "Die nächste Schale gibt es später" if int(data.next_meal)>int(data.time) else ""
+		var reason := "Nächste Schale in %d Min"%(int(data.next_meal)-int(data.time)) if int(data.next_meal)>int(data.time) else ""
 		_option(list,"soup","Schale vom Ausgabetisch nehmen","Stiftung · hier essen · 12 Min",reason)
 	if _bed(ctx):
 		_option(list,"rest","Zwei Stunden ausruhen","Deine Sachen bleiben bei dir",_bed_limit(ctx,120))
@@ -186,7 +186,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			work_reason = "Aufträge von 6 bis 16 Uhr"
 		elif int(data.accounts.freight)<3 or int(data.supply.stock.loads)<1:
 			work_reason = "Keine bezahlbare Last"
-		_option(list,"work","Lastenzettel · nach B-002","Bis 18 Uhr am Eingang · 3 K · beide Hände belegt",work_reason)
+		_option(list,"work","Lastenzettel · nach B-002","3 Min · vor 18 Uhr am Eingang abgeben · 3 K · beide Hände voll",work_reason)
 	if _carried(CARGO) and (front or (ctx.room=="b002.stube" and ctx.desk)) and house in ["B-002","B-005","B-064"]:
 		if house=="B-002":
 			_option(list,"deliver","Last am markierten Platz ablegen · 3 K","Lohn aus dem hinterlegten Beutel · 5 Min")
@@ -194,7 +194,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			_option(list,"unload","Auftrag zurückgeben","Ohne Lohn · 2 Min")
 	if house=="B-064" and front and hour>=450 and hour<630 and int(data.court_until)<=int(data.time):
 		if int(data.court_day)!=floori(float(data.time)/DAY):
-			_option(list,"courier","Lieferbrief zur Hofküche","B-184 · bis 12 Uhr · 3 K",_check_funds(0) if int(data.accounts.court)>=3 else "Hofkasse leer")
+			_option(list,"courier","Lieferbrief zur Hofküche","Vor 12 Uhr in B-184 abgeben · 3 K · Brief gilt am Hoftor",_check_funds(0) if int(data.accounts.court)>=3 else "Hofkasse leer")
 	if house=="B-184" and inside and ctx.room=="b184.stube" and _carried("pass.court") and int(data.time)<int(data.court_until):
 		_option(list,"report","Lieferbrief abgeben","3 K · Recht auf Rückweg")
 	if opened and ((house in BAKERIES and counter) or ctx.get("stall",false)) and _item(BREAD).holder in ["stand","eaten"]:
@@ -203,7 +203,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			reason = "Stand leer · nächste Lieferung abwarten"
 		elif reason.is_empty():
 			reason = _capacity(BREAD)
-		_option(list,"bread","Brot kaufen · 2 K","Eine Portion · 1 Last",reason)
+		_option(list,"bread","Brot kaufen · 2 K","Eine Portion · 1 Last · danach mit Leertaste essen",reason)
 	if opened and counter and house in ["B-006","B-080"] and _item(SOLES).holder=="shop":
 		_option(list,"shoes","Weiche Sohlen kaufen · 6 K","Dämpfen leichte Schritte",_check_funds(6))
 	if house=="B-078":
@@ -213,7 +213,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			if exhausted():
 				room = "Erschöpft · erst essen, trinken oder ruhen"
 			_option(list,"buy","Eisenbarren kaufen · 8 K","Beide Hände · 5 Last",room if not room.is_empty() else _check_funds(8))
-			_option(list,"loan","Barren zum Amboss tragen","Hannos Auftrag · 4 K bei Abgabe","Kasse leer" if int(data.accounts[HANNO])<4 else room)
+			_option(list,"loan","Barren zum Amboss tragen","In die Werkstatt · am Amboss mit Leertaste ablegen · 4 K","Kasse leer" if int(data.accounts[HANNO])<4 else room)
 		if smith and (_item(KIT).holder=="shop" or (_carried(KIT) and int(data.uses)==0)):
 			var room := _capacity(KIT) if not _carried(KIT) else ""
 			_option(list,"kit","Werkzeug kaufen · 8 K","Zwölf Versuche am Schloss",room if not room.is_empty() else _check_funds(8))
@@ -234,7 +234,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			var obj := _item(id)
 			if not obj.loan and obj.group.is_empty() and id not in [BREAD,SOLES,KIT,"pass.court"]:
 				_option(list,"offer/"+person+"/"+id,"%s · %s anbieten"%[BUYERS[person][0],obj.name],
-					"Angebot einholen · auffällige Ware kann gemeldet werden")
+					"1/2 · Erst Preis erfragen · auffällige Ware kann gemeldet werden")
 		if person==FENNA and int(data.contacts.get(FENNA,0))>=2 and not data.introduced:
 			_option(list,"intro","Fenna um Vorstellung bitten","Ein ruhiger Ort bei Mira")
 
@@ -246,7 +246,8 @@ func _purchase(id: String,account: String,amount: int) -> Dictionary:
 	obj.stolen = false
 	obj.loan = false
 	_charge(account,amount,obj.name,id)
-	return _result("%s · −%d K"%[obj.name,amount],1)
+	var next := " · Leertaste zum Essen" if id==BREAD else ""
+	return _result("%s · −%d K"%[obj.name,amount]+next,1)
 
 
 func _trade(action: String,ctx: Dictionary) -> Dictionary:

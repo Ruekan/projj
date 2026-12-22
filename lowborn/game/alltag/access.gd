@@ -118,7 +118,7 @@ func _door_actions(ctx: Dictionary,list: Array) -> void:
 			var reason := "Hände voll" if not _hands() else ""
 			if not _carried(KIT) or int(data.uses)<=0:
 				reason = "Werkzeug bei Hanno · B-078"
-			_option(list,"probe","Schloss versuchen · unerlaubt","Abtasten · 1 Min · hörbar",reason)
+			_option(list,"probe","Schloss abtasten · unerlaubt","1/3 · 1 Min · hörbar · verbraucht einen Werkzeugversuch",reason)
 	if climb or kind=="cellar" or state.touched or (not ctx.allowed and not state.locked):
 		var reason := ""
 		if climb and heavy:
@@ -209,24 +209,37 @@ func _moving(ctx: Dictionary,id: String) -> bool:
 	return ctx.get("moving",false)
 
 
+func pocket_reason(ctx: Dictionary,id: String) -> String:
+	if float(ctx.people.get(id,INF))>REACH:
+		return "Näher heran · höchstens %s m"%("%.2f"%REACH).replace(".",",")
+	if _moving(ctx,id):
+		return "Warte, bis die Person stehen bleibt"
+	if _alert(id)>=100:
+		return "Zu aufgebracht · Abstand halten und warten"
+	if not _hands():
+		return "Beide Hände voll · erst Last ablegen"
+	if int(data.purses.get(id,2))<=0 and _held(id).is_empty():
+		return "Tasche leer"
+	return ""
+
+
+func _grip_alert() -> int:
+	return 15 if _trained("pocket") else 30
+
+
 func _pocket_actions(ctx: Dictionary,list: Array) -> void:
 	var target := _pocket(ctx)
 	if target.is_empty():
 		return
 	var cash := int(data.purses.get(target,2))
-	var reason := "" if _hands() else "Keine freie Hand"
-	if _moving(ctx,target):
-		reason = "Die Person bewegt sich"
-	elif _alert(target)>=100:
-		reason = "Zu aufgebracht"
-	var hint := "Unerlaubt · 2 Min · Unruhe %d/100"%_alert(target)
-	if _trained("pocket"):
-		hint += " · Wendung früh erkennbar"
+	var reason := pocket_reason(ctx,target)
+	var hint := "1/2 · Unerlaubter Griff · 1 Min · Unruhe %d/100 (+%d)"%[_alert(target),_grip_alert()]
 	if cash>0:
-		_option(list,"pocket/cash/"+target,"Tasche · %d K wählen"%cash,hint,reason)
-	for id: String in _held(target):
-		_option(list,"pocket/"+id+"/"+target,"Tasche · "+_item(id).name,hint,reason)
-	if cash==0 and _held(target).is_empty():
+		_option(list,"pocket/cash/"+target,"Taschendiebstahl · %d Kupfer wählen"%cash,hint,reason)
+	var pieces := _held(target)
+	for id: String in pieces:
+		_option(list,"pocket/"+id+"/"+target,"Taschendiebstahl · "+_item(id).name,hint,reason if reason else _capacity(id))
+	if cash==0 and pieces.is_empty():
 		_option(list,"empty","Tasche leer","Keine Gelegenheit","Kein Inhalt")
 
 
@@ -247,12 +260,12 @@ func _search_actions(ctx: Dictionary,list: Array) -> void:
 		if obj.holder!=ctx.house or (LOCATIONS.has(id) and not ctx.room in LOCATIONS[id]):
 			continue
 		count += 1
-		_option(list,"search/"+id,"Fach durchsuchen · "+obj.name,"Unerlaubt · 2 Min · %d Last"%obj.weight,_capacity(id))
+		_option(list,"search/"+id,"Fach durchsuchen · "+obj.name,"1/2 · Unerlaubt · 1 Min suchen, 1 Min einstecken · %d Last"%obj.weight,_capacity(id))
 	if not fixed and (not ctx.has("deposit") or ctx.deposit.room==ctx.room):
 		var id := _find(ctx)
 		if not data.items.has(id) or _item(id).holder==ctx.house:
 			count += 1
-			_option(list,"search/"+id,"Fach durchsuchen · unerlaubt","2 Min · ein kleines Stück","Keine freie Hand" if not _hands() else "")
+			_option(list,"search/"+id,"Fach durchsuchen · unerlaubt","1/2 · 1 Min suchen, 1 Min einstecken · kleines Stück","Keine freie Hand" if not _hands() else "")
 	if count==0:
 		_option(list,"empty","Kein greifbares Stück","Fach leer","Keine Ware hier")
 
@@ -270,7 +283,7 @@ func _attempt(action: String,ctx: Dictionary) -> Dictionary:
 	var job := {"type":parts[0],"target":who,"room":ctx.room,"house":ctx.house,"shift":_shop_shift(ctx),
 		"allowed":ctx.allowed,"stage":1,"moving":_moving(ctx,who) if pocket else false}
 	if pocket:
-		data.alert[who] = mini(100,_alert(who)+(15 if _trained("pocket") else 30))
+		data.alert[who] = mini(100,_alert(who)+_grip_alert())
 	_reserve(id,job)
 	var title: String = _item(id).name if id!="cash" else "Kupfer"
 	var r := _result("Griff bereit · "+title+" einstecken oder abbrechen?",1)
@@ -312,9 +325,9 @@ func _job_error(ctx: Dictionary) -> String:
 		return "Schichtwechsel · Zugriff neu prüfen"
 	if j.type=="pocket":
 		if _pocket(ctx)!=j.target or _moving(ctx,j.target):
-			return "Das Ziel hat sich entfernt"
+			return "Person bewegt sich oder ist zu weit weg · nichts genommen"
 		if _alert(j.target)>=100:
-			return "Zu aufgebracht · Griff abgebrochen"
+			return "Unruhe bei 100 · Griff abgebrochen, nichts genommen"
 	elif not ctx.desk:
 		return "Fach außer Reichweite"
 	if j.item=="cash":

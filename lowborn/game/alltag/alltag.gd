@@ -129,18 +129,23 @@ func restore(raw: Dictionary,ctx: Dictionary) -> bool:
 
 func _jobs(list: Array) -> void:
 	var j: Dictionary = data.job
-	_option(list,"cancel","Abbrechen","Kein Griff · Geräusche bleiben")
+	var cancel := "Nichts nehmen · der Versuch kann bemerkt worden sein"
+	if j.type=="sale":
+		cancel = "Du behältst die Ware und erhältst kein Geld"
+	elif j.type=="probe":
+		cancel = "Das Schloss bleibt zu · der Werkzeugversuch ist verbraucht"
+	_option(list,"cancel","Abbrechen",cancel)
 	match j.type:
 		"sale":
-			_option(list,"confirm","Für %d K übergeben"%j.price,"Quittung gegen Ware")
+			_option(list,"confirm","Für %d K übergeben"%j.price,"1 Min · Ware abgeben und Kupfer erhalten")
 		"probe":
 			if int(j.stage)==1:
-				_option(list,"hold","Halten","1 Min · hörbar")
+				_option(list,"hold","Werkzeug halten","2/3 · 1 Min · hörbar · danach die Kerbe wählen")
 			else:
-				_option(list,"align","Kerbe bestätigen","1 Min · Werkzeug in Position")
-				_option(list,"adjust","Seitlich nachsetzen","Geübt" if _trained("lock") else "Riskant · Werkzeug verkantet")
+				_option(list,"align","Kerbe bestätigen","3/3 · 1 Min · öffnet das Schloss, die Tür bleibt zu")
+				_option(list,"adjust","Seitlich nachsetzen","3/3 · geübt" if _trained("lock") else "3/3 · ungeübt · Werkzeug verkantet laut")
 		_:
-			_option(list,"confirm","Einstecken · Diebstahl","1 Min · endgültige Entnahme")
+			_option(list,"confirm","Einstecken · Diebstahl","1 Min · die Beute wechselt endgültig in deine Tasche")
 
 
 func _options(ctx: Dictionary) -> Array:
@@ -259,17 +264,17 @@ func status(ctx: Dictionary) -> Array:
 	var s: Dictionary = data.supply.stock
 	var list := [summary(ctx),"18 Jahre · geflickter Rock · "+("weiche Sohlen" if soft() else "abgetragene Schuhe")]
 	if exhausted():
-		list.append("Du bist erschöpft · trink, iss oder ruh dich aus.")
+		list.append("Ab 85 kein Sprint oder Lastenauftrag · trinken, essen oder ruhen")
 	for id: String in _held("player"):
 		var obj := _item(id)
 		var kind := "fremd" if obj.stolen else ("anvertraut" if obj.loan else "deins")
 		list.append("%s · %s · %d Last"%[obj.name,kind,obj.weight])
 	if _carried(KIT):
-		list.append("Werkzeug · %d Versuche"%data.uses)
+		list.append("Werkzeug · %d Versuche · Ersatz bei Hanno in B-078"%data.uses)
 	if _carried(CARGO):
-		list.append("Last nach B-002 bis 18 Uhr · 3 K")
+		list.append("Last vor 18 Uhr bei B-002 abgeben · 3 K · Rückgabe an B-005 oder B-064")
 	if _carried("pass.court"):
-		list.append("Brief zur Hofküche B-184 bis 12 Uhr")
+		list.append("Brief vor 12 Uhr in B-184 abgeben · Leertaste in der Hofküche")
 	if int(data.rent)>int(data.time):
 		list.append("Mietstube B-109 bis Tag %d"%(1+floori(float(data.rent)/DAY)))
 	elif not _held("claim").is_empty():

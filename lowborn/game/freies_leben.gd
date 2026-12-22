@@ -130,7 +130,7 @@ func cycle() -> String:
 	ids.sort()
 	if ids.is_empty():
 		area.target = ""
-		return "Niemand in Reichweite."
+		return "Kein Ziel in der Nähe. Geh auf weniger als 3,8 m heran."
 	area.target = ids[(ids.find(c.target)+1)%ids.size()]
 	return life.residents[area.target].person.title
 
@@ -256,6 +256,9 @@ func act(id: String) -> bool:
 				return false
 		_spend(int(out.get("minutes",0)))
 		_assign()
+		# Eine gleichzeitige Zeugenaussage darf den Ausgang der Übergabe nicht verdecken.
+		if id=="a.confirm" and not out.get("blocked",false) and out.get("msg","") and message!=out.msg and message:
+			message = out.msg+"    /    "+message
 		return not out.get("blocked",false)
 	_record("Diese Gelegenheit ist vorbei.",true)
 	return false

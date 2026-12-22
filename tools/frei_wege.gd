@@ -274,6 +274,35 @@ func work() -> bool:
 	return false
 
 
+func pocket() -> bool:
+	var lenz := GameScene.Game.Life.LENZ
+	var action := "a.pocket/cash/"+lenz
+	var before := s.walker.minute
+	if s.game.context().target!=lenz or not "m" in s.board.guidance:
+		return false
+	if not await take(action,"tasche-wahl"): return false
+	expect(s.board.menu=="Handeln" and "Taschendiebstahl" in s.board.decision and "2 Kupfer" in s.board.detail,"Griff mit Ziel und Beute")
+	expect(s.game.day.data.cash==0 and s.walker.minute==before+1,"Vor Bestätigung keine Beute")
+	await snap("tasche-griff")
+	await press(KEY_H)
+	expect(s.board.help and s.board.topic==1,"Passende Hilfe im Griff")
+	await snap("tasche-hilfe")
+	await press(KEY_ESCAPE)
+	expect(s.board.menu=="Handeln" and not s.game.day.data.job.is_empty(),"Hilfe schließt nur sich selbst")
+	await press(KEY_ESCAPE)
+	expect("Unruhe bleibt" in s.board.message,"Hinweis auf verbleibende Unruhe")
+	expect(s.game.day.data.job.is_empty() and s.game.day.data.cash==0 and s.game.day.data.alert.get(lenz,0)>0,"Esc bricht Versuch ab")
+	await press(KEY_O)
+	if not await take(action): return false
+	await press(KEY_F)
+	expect(s.game.day.data.cash==2 and s.game.day.data.job.is_empty() and "Eingesteckt" in s.board.message,"F steckt genau einmal ein und meldet das Ergebnis")
+	await press(KEY_F)
+	expect(s.game.day.data.cash==2,"Keine zweite Buchung")
+	await snap("tasche-erfolg")
+	await press(KEY_O)
+	return s.game.day.data.cash==0 and s.walker.minute==before
+
+
 func theft() -> bool:
 	if not await interior(""): return false
 	if not await arrive("B-051"): return false
@@ -282,6 +311,29 @@ func theft() -> bool:
 	await press(KEY_E)
 	note("innen")
 	if s.walker.room!="b051.laden": return false
+	# Zwischen der Tür und Lenz gibt es zwei Grenzen. Erst erscheint das Ziel,
+	# dann wird der Griff möglich. Beide mit echten Schritten überschreiten.
+	var lenz := GameScene.Game.Life.LENZ
+	var c := s.game.context()
+	expect(c.people.has(lenz) and c.people[lenz]>3.8 and not c.target,"Noch außerhalb der Zielwahl")
+	if not await steer(Vector2(4,5.25)): return false
+	moveinput(Vector2.ZERO)
+	for i in range(10): await physics_frame
+	c = s.game.context()
+	print("Zielabstand ",c.distance)
+	expect(c.target==lenz and c.distance>1.65 and c.distance<=3.8,"Sichtbar, aber zu weit zum Greifen")
+	await press(KEY_SPACE)
+	var distant := s.board.options.any(func(a: Dictionary) -> bool: return a.id=="guide.range" and "1,65" in a.disabled)
+	expect(distant and "1,65" in s.board.guidance,"Abstandsgrund am Weg zur Auslage")
+	if distant:
+		while s.board.options[s.board.cursor].id!="guide.range": await press(KEY_DOWN)
+		await press(KEY_ENTER)
+		expect(s.board.menu=="Handeln" and not s.game.day.data.job,"Außer Reichweite kein Griff")
+		await press(KEY_H)
+		expect(s.board.topic==1 and s.board.help,"Hilfe zum gesperrten Griff")
+		await press(KEY_ESCAPE)
+	await snap("tasche-abstand")
+	await press(KEY_ESCAPE)
 	var table := s.walker.book.bounds[s.walker.room].get_center()+Vector2(1.35,0)
 	if not await steer(table,0.13): return false
 	moveinput(Vector2.ZERO)
@@ -289,7 +341,9 @@ func theft() -> bool:
 	note("am Fach")
 	await snap("lenz")
 	await press(KEY_P)
+	expect(await pocket(),"Taschendiebstahl abbrechen und bestätigen")
 	if not await take("a.search/cloth.01","tuch"): return false
+	expect("Fach" in s.board.decision and s.board.menu=="Handeln","Fach öffnet die zweite Wahl")
 	await press(KEY_ESCAPE)
 	note("Abbruch")
 	expect(s.game.day.data.items["cloth.01"].holder=="B-051" and s.game.day.data.job.is_empty(),"Abbruch lässt Tuch im Laden")
@@ -308,6 +362,8 @@ func theft() -> bool:
 	evidence()
 	await snap("fenna")
 	if await take("a.offer/npc.fence.fenna/cloth.01","fennaangebot"):
+		expect("Verkauf" in s.board.decision and "5 Kupfer" in s.board.detail,"Preis vor der Übergabe")
+		await snap("verkauf-preis")
 		await take("a.confirm")
 	evidence()
 	if not await arrive("B-001"): return false

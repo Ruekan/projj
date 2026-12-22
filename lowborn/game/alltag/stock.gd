@@ -223,5 +223,8 @@ func _stop(reason: String) -> Dictionary:
 
 
 func _cancel() -> Dictionary:
+	var pocket: bool = data.job.get("type","")=="pocket"
 	_release()
+	if pocket:
+		return _result("Griff abgebrochen · nichts genommen · Unruhe bleibt")
 	return _result("Abgebrochen · nichts übertragen")
