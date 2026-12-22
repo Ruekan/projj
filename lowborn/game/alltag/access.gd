@@ -15,11 +15,13 @@ func access(ctx: Dictionary) -> bool:
 	var place: String = ctx.house
 	var now := int(data.time)
 	var to: String = ctx.get("to","")
+	if place!="B-001" and not ctx.inside and not _front(ctx):
+		return false
 	match place:
 		"B-001":
 			return true
 		ROOMS:
-			return now<int(data.rent)
+			return now<int(data.rent) and to in ["","b109.stube","b109.oben"]
 		"B-054":
 			return to=="b054.gast" and now<int(data.guest)
 		"B-017":
@@ -278,6 +280,8 @@ func _attempt(action: String,ctx: Dictionary) -> Dictionary:
 
 
 func _shop_shift(ctx: Dictionary) -> bool:
+	if ctx.house=="B-051" and ctx.get("away",{}).has(LENZ):
+		return false
 	if ctx.house=="B-051" and ctx.get("life")!=null:
 		return ctx.life.shop_open()
 	return ctx.house in ["B-051","B-052","B-078","B-158"] and int(data.time)%DAY in range(480,1080)
@@ -357,6 +361,7 @@ func _finish(action: String,ctx: Dictionary) -> Dictionary:
 	var value := 2
 	var title := "2 K"
 	var owner := who
+	var noise := 2 if pocket else (3 if _trained("search") else 4)
 	if id=="cash":
 		data.purses[who] = 0
 		data.loot[who] = int(data.loot.get(who,0))+2
@@ -377,7 +382,7 @@ func _finish(action: String,ctx: Dictionary) -> Dictionary:
 		_skill("search",id)
 	_release()
 	var r := _result("Eingesteckt · "+title,1)
-	r.crime = _crime("theft",id,owner,2 if pocket else 4,value)
+	r.crime = _crime("theft",id,owner,noise,value)
 	r.crime.pocket = pocket
 	return r
 

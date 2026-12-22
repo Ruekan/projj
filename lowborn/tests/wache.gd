@@ -231,7 +231,9 @@ func _trial(pay: bool) -> void:
 		_advance(i)
 	check(ctx.daily.jail and ctx.daily.items.own.holder=="custody","Aufnahme")
 	if pay:
+		ctx.daily.loot[Life.RIKA] = 6
 		watch.act("watch.pay",ctx)
+		check(ctx.daily.loot[Life.RIKA]==4,"Ausgegebene Kupfer bleiben nicht im Beutel")
 		watch.act("watch.pay",ctx)
 		check(ctx.daily.cash==4 and watch.data.treasury==4,"Eine Zahlung")
 	else:
@@ -314,6 +316,104 @@ func _reinforce() -> void:
 	check(watch.posts(ctx).has("npc.stadt.148"),"Hofhilfe angekommen")
 
 
+func _faces() -> void:
+	_start(540)
+	ctx.inside = true
+	ctx.room = "b051.laden"
+	ctx.house = "B-051"
+	ctx.people = {Life.LENZ:2.0}
+	ctx.coords = {Life.LENZ:Vector2(3,1)}
+	ctx.pos = Vector2(1,1)
+	ctx.faces = {Life.LENZ:Vector2.LEFT}
+	check(watch.risk(ctx).seen,"Blick des sichtbaren Bewohners")
+	ctx.faces[Life.LENZ] = Vector2.RIGHT
+	watch.crime({"kind":"noise","noise":7},ctx)
+	check(not watch.risk(ctx).seen,"Geräusch hinter dem Rücken ergibt keinen Rundumblick")
+	var clue: Dictionary = watch.data.sounds[Life.LENZ]
+	var at := Vector2(3,1)
+	check(Watch.Senses.listen(clue,ctx.room,at,clue.tick)==Vector2.ZERO,"Keine rückwirkende Drehung")
+	check(Watch.Senses.listen(clue,ctx.room,at,clue.tick+1)==Vector2.LEFT,"Blick zum gehörten Ort")
+	check(Watch.Senses.listen(clue,"",at,clue.tick+1)==Vector2.ZERO,"Keine Drehung durch die Wand")
+	check(Watch.Senses.listen(clue,ctx.room,at,clue.tick+13)==Vector2.ZERO,"Blick kehrt zurück")
+	ctx.faces[Life.LENZ] = Vector2.LEFT
+	ctx.away = {Life.LENZ:true}
+	check(watch.risk(ctx).seen,"Sichtbare Boten bleiben Zeugen")
+	ctx.inside = false
+	ctx.room = ""
+	ctx.people.clear()
+	ctx.pos = atlas.points["41"]+Vector2.RIGHT*2
+	ctx.coords = {MARA:atlas.points["41"]}
+	ctx.faces = {MARA:Vector2.LEFT}
+	check(not watch.risk(ctx).seen,"Wachblick entspricht der Darstellung")
+	ctx.faces[MARA] = Vector2.RIGHT
+	check(watch.risk(ctx).seen,"Wache wendet sich um")
+
+
+func _resume() -> bool:
+	var loaded := Watch.new()
+	ctx.daily = JSON.parse_string(JSON.stringify(ctx.daily))
+	var raw: Dictionary = JSON.parse_string(JSON.stringify(watch.data))
+	var valid := loaded.restore(raw,ctx)
+	check(valid,"Wiederaufnahme von Griff oder Botenlauf")
+	if valid:
+		watch = loaded
+	return valid
+
+
+func _evidence(finish: String,resume: String) -> Array:
+	_start(540)
+	ctx.inside = true
+	ctx.room = "b051.laden"
+	ctx.house = "B-051"
+	ctx.people = {Life.LENZ:1.0}
+	ctx.coords = {Life.LENZ:Vector2(2,1)}
+	ctx.pos = Vector2(1,1)
+	ctx.faces = {Life.LENZ:Vector2.LEFT}
+	ctx.daily.job = {"type":"search","since":540,"item":"cloth.01"}
+	watch.crime({"kind":"attempt","item":"cloth.01","owner":Life.LENZ,"noise":4},ctx)
+	_advance(541)
+	check(watch.couriers(ctx).is_empty(),"Besitzer beobachtet den laufenden Griff")
+	if resume=="job" and not _resume():
+		return []
+	ctx.daily.job = {}
+	if finish!="abort":
+		if finish=="hidden":
+			ctx.faces[Life.LENZ] = Vector2.RIGHT
+		watch.crime({"kind":"theft","item":"cloth.01","owner":Life.LENZ,"noise":4},ctx)
+	else:
+		watch.advance(ctx)
+	if resume=="mail" and not _resume():
+		return []
+	var note: Dictionary = watch.data.files[watch.data.visit]
+	check(watch.couriers(ctx).has(Life.LENZ) and watch.data.mail.size()==1,"Eine gebündelte Meldung")
+	check(note.fee==0,"Kein Urteil vor der Ankunft")
+	ctx.people.clear()
+	_advance(600)
+	check(note.fee==(12 if finish=="seen" else 8),"Nur die beobachtete Handlung zählt · "+finish)
+	var evidence := [int(note.fee),int(note.expires),note.public,note.items.duplicate()]
+	for trace: Dictionary in note.witnesses:
+		evidence.append([trace.who,trace.kind,trace.named,trace.delivered.duplicate()])
+	return evidence
+
+
+func _conclusion() -> void:
+	for finish: String in ["abort","hidden","seen"]:
+		var direct := _evidence(finish,"")
+		check(_evidence(finish,"job")==direct,"Gleiche Beweislage nach Laden im Griff · "+finish)
+		check(_evidence(finish,"mail")==direct,"Gleiche Beweislage nach Laden auf dem Botenweg · "+finish)
+	_start(545)
+	ctx.pos = atlas.points["41"]
+	watch.crime({"kind":"entry","owner":Life.LENZ},ctx)
+	ctx.pos = atlas.points["41"]+watch.posts(ctx)[MARA].face*4.0
+	ctx.trapped = true
+	_advance(546)
+	check(not ctx.daily.jail and watch.data.warning.is_empty(),"Außer Reichweite keine Festsetzung")
+	_start(545)
+	ctx.pos = atlas.points["03"]
+	watch.crime({"kind":"entry","owner":Life.LENZ},ctx)
+	check(watch.couriers(ctx).is_empty() and not watch.data.mail.is_empty(),"Kein Botengang während des Tordienstes")
+
+
 func run() -> void:
 	atlas = load(Atlas.FILE)
 	book = load(Life.Book.FILE)
@@ -327,6 +427,8 @@ func run() -> void:
 	_reinforce()
 	_visits()
 	_senses()
+	_faces()
+	_conclusion()
 	_reports()
 	_trial(true)
 	_trial(false)

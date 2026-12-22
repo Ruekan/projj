@@ -192,6 +192,13 @@ func posts(ctx: Dictionary) -> Dictionary:
 	return out
 
 
+func courier(id: String,now: int) -> bool:
+	for mail: Dictionary in state.mail:
+		if mail.who==id and mail.begin>=0 and mail.back>now:
+			return true
+	return false
+
+
 func _reserve(post: String,now: int) -> bool:
 	# Ein Springer, der heute einen anderen Sitz deckt, ist nicht verfügbar.
 	if not roster(now).has(post):
@@ -218,7 +225,7 @@ func _reserve(post: String,now: int) -> bool:
 
 func _help(id: String,origin: String,post: String,now: int,until: int,gear: int,task: String) -> bool:
 	var r: Life.Resident = life.residents.get(id)
-	if not r or state.absent.has(id) or state.jobs.has(id) or not r.inside() or r.at!=origin:
+	if not r or state.absent.has(id) or state.jobs.has(id) or courier(id,now) or not r.inside() or r.at!=origin:
 		return false
 	if life.locks.has(origin+".front") or r.action() in ["Schlaf","Mittag"]:
 		return false

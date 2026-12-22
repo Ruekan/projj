@@ -19,6 +19,8 @@ func setup(service: Duty) -> void:
 
 func _actor(person: String,building: String) -> bool:
 	var r: Life.Resident = duty.life.residents.get(person)
+	if state.absent.has(person) or state.jobs.has(person) or duty.courier(person,duty.life.walker.minute):
+		return false
 	return r!=null and r.inside() and r.at==building and r.action() not in ["Schlaf","Mittag"]
 
 
@@ -147,6 +149,16 @@ func _sentence(ctx: Dictionary,pay: bool) -> Dictionary:
 		if ctx.daily.cash<h.amount:
 			return {"msg":"Nicht genug Kupfer für die Geldstrafe."}
 		ctx.daily.cash -= h.amount
+		# Wie beim Einkauf zuerst eigenes Geld verwenden. Bereits ausgegebene
+		# Beute darf später nicht vom nächsten Lohn ein zweites Mal abgehen.
+		var left := int(ctx.daily.cash)
+		for owner: String in ctx.daily.loot.keys():
+			var amount := mini(left,int(ctx.daily.loot[owner]))
+			if amount>0:
+				ctx.daily.loot[owner] = amount
+				left -= amount
+			else:
+				ctx.daily.loot.erase(owner)
 		ctx.daily.sum_fines += h.amount
 		state.treasury += h.amount
 		return _release(ctx,"Geldstrafe bezahlt")
@@ -212,7 +224,10 @@ func advance(ctx: Dictionary,nearby: int) -> Dictionary:
 		return {}
 	if h.stage=="escort":
 		if now-h.issued>180:
-			return _release(ctx,"Geleit ausgefallen")
+			# Ohne Geleit gab es weder eine Aufnahme noch ein Urteil.
+			ctx.daily.jail = false
+			state.hearing = {}
+			return {"msg":"Kein Geleit verfügbar. Du darfst gehen, die Meldung bleibt offen."}
 		if not h.escort:
 			var order := duty.dispatch(ctx,h.node,now+55,"Geleit")
 			if order:

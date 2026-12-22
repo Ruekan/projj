@@ -22,6 +22,8 @@ func setup(duty: Duty) -> void:
 
 func _at(id: String,building: String) -> bool:
 	var r: Life.Resident = life.residents.get(id)
+	if state.absent.has(id) or state.jobs.has(id) or service.courier(id,life.walker.minute):
+		return false
 	return r!=null and r.inside() and r.at==building and r.action()!="Schlaf"
 
 
@@ -49,9 +51,25 @@ func _node(ctx: Dictionary) -> String:
 
 
 func _queue(source: String,goal: String,who: String,kind: String,number: String,index: int,now: int) -> void:
+	# Ein Zeuge trägt die Aussagen desselben Besuchs gemeinsam zur Meldestelle.
+	if kind=="report":
+		for pending: Dictionary in state.mail:
+			if pending.who==who and pending.number==number and pending.begin<0:
+				return
 	state.mail.append({"source":source,"goal":goal,"who":who,"kind":kind,
 		"number":number,"index":index,"created":now,"begin":-1,"due":-1,"back":-1,
 		"nodes":[],"royal":false,"arrived":false})
+
+
+func _busy(mail: Dictionary,ctx: Dictionary) -> bool:
+	if mail.kind!="report":
+		return false
+	var trace: Dictionary = state.files[mail.number].witnesses[int(mail.index)]
+	var job: Dictionary = ctx.daily.get("job",{})
+	# Erst die laufende Handlung beobachten. Ein abgebrochener Versuch
+	# bleibt meldbar, aber nur ein wirklich gesehener Abschluss zählt mehr.
+	return trace.kind=="attempt" and job.get("type","") in ["search","pocket","probe"] and (
+		job.get("item","")==trace.item and int(job.get("since",-1))>=int(trace["when"]))
 
 
 func _send(mail: Dictionary,now: int) -> void:
@@ -80,6 +98,10 @@ func _send(mail: Dictionary,now: int) -> void:
 	# Die zweite Zustellung an Otto benötigt auch bei kurzem Weg Zeit für die Abschrift.
 	if mail.kind=="description":
 		steps = maxi(14,steps)
+	# Keine neue Tour mit absehbarer Überschneidung zur eigenen Übernahme.
+	for slot in range(now+6,now+2*steps+7):
+		if slot%360==0 and service.roster(slot).values().has(mail.who):
+			return
 	mail.begin = now
 	mail.due = now+steps
 	mail.back = mail.due+steps
@@ -89,6 +111,8 @@ func couriers(ctx: Dictionary) -> Dictionary:
 	var out := {}
 	var t := float(ctx.get("tick",int(ctx.time)*4))/4.0
 	for mail: Dictionary in state.mail:
+		if state.absent.has(mail.who) or state.jobs.has(mail.who) or service.seats.values().has(mail.who):
+			continue
 		if mail.begin<0 or mail.nodes.is_empty() or t>=mail.back:
 			continue
 		var path := life.routes.trace(PackedStringArray(mail.nodes),mail.royal,true)
@@ -142,7 +166,7 @@ func _incident(event: Dictionary,ctx: Dictionary) -> Dictionary:
 	if pocket and event.kind=="theft" and state.pocket:
 		var hand: Dictionary = state.files[state.pocket]
 		state.pocket = ""
-		if not hand.closed and hand.owner==owner and hand.target==event.get("item","") and int(ctx.time)-int(hand["when"])<=3:
+		if not hand.closed and hand.owner==owner and hand.target==event.get("item","") and int(ctx.time)-int(hand["when"])<=8:
 			return hand
 	var visitor: bool = (ctx.inside or ctx.house and event.kind in ["attempt","breakin"]) and not pocket and event.kind!="offer"
 	if visitor and state.visit and state.files.has(state.visit):
@@ -240,18 +264,24 @@ func _messages(ctx: Dictionary) -> void:
 	var now := int(ctx.time)
 	for mail: Dictionary in state.mail.duplicate():
 		if mail.arrived:
-			if now>=mail.back:
+			if now>=mail.back or state.absent.has(mail.who) or service.seats.values().has(mail.who):
 				state.mail.erase(mail)
 			continue
 		if now-mail.created>=2880:
 			state.mail.erase(mail)
+			continue
+		# Eine Dienstübernahme oder Krankheit unterbricht einen verspäteten Lauf.
+		if state.absent.has(mail.who) or state.jobs.has(mail.who) or service.seats.values().has(mail.who) or (
+				posmod(now,360)>=354 and service.roster(now+6).values().has(mail.who)):
+			mail.begin = -1
+			mail.nodes = []
 			continue
 		var blocked: bool = ctx.get("blocked",false) and ctx.get("door","") in ["",mail.source+".front",mail.goal+".front"]
 		if mail.begin<0:
 			var door: Dictionary = ctx.daily.get("doors",{}).get(mail.source+".front",{})
 			blocked = blocked or door.get("latched",false)
 		if mail.begin<0:
-			if not blocked:
+			if not blocked and not ctx.get("away",{}).has(mail.who) and not _busy(mail,ctx):
 				_send(mail,now)
 			if mail.begin<0:
 				continue
@@ -268,7 +298,9 @@ func _messages(ctx: Dictionary) -> void:
 			if not service.seats.has("W04"):
 				mail.back += 1
 				continue
-			_deliver(note,note.witnesses[mail.index],service.seats.W04,now,ctx)
+			for trace: Dictionary in note.witnesses:
+				if trace.who==mail.who and trace["when"]<=mail.begin:
+					_deliver(note,trace,service.seats.W04,now,ctx)
 		elif mail.kind=="description":
 			if not _at(FENCE,"B-071"):
 				mail.back += 1
@@ -310,8 +342,11 @@ func advance(ctx: Dictionary,sense: Dictionary,guards: Dictionary) -> void:
 	_messages(ctx)
 	var warning: Dictionary = state.warning
 	var tick := int(ctx.get("tick",now*4))
-	if warning and (warning.last+4<tick or not sense.witnesses.get(warning.who,{}).get("seen",false)):
-		state.warning = {}
+	if warning:
+		var eye: Dictionary = sense.witnesses.get(warning.who,{})
+		if warning.last+4<tick or not eye.get("known",false) or eye.get("distance",INF)>3.5 or (
+				not guards.has(warning.who) or not _authority(guards[warning.who],ctx)):
+			state.warning = {}
 	for number: String in state.files.keys():
 		var note: Dictionary = state.files[number]
 		if note.closed:
@@ -332,7 +367,7 @@ func advance(ctx: Dictionary,sense: Dictionary,guards: Dictionary) -> void:
 			note.response = ""
 		if note.review>=0 and note.review<=now:
 			note.reviewed = true
-		if note.expires>=0 and note.expires<=now:
+		if note.expires>=0 and note.expires<=now and number not in state.hearing.get("cases",[]):
 			note.closed = true
 			note.decision = "verjährt"
 			continue

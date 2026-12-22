@@ -11,6 +11,8 @@ const LODGING := ["B-001","B-003","B-054",ROOMS]
 
 
 func _available(ctx: Dictionary,id: String) -> bool:
+	if id==MIRA and not data.introduced:
+		return false
 	var place: Array = BUYERS[id]
 	var minute := int(data.time)%DAY
 	return minute>=int(place[2]) and minute<int(place[3]) and _contact(ctx,id,place[1])
@@ -21,6 +23,8 @@ func _knows(person: String,id: String) -> bool:
 
 
 func _quote(person: String,id: String) -> int:
+	if person==MIRA and not data.introduced:
+		return 0
 	if _item(id).loan or not _item(id).group.is_empty() or _item(id).value<=0:
 		return 0
 	if _knows(person,id):
@@ -100,7 +104,15 @@ func _free_food(house: String) -> bool:
 	return house=="B-002" or house=="B-003"
 
 
+func delivery() -> String:
+	if _carried("pass.court"):
+		return "B-184"
+	return "B-002" if _carried(CARGO) else ""
+
+
 func _bed(ctx: Dictionary) -> bool:
+	if not ctx.inside:
+		return false
 	var house: String = ctx.house
 	match house:
 		"B-001":
@@ -108,10 +120,18 @@ func _bed(ctx: Dictionary) -> bool:
 		"B-054":
 			return ctx.room=="b054.gast" and int(data.guest)>int(data.time)
 		ROOMS:
-			return int(data.rent)>int(data.time)
+			return ctx.room=="b109.oben" and int(data.rent)>int(data.time)
 		"B-003":
-			return true
+			return ctx.room=="b003.werk"
 	return false
+
+
+func _bed_limit(ctx: Dictionary,minutes: int) -> String:
+	if ctx.house=="B-054" and int(data.time)+minutes>=int(data.guest):
+		return "Das Gästebett ist nicht mehr so lange bezahlt"
+	if ctx.house==ROOMS and int(data.time)+minutes>=int(data.rent):
+		return "Verlängere zuerst deine Miete"
+	return ""
 
 
 func _stash(ctx: Dictionary) -> String:
@@ -119,7 +139,7 @@ func _stash(ctx: Dictionary) -> String:
 		return ""
 	if ctx.house=="B-001" and ctx.room in ["b001.fach","b001.boden"]:
 		return "straw"
-	if ctx.house==ROOMS and int(data.rent)>int(data.time):
+	if ctx.house==ROOMS and ctx.room in ["b109.stube","b109.oben"] and int(data.rent)>int(data.time):
 		return "chest"
 	return ""
 
@@ -129,22 +149,25 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 	var hour := int(data.time)%DAY
 	var opened := hour>=480 and hour<1080
 	var inside: bool = ctx.inside
+	var front := _front(ctx)
+	var counter: bool = front or (inside and ctx.room=="b"+house.right(3)+".stube")
 	var carrying := _held("player")
 	if _carried(BREAD):
 		_option(list,"eat","Brot essen","5 Min · eine Portion aus deiner Tasche")
 	if _carried(SOLES):
 		_option(list,"wear","Alte Schuhe anziehen" if soft() else "Weiche Sohlen anlegen","1 Min · hörbar auf Stein")
-	if house in ["B-001","B-002","B-003","B-005","B-054","B-064","B-109","B-184","B-229"] or ctx.get("well",false):
+	var water: bool = inside and ((ctx.get("feature","")=="Krug" and ctx.desk) or ctx.room=="b054.saal" or (counter and house in ["B-001","B-005","B-064","B-109","B-184","B-229"]))
+	if ctx.get("well",false) or water or (counter and _free_food(house)):
 		_option(list,"drink","Wasser trinken","Kostenlos · 1 Min")
-	if _free_food(house):
+	if _free_food(house) and counter:
 		var reason := "Die nächste Schale gibt es später" if int(data.next_meal)>int(data.time) else ""
-		_option(list,"soup","Eine Schale erbitten","Stiftung · hier essen · 12 Min",reason)
+		_option(list,"soup","Schale vom Ausgabetisch nehmen","Stiftung · hier essen · 12 Min",reason)
 	if _bed(ctx):
-		_option(list,"rest","Zwei Stunden ausruhen","Deine Sachen bleiben bei dir")
-		_option(list,"sleep","Acht Stunden schlafen","Hunger und Durst bleiben bestehen")
-	if house=="B-054" and int(data.guest)<=int(data.time):
+		_option(list,"rest","Zwei Stunden ausruhen","Deine Sachen bleiben bei dir",_bed_limit(ctx,120))
+		_option(list,"sleep","Acht Stunden schlafen","Hunger und Durst bleiben bestehen",_bed_limit(ctx,480))
+	if house=="B-054" and (front or ctx.room=="b054.saal") and int(data.guest)<=int(data.time):
 		_option(list,"inn","Gästebett nehmen · 2 K","Für die nächsten zwölf Stunden",_check_funds(2))
-	if house==ROOMS:
+	if house==ROOMS and counter:
 		_option(list,"rent","Stube für sieben Tage · 12 K","Eigenes Fach · Beleg bei Auszug",_check_funds(12))
 		for id: String in _held("claim"):
 			_option(list,"claim/"+id,"Gegen Beleg abholen · "+_item(id).name,"Aus deiner früheren Mietstube",_capacity(id))
@@ -155,49 +178,55 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 				_option(list,"store/"+id,"Verstecken · "+_item(id).name,"1 Min · Herkunft bleibt erhalten")
 		for id: String in _held(stash):
 			_option(list,"fetch/"+id,"Herausnehmen · "+_item(id).name,"1 Min · %d Last"%_item(id).weight,_capacity(id))
-	if house in ["B-005","B-064"] and not _carried(CARGO) and int(data.workday)!=floori(float(data.time)/DAY):
+	if front and house in ["B-005","B-064"] and _item(CARGO).holder=="B-005" and int(data.workday)!=floori(float(data.time)/DAY):
 		var work_reason := _capacity(CARGO)
-		if hour<360 or hour>=960:
+		if exhausted():
+			work_reason = "Erschöpft · erst essen, trinken oder ruhen"
+		elif hour<360 or hour>=960:
 			work_reason = "Aufträge von 6 bis 16 Uhr"
 		elif int(data.accounts.freight)<3 or int(data.supply.stock.loads)<1:
 			work_reason = "Keine bezahlbare Last"
-		_option(list,"work","Last nach B-002 übernehmen","Abgabe bis 18 Uhr · 3 K · beide Hände belegt",work_reason)
-	if _carried(CARGO) and house in ["B-002","B-005","B-064"]:
+		_option(list,"work","Lastenzettel · nach B-002","Bis 18 Uhr am Eingang · 3 K · beide Hände belegt",work_reason)
+	if _carried(CARGO) and (front or (ctx.room=="b002.stube" and ctx.desk)) and house in ["B-002","B-005","B-064"]:
 		if house=="B-002":
-			_option(list,"deliver","Last abgeben · 3 K","Lohn erst bei Abnahme · 5 Min")
+			_option(list,"deliver","Last am markierten Platz ablegen · 3 K","Lohn aus dem hinterlegten Beutel · 5 Min")
 		else:
 			_option(list,"unload","Auftrag zurückgeben","Ohne Lohn · 2 Min")
-	if house=="B-064" and hour>=450 and hour<630 and int(data.court_until)<=int(data.time):
+	if house=="B-064" and front and hour>=450 and hour<630 and int(data.court_until)<=int(data.time):
 		if int(data.court_day)!=floori(float(data.time)/DAY):
 			_option(list,"courier","Lieferbrief zur Hofküche","B-184 · bis 12 Uhr · 3 K",_check_funds(0) if int(data.accounts.court)>=3 else "Hofkasse leer")
-	if house=="B-184" and inside and _carried("pass.court") and int(data.time)<int(data.court_until):
+	if house=="B-184" and inside and ctx.room=="b184.stube" and _carried("pass.court") and int(data.time)<int(data.court_until):
 		_option(list,"report","Lieferbrief abgeben","3 K · Recht auf Rückweg")
-	if opened and (house in BAKERIES or ctx.get("stall",false)) and _item(BREAD).holder in ["stand","eaten"]:
+	if opened and ((house in BAKERIES and counter) or ctx.get("stall",false)) and _item(BREAD).holder in ["stand","eaten"]:
 		var reason := _check_funds(2)
 		if int(data.supply.stock.fresh)+int(data.supply.stock.old)==0:
 			reason = "Stand leer · nächste Lieferung abwarten"
 		elif reason.is_empty():
 			reason = _capacity(BREAD)
 		_option(list,"bread","Brot kaufen · 2 K","Eine Portion · 1 Last",reason)
-	if opened and house in ["B-006","B-080"] and _item(SOLES).holder=="shop":
+	if opened and counter and house in ["B-006","B-080"] and _item(SOLES).holder=="shop":
 		_option(list,"shoes","Weiche Sohlen kaufen · 6 K","Dämpfen leichte Schritte",_check_funds(6))
 	if house=="B-078":
 		var smith := opened and _contact(ctx,HANNO,"B-078")
 		if smith and _item(IRON).holder=="B-078":
 			var room := _capacity(IRON)
+			if exhausted():
+				room = "Erschöpft · erst essen, trinken oder ruhen"
 			_option(list,"buy","Eisenbarren kaufen · 8 K","Beide Hände · 5 Last",room if not room.is_empty() else _check_funds(8))
-			_option(list,"loan","Barren zum Amboss tragen","Hannos Auftrag · 4 K bei Abgabe",room)
+			_option(list,"loan","Barren zum Amboss tragen","Hannos Auftrag · 4 K bei Abgabe","Kasse leer" if int(data.accounts[HANNO])<4 else room)
 		if smith and (_item(KIT).holder=="shop" or (_carried(KIT) and int(data.uses)==0)):
 			var room := _capacity(KIT) if not _carried(KIT) else ""
 			_option(list,"kit","Werkzeug kaufen · 8 K","Zwölf Versuche am Schloss",room if not room.is_empty() else _check_funds(8))
-		if _carried(IRON) and _item(IRON).owner==HANNO:
+		if _carried(IRON) and _item(IRON).owner==HANNO and (front or ctx.room in ["b078.laden","b078.werk","b078.lager"]):
 			_option(list,"return","Barren zurückgeben","Auch nach Feierabend · 1 Min")
 			if _item(IRON).loan and ctx.room=="b078.werk" and ctx.desk:
 				_option(list,"forge","Am Amboss ablegen · 4 K","Lohn gegen Abnahme", "" if int(data.accounts[HANNO])>=4 else "Kasse leer")
 	if _carried(IRON) and _item(IRON).loan:
 		_option(list,"keep","Barren unterschlagen","Unerlaubt · fremdes Eigentum")
-	if ctx.get("near","")==FENNA or house=="B-017":
+	if not ctx.get("away",{}).has(FENNA) and (ctx.get("near","")==FENNA or _contact(ctx,FENNA,"B-017")):
 		_option(list,"tip","Nach dem Ankauf fragen","Fenna Nacht · Aschenwinkel")
+	if house=="B-019" and counter and not data.introduced:
+		_option(list,"intro_info","Mira verlangt eine Vorstellung","Zweimal an Fenna in B-017 verkaufen, dann um Vorstellung bitten")
 	for person: String in BUYERS:
 		if not _available(ctx,person):
 			continue
@@ -267,9 +296,9 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 		"deliver":
 			_move(CARGO,"B-005")
 			_item(CARGO).loan = false
-			_goods("soup",1,"Anlieferung an Luz")
-			_charge("wages",-3,"Luz · Lastendienst",CARGO)
-			return _result("Last abgenommen · +3 K",5)
+			_goods("soup",1,"Lieferplatz B-002")
+			_charge("wages",-3,"Lastenzettel · B-002",CARGO)
+			return _result("Last abgelegt · 3 K aus dem Lohnbeutel",5)
 		"courier":
 			_move("pass.court","player")
 			data.court_day = floori(float(data.time)/DAY)
@@ -312,6 +341,7 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 			_item(IRON).stolen = false
 			_move(IRON,"anvil" if action=="forge" else "B-078")
 			if action=="forge":
+				_item(IRON).delivered = data.time
 				_charge(HANNO,-4,"Amboss",IRON)
 				return _result("Barren am Amboss · +4 K",1)
 			_receipt("Rückgabe",0,IRON)
@@ -319,11 +349,13 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 		"offer":
 			return _offer(parts[1],parts[2])
 		"tip":
-			return _result("Fenna kauft von 16 bis 21 Uhr in B-017 · Ruhetag Mittwoch")
+			return _result("Fenna · B-017, 16–21 Uhr, mittwochs frei. Nach zwei Verkäufen stellt sie dich Mira vor.")
+		"intro_info":
+			return _result("Mira kauft erst nach Fennas Empfehlung. Zwei Verkäufe in B-017, dann um Vorstellung bitten.")
 		"intro":
 			data.introduced = true
 			data.contacts[MIRA] = 1
-			return _result("Mira empfängt dich jetzt im Hinterzimmer von B-019",3)
+			return _result("Mira kennt dich jetzt · Ankauf in B-019 von 8 bis 18 Uhr",3)
 	return _deny("Diese Gelegenheit ist vorbei")
 
 
@@ -334,8 +366,12 @@ func _cancel_work() -> void:
 	_goods("loads",1,"Last zurück")
 
 
-func _trade_clock() -> void:
+func _trade_clock(ctx: Dictionary) -> void:
 	var now := int(data.time)
+	var bar := _item(IRON)
+	if bar.holder=="anvil" and now%DAY in [480,720,960] and int(bar.get("delivered",-DAY))<now-now%DAY and _has_shift(ctx,HANNO,"B-078"):
+		# Der Barren bleibt eindeutig. Erst Hannos nächste Schicht räumt ihn zurück.
+		_move(IRON,"B-078")
 	if int(data.rent)>0 and now>=int(data.rent):
 		data.rent = 0
 		for id: String in _held("chest"):

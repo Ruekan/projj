@@ -6,6 +6,7 @@
 - `--godot` führt P23a und P23b einschließlich Wochenlauf, wechselnder Entfernung, Speicherschäden und 100 Tagen aus. `--visual` ergänzt die Eingabeprobe mit Prozessneustart. Einzelne Bildserie mit `python tools/p23_qa.py` unter `local-backup/qa/stadtleben/`.
 - In der P23-Bildprobe prüft `p23_flow.gd` Abstände im Wochenverlauf, Gegenverkehr, Verhalten am Spieler, Innenräume und 12× am Kornmarkt. `p23_streets.gd` vergleicht die Kombinationen der 420 Bewohner und erzeugt Bilder aller acht Viertel unter `stadtleben/strassen/`. Für die Marktwaage und den Brunnen Tag 4 um 17:34 mit Blick nach Süden verwenden. Die Einzelheiten stehen im [P23-Bericht](P23.md).
 - `python tools/frei_qa.py` prüft das [freie Spiel P24 bis P38](P24-P38.md) in einer eigenen Projektkopie. Der Lauf prüft das Baubuch, Alltag und Wache, die Stadt mit 10, 40 und 420 Personen, Speichern und die Bilder der acht Viertel. `--headless` lässt die Bildprobe aus. Ergebnisse unter `local-backup/qa/frei`. Die älteren Prüfungen bleiben separat verpflichtend.
+- `python tools/frei_wege.py` geht zwei Stadtwege über Tastatureingaben mit einem isolierten Spielprofil. Standardmäßig wird ein frisches Windows-Paket erzeugt. Zum Nachprüfen einer bereits gebauten Fassung `--pack <Pfad-zur-Aschenfurt.pck>` verwenden und den ausgegebenen SHA-256-Wert vergleichen. Protokoll und Bilder liegen in `local-backup/qa/frei/wege-<Datum>-<Uhrzeit>`. Der Lauf prüft Arbeit, Übernachtung, Abbruch, Diebstahl, Verkauf, Wiederaufnahme, Versorgung und den Wechsel zurück zu legaler Arbeit. Stichproben vergleichen Standort und Blick der Figuren mit den Zeugen. Die getrennte Raumprüfung in `frei_qa.py` bleibt für alle Türen und Schlafplätze erforderlich.
 - `python tools/frei_last.py` misst den Windows-Release des freien Spiels mit zehn beschleunigten Spielstunden. `--quick` ist eine kurze Vorprobe.
 - `python tools/p23_measure.py` misst die isolierte Windows-Releaseversion bei 1080p bis einschließlich zehn Spielstunden im Zeitraffer. Rohdaten liegen unter `local-backup/qa/p23/<Zeitstempel>/run/`. `--quick` ist nur eine kurze Vorprobe. [Ablauf, Grenzen und persönliche Probe](P23.md).
 
@@ -50,7 +51,7 @@ Die zehn projektbezogenen Anleitungen und ihre [Einsatzgebiete](K04-Pruefung.md)
 
 ## Diebesfassung
 
-Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). Persönliche Probe nach P37 und erneut bei M40.
+Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). Die persönliche Probe der kleinen Besetzungen wird zusammen mit der Stadt nach P38 durchgeführt. Die spätere Abnahme bei M40 bleibt offen.
 
 ## Spätere Testbereiche
 

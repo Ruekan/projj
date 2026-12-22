@@ -101,8 +101,10 @@ func life() -> void:
 	perform(g,"bread",market)
 	perform(g,"eat",market)
 	check(g.data.cash==1 and g.data.hunger<10,"R08 · Brot und Geld")
-	var bed := at(1070,"B-001","b001.boden")
-	perform(g,"drink",bed)
+	var water := at(1070,"B-001","b001.stube")
+	perform(g,"drink",water)
+	var bed := at(water.time,"B-001","b001.boden")
+	check(not ready(g,"drink",bed),"R07 · Krug nur in der Stube")
 	perform(g,"sleep",bed)
 	check(g.data.tired==0 and g.data.supply.close[0].money==0,"R08 · Schlaf und bezahlter Tag")
 	check(not g.status(bed).is_empty() and not g.summary(bed).is_empty(),"Tagebuch")
@@ -248,6 +250,16 @@ func search() -> void:
 	perform(g,"search/"+Game.RING,c)
 	perform(g,"confirm",c)
 	check(not ready(g,"search/"+Game.RING,c),"T08 · Fach leer")
+	var trained := setup(c)
+	for id: String in [Game.COAT,"cloth.02","cloth.02"]:
+		trained._skill("search",id)
+	check(not trained._trained("search"),"Fächer · doppelte Quelle zählt nur einmal")
+	trained._skill("search","spoon.01")
+	trained = loaded(trained,c)
+	perform(trained,"search/"+Game.RING,c)
+	var quiet := perform(trained,"confirm",c)
+	check(quiet.crime.noise==3 and trained.data.skills.search.size()==4,"Fächer · vierter Fund leiser")
+	g.advance(c)
 	g.data.items[Game.COAT].holder = "player"
 	c = at(1200,"B-017","",Game.FENNA)
 	perform(g,"offer/"+Game.FENNA+"/"+Game.RING,c)
@@ -267,6 +279,10 @@ func seal() -> void:
 		for known: bool in [true,false]:
 			var fork := loaded(g,c)
 			var counter := at(660 if person==Game.MIRA else 485,Game.BUYERS[person][1],"",person)
+			if person==Game.MIRA:
+				check(not ready(fork,"offer/"+person+"/"+Game.SEAL,counter),"S02 · Mira ohne Vorstellung gesperrt")
+				fork.data.introduced = true
+				fork.data.contacts[Game.MIRA] = 1
 			if known:
 				fork.data.notices[person] = {Game.SEAL:480}
 			var offer := fork.act("a.offer/"+person+"/"+Game.SEAL,counter)
@@ -363,6 +379,121 @@ func bakers_lot() -> void:
 		check(e.stock.fresh==2-stolen,"Brotlos · Rest nach Verlust")
 
 
+func service_locations() -> void:
+	var c := at(500,"B-003")
+	var game := setup(c)
+	game.data.tired = 100
+	game.data.thirst = 100
+	game.data.hunger = 100
+	check(not ready(game,"sleep",c) and not ready(game,"rest",c),"Obdach · keine Betten auf der Straße")
+	for house: String in ["B-001","B-005","B-064","B-109","B-184","B-229"]:
+		var door := at(c.time,house)
+		door.door = house+".front"
+		check(not ready(game,"drink",door),"Kein Wasser durch geschlossene Tür · "+house)
+		door.well = true
+		check(ready(game,"drink",door),"Freies Wasser am Brunnen · "+house)
+	check(not ready(game,"work",at(c.time,"B-005")),"Erschöpft · keine neue Last")
+	check(not ready(game,"loan",at(c.time,"B-078","",Game.HANNO)),"Erschöpft · kein neuer Auftrag")
+	c = at(c.time,"B-003","b003.stube")
+	check(not ready(game,"sleep",c) and not ready(game,"rest",c),"Obdach · Wärmestube")
+	perform(game,"drink",c)
+	perform(game,"soup",c)
+	c = at(c.time,"B-003","b003.werk")
+	check(not ready(game,"soup",c),"Obdach · kein Ausgabetisch im Schlafsaal")
+	perform(game,"rest",c)
+	check(game.data.cash==0 and not game.exhausted(),"Obdach · Notversorgung und Erholung")
+	c = at(c.time,"B-005","b005.stube")
+	check(not ready(game,"work",c),"Lastenzettel · kein Auftrag im Haus")
+	c = at(c.time,"B-005")
+	c.door = "B-005.back"
+	check(not ready(game,"work",c),"Lastenzettel · nur vorn")
+	c.door = "B-005.front"
+	perform(game,"work",c)
+	check(game.delivery()=="B-002" and loaded(game,c).delivery()=="B-002","Lastenzettel · Ziel nach Laden")
+	var late := loaded(game,c)
+	var deadline := at(1080,"B-005")
+	late.advance(deadline)
+	check(late.delivery().is_empty() and late.data.cash==0,"Lastenzettel · kein Ziel nach Frist")
+	game.data.tired = 95
+	check(ready(game,"unload",c),"Lastenzettel · Rückgabe trotz Erschöpfung")
+	c = at(c.time,"B-002","b002.fach")
+	check(not ready(game,"deliver",c),"Lastenzettel · keine Abgabe im Fach")
+	c = at(c.time,"B-002")
+	c.away = {Game.LUZ:true}
+	perform(game,"deliver",c)
+	check(game.delivery().is_empty(),"Lastenzettel · Ziel bei Abgabe entfernt")
+	check(game.data.cash==3 and game.data.accounts.wages==0,"Lastenzettel · markierter Platz bei abwesender Luz")
+	c = at(c.time,"B-109")
+	game.data.rent = c.time+1200
+	check(not ready(game,"sleep",c),"Miete · nicht vor dem Haus")
+	c.door = "B-109.side"
+	c.to = "b109.oben"
+	check(not game.access(c),"Miete · keine Erlaubnis am Seitenzugang")
+	c = at(c.time,"B-109","b109.stube")
+	c.to = "b109.fach"
+	check(not game.access(c) and not ready(game,"rest",c),"Miete · fremde Fächer und Stiege")
+	c.to = "b109.oben"
+	check(game.access(c),"Miete · Treppe zur Stube")
+	c = at(c.time,"B-109","b109.oben")
+	check(ready(game,"rest",c) and ready(game,"sleep",c),"Miete · Bett oben")
+	game.data.rent = c.time+160
+	check(ready(game,"rest",c) and not ready(game,"sleep",c),"Miete · nur kurze Rast vor Mietende")
+	var tavern := at(c.time,"B-054","b054.gast")
+	game.data.guest = c.time+90
+	check(not ready(game,"rest",tavern) and not ready(game,"sleep",tavern),"Taverne · kein Schlaf über Buchungsende")
+	game.data.rent = c.time+1200
+	check(game.act("a.sleep",c).get("minutes",0)==480,"Miete · ganze Nacht bezahlt")
+	var before := int(game.data.tired)
+	c = at(c.time+4,"B-109")
+	game.advance(c)
+	check(game.data.tired>=before and game.data.sleep_until==0,"Erholung endet beim Verlassen")
+
+
+func contacts() -> void:
+	var c := at(500,"B-078","",Game.HANNO)
+	var game := setup(c)
+	c.away = {Game.HANNO:true}
+	check(not ready(game,"loan",c),"Schmied · abwesend")
+	c.away.clear()
+	perform(game,"loan",c)
+	c = at(c.time,"B-078","b078.werk",Game.HANNO)
+	perform(game,"forge",c)
+	c.time = 1440+480
+	c.away = {Game.HANNO:true}
+	game.advance(c)
+	check(game.data.items[Game.IRON].holder=="anvil","Schmied · keine Rücklagerung bei Abwesenheit")
+	c.away.clear()
+	c.time = 1440+720
+	game.advance(c)
+	check(game.data.items[Game.IRON].holder=="B-078" and game.data.cash==4,"Schmied · erneuter Auftrag erst bei Rücklagerung")
+	c = at(970,"B-017","",Game.FENNA)
+	game = setup(c)
+	for id: String in [Game.COAT,"spoon.01"]:
+		game.data.items[id].holder = "player"
+		game.data.items[id].stolen = true
+		check(not ready(game,"intro",c),"Fenna · zwei bestätigte Übergaben erforderlich")
+		perform(game,"offer/"+Game.FENNA+"/"+id,c)
+		perform(game,"confirm",c)
+	perform(game,"intro",c)
+	c = at(c.time,"B-019","",Game.MIRA)
+	game.data.items[Game.SEAL].holder = "player"
+	var offer := "offer/"+Game.MIRA+"/"+Game.SEAL
+	check(ready(game,offer,c),"Mira · nach Vorstellung")
+	c.door = "B-019.back"
+	check(not ready(game,offer,c) and not game.access(c),"Mira · kein Hintereingang")
+	c.door = "B-019.front"
+	perform(game,offer,c)
+	c.away = {Game.MIRA:true}
+	check(game.act("a.confirm",c).get("blocked",false) and game.data.job.is_empty(),"Mira · Weggang vor Bestätigung")
+	check(game.data.items[Game.SEAL].holder=="player" and game.data.accounts[Game.MIRA]==26,"Mira · keine Fernübergabe")
+	c = at(759,"B-051","b051.kammer",Game.LENZ)
+	game = setup(c)
+	c.away = {Game.LENZ:true}
+	c.time = 765
+	game.advance(c)
+	check(game.data.window.result=="Kontrolle ausgefallen","Lenz · beim Botengang keine Kontrolle")
+
+
 func weekly() -> void:
 	var atlas: Life.Book.Atlas = load(Life.Book.Atlas.FILE)
 	var book: Life.Book = load(Life.Book.FILE)
@@ -408,6 +539,8 @@ func _initialize() -> void:
 	supply()
 	bakers_lot()
 	custody()
+	service_locations()
+	contacts()
 	weekly()
 	print("ALLTAG checks=%d failures=%d"%[checks,failures])
 	quit(1 if failures>0 else 0)

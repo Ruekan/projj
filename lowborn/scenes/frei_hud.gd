@@ -3,8 +3,9 @@ extends "res://scenes/life_hud.gd"
 const RED := Color("ff947d")
 const PAGE := 8
 const LINES := 15
-const SITES := ["B-001","B-002","B-003","B-005","B-017","B-039","B-051","B-054","B-064","B-078","B-109","B-138","B-158","B-161","B-173","B-184"]
+const SITES := ["B-001","B-002","B-003","B-005","B-017","B-019","B-039","B-051","B-054","B-064","B-078","B-109","B-138","B-158","B-161","B-173","B-184"]
 var menu := ""
+var context_name := ""
 var options: Array = []
 var notes: Array = []
 var cursor := 0
@@ -39,8 +40,8 @@ func over(point: Vector2) -> void:
 			if Geometry2D.is_point_in_polygon(point-Vector2(277,90),h.shape):
 				hovered = h.id
 				break
-		if point.x<252 and point.y>=130 and point.y<530:
-			hovered = SITES[int((point.y-130)/25)]
+		if point.x<252 and point.y>=130 and point.y<130+23*SITES.size():
+			hovered = SITES[int((point.y-130)/23)]
 		queue_redraw()
 	elif menu=="Handeln":
 		var i := choice(point)
@@ -61,7 +62,7 @@ func _places(_used: Array[Vector2]) -> void:
 	_label("WEGWEISER",37,125,MINT,14)
 	for i in range(SITES.size()):
 		var h := walker.map.houses[SITES[i]]
-		_line(h.id+"   "+h.title,37,149+25*i,211,GOLD if h.id in [hovered,pin] else IVORY,14)
+		_line(h.id+"   "+h.title,37,148+23*i,211,GOLD if h.id in [hovered,pin] else IVORY,14)
 		draw_circle(h.centre+Vector2(277,90),3,GOLD)
 	if pin:
 		var goal := walker.map.doors[pin+".front"].landing+Vector2(277,90)
@@ -84,12 +85,12 @@ func _help() -> void:
 	var rows := [
 		["WASD  /  Pfeile","Gehen     ·     Strg   Schleichen     ·     Umschalt   Laufen"],
 		["Q  /  R   ·   Mausrad","Drehen und zoomen     ·     Y   Blickhöhe"],
-		["E","Freier Übergang, sonst Möglichkeiten ansehen"],
+		["E","Durchgehen     ·     Leertaste für Angebote an der Tür"],
 		["Leertaste","Handeln am Ort     ·     auch an Möbeln und Türen"],
 		["Tab","Person in der Nähe auswählen"],
 		["↑  ↓   ·   Eingabe","Wählen und bestätigen     ·     Klick oder Ziffer geht auch"],
 		["Esc","Zurück oder laufenden Versuch abbrechen"],
-		["I   ·   M","Tasche und Chronik     ·     Stadtplan mit Wegweiser"],
+		["I   ·   M","Tasche und Kontakte     ·     Karte mit Zielrichtung"],
 		["T   ·   N","Zeitraffer an / aus     ·     30 Minuten warten"],
 		["P   ·   O","Speichern     ·     letzten Spielstand laden"],
 		["J   ·   F4","Umgebungsgeräusche     ·     Anzeigen aus / ein"],
@@ -110,7 +111,7 @@ func _sheet() -> void:
 	var per := PAGE if menu=="Handeln" else LINES
 	var first := cursor/per*per
 	_label("%d / %d" % [1+first/per,maxi(1,ceili(float(count)/per))],758,100,MINT,16)
-	_line(subject if subject else location,162,132,664,MINT,16)
+	_line(context_name+("   /   "+subject if subject else ""),162,132,664,MINT,16)
 	for i in range(first,mini(first+per,count)):
 		if menu=="Handeln":
 			var row: Dictionary = options[i]

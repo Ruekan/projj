@@ -13,6 +13,9 @@ var layout: Layout
 var lamps := PackedVector3Array()
 var posts := {}
 var absent := {}
+var away := {}
+var watch_state := {}
+var faces: Dictionary[String,Vector2] = {}
 var yard_delay := 0
 var target := ""
 var quiet := false
@@ -62,6 +65,13 @@ func room_of(r: Life.Resident) -> String:
 	return prefix+"stube"
 
 
+func asleep(id: String) -> bool:
+	var r := life.residents.get(id) as Life.Resident
+	if not r or away.has(id) or not r.inside() or r.action()!="Schlaf" or room_of(r)!=w.room:
+		return false
+	return int(watch_state.get("eyes",{}).get(id,{}).get("wake",-1))<=life.tick
+
+
 func place(r: Life.Resident,now: float) -> Vector2:
 	if absent.has(r.id):
 		return Vector2.INF
@@ -72,6 +82,8 @@ func place(r: Life.Resident,now: float) -> Vector2:
 			return Vector2.INF if w.room else w.map.doors["B-052.back"].landing
 		if not w.room or room_of(r)!=w.room:
 			return Vector2.INF
+		if book.mats.has(w.room) and book.mats[w.room].has(r.id) and asleep(r.id):
+			return book.mats[w.room][r.id]
 		return book.bounds[w.room].get_center()+Vector2.DOWN*1.12
 	if w.room:
 		return Vector2.INF
@@ -87,17 +99,26 @@ func _near(ctx: Dictionary) -> void:
 		if w.room and r.inside() and Life.Routes.house(r.at)==ctx.house:
 			ctx.rooms[r.id] = room_of(r)
 		var at := place(r,now)
-		if not at.is_finite() or at.distance_squared_to(point)>625.0:
+		if not at.is_finite():
 			continue
-		if fresh and positions.has(r.id) and not posts.has(r.id):
+		# Beim Ausweichen kann der Wochenplan der Figur weit voraus sein.
+		# Solange sie im selben Bild steht, gilt ihr tatsächlicher Standort.
+		if fresh and positions.has(r.id) and (last==life.tick or at.distance_squared_to(positions[r.id])<144.0):
 			at = positions[r.id]
+			if faces.has(r.id):
+				ctx.faces[r.id] = faces[r.id]
+		if at.distance_squared_to(point)>625.0:
+			continue
 		var distance := point.distance_to(at)
 		ctx.coords[r.id] = at
 		ctx.people[r.id] = distance
 		if distance<closest and w.layer==Atlas.GROUND:
 			closest = distance
 			ctx.near = r.id
-	if target and float(ctx.people.get(target,INF))>5.0:
+	if w.layer!=Atlas.GROUND:
+		target = ""
+		return
+	if target and float(ctx.people.get(target,INF))>3.8:
 		target = ""
 	ctx.target = target if target else ctx.near
 	ctx.distance = ctx.people.get(ctx.target,INF)
@@ -134,7 +155,7 @@ func context(daily: Dictionary,watch: Dictionary,people := true) -> Dictionary:
 	var time := w.minute%1440
 	var ctx := {"life":life,"time":w.minute,"tick":life.tick,"pos":w.current(),"room":w.room,
 		"house":"","inside":not w.room.is_empty(),"to":"","door":"","kind":"","zone":"street","home":false,
-		"near":"","target":"","distance":INF,"people":{},"coords":{},"rooms":{},
+		"near":"","target":"","distance":INF,"people":{},"coords":{},"rooms":{},"faces":{},"away":away,
 		"height":0,"well":false,"stall":false,"feature":"","desk":false,"cover":"","district":"","gate":"",
 		"locked":false,"latched":false,"allowed":false,"shut":false,"dark":time<390 or time>=1130,
 		"lit":false,"quiet":quiet,"running":running,"moving":moving,"blocked":false,
@@ -152,6 +173,10 @@ func context(daily: Dictionary,watch: Dictionary,people := true) -> Dictionary:
 		_street(ctx)
 		if w.layer!=Atlas.GROUND:
 			ctx.height = 2
+			ctx.well = false
+			ctx.stall = false
+			ctx.shelter = null
+			ctx.cover = ""
 	var p := w.threshold()
 	if p:
 		ctx.to = book.other(p,w.room)

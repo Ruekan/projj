@@ -64,12 +64,40 @@ func _roof(h: Atlas.Building,eaves: PackedVector3Array,tint: Color,slate: Color,
 			_spar(cord-UP*0.5,cord-UP*0.5+Vector3.RIGHT*1.56,Vector3.BACK,0.14,BRASS)
 
 
+func _freight(p: Vector3,n: Vector3,s: Vector3,drop: bool) -> void:
+	# Zettel und Siegel sitzen am Pfosten neben dem Tor. Die Ablage bleibt eben.
+	var panel := p-n*0.23+s*1.52+UP*0.82
+	m.rail(panel-s*0.61,panel+s*0.61,0.12,1.20,TIMBER)
+	for edge: int in [-1,1]:
+		var bar := panel+s*0.59*edge
+		m.rail(bar-s*0.06,bar+s*0.06,0.18,1.23,OAK)
+	m.rail(panel-s*0.72+UP*1.2,panel+s*0.72+UP*1.2,0.36,0.10,CHAR)
+	var page := panel+n*0.09+UP*0.12
+	_plank(page-s*0.41,page+s*0.41,0.94,LINEN)
+	for i in range(4):
+		var ink := page+UP*(0.78-i*0.13)+n*0.012
+		_plank(ink-s*0.28,ink+s*(0.26-0.09*(i%3)),0.036,TIMBER)
+	var wax := page+n*0.03+UP*0.11+s*0.18
+	m.rail(wax-s*0.10,wax+s*0.10,0.054,0.18,MADDER)
+	var mark := p+n*0.73+UP*0.075
+	for i in range(-2,3):
+		var slat := mark+n*i*0.26
+		m.rail(slat-s*0.91,slat+s*0.91,0.25,0.045,OAK if i%2 else TIMBER)
+	for side: int in [-1,1]:
+		var line := mark+s*0.74*side+UP*0.05
+		m.rail(line-n*0.55,line+n*0.55,0.12,0.01,LINEN if drop else BRASS)
+	if drop:
+		m.rail(mark-s*0.63+UP*0.05,mark+s*0.63+UP*0.05,0.15,0.01,LINEN)
+
+
 func _features(h: Atlas.Building) -> void:
 	super._features(h)
 	var d := h.doors[0]
 	var n := Vector3(d.normal.x,0,d.normal.y)
 	var s := n.cross(UP)
 	var p := _at(d.at)+n*0.45
+	if h.id in ["B-002","B-005","B-064"]:
+		_freight(p,n,s,h.id=="B-002")
 	if h.id=="B-229":
 		var hub := p+s*3.17+UP*1.78
 		m.rail(hub-n*0.74,hub+n*0.41,0.37,0.42,TIMBER)

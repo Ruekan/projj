@@ -1,5 +1,6 @@
 extends RefCounted
-## Zusätze bleiben im Umriss des Möbels und im unbetretbaren Wandsaum.
+## Möbel und Wandsaum folgen den Raummaßen. Schlafmatten haben feste Plätze.
+const Record := preload("res://rules/viertel.gd")
 const RoomView := preload("res://scenes/city_room.gd")
 const Meshes := RoomView.Batch
 const WOOD := Color("75452d")
@@ -41,9 +42,27 @@ static func decorate(m: Meshes,w: RoomView.Walk) -> void:
 			for j in range(3):
 				var start := nail+normal*0.095+Vector3.UP*(0.25+j*0.51)
 				m.rail(start-along*0.4,start+along*0.4,0.05,0.068,FLAX)
+	var slots: Dictionary = (w.book as Record).mats.get(w.room,{})
+	for person: String in slots:
+		var spot: Vector2 = slots[person]
+		var mat := base+Vector3(spot.x,0.10,spot.y)
+		var side := signf(spot.x-width/2)
+		var wool: Color = [t.darkened(0.18),Color("8b5443"),Color("467169"),Color("836340")][posmod(person.hash(),4)]
+		m.box(mat,2.14,0.72,0.085,Color("be9560"))
+		m.box(mat+Vector3(0,0.09,0),2.02,0.70,0.018,FLAX)
+		m.box(mat+Vector3(-0.25*side,0.114,0),1.41,0.72,0.035,wool)
+		m.box(mat+Vector3(0.74*side,0.11,0),0.43,0.60,0.11,FLAX)
+		for edge: float in [0.32,0.20,-0.83]:
+			m.box(mat+Vector3(edge*side,0.15,0),0.035,0.71,0.01,FLAX)
 	var centre := w.book.bounds[w.room].get_center()
 	var p := base+Vector3(centre.x,0.88,centre.y)
 	var item := w.book.furnishing[w.room]
+	if w.room=="b002.stube":
+		for side: int in [-1,1]:
+			m.box(base+Vector3(centre.x,0.085,centre.y+0.69*side),1.85,0.12,0.03,FLAX)
+		m.box(p+Vector3(0,0.12,-0.05),0.60,0.48,0.07,FLAX)
+		m.box(p+Vector3(0.18,0.20,0.02),0.12,0.12,0.05,Color("9b3836"))
+		return
 	if item in ["Regal","Schrank"]:
 		m.box(p-Vector3.UP*0.16,1.34,0.82,1.64,DARK)
 		for j in range(3):

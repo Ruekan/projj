@@ -60,6 +60,13 @@ func _assign() -> void:
 	area.posts = watch.posts(stamp)
 	area.posts.merge(watch.couriers(stamp))
 	area.absent = watch.data.absent
+	area.watch_state = watch.data
+	area.away = area.absent.duplicate()
+	area.away.merge(area.posts)
+	_sync_items()
+
+
+func _sync_items() -> void:
 	area.yard_delay = int(day.data.yard.delay)
 	for key: String in ["B-051.side","B-052.back","B-052.side","B-078.side","B-108.side","B-184.side"]:
 		if day.data.doors.has(key):
@@ -84,10 +91,12 @@ func context(risk := true) -> Dictionary:
 		var public_hour := h.access=="Vorraum ganztags" or (
 			(h.access.begins_with("Kunden") or h.id=="B-108") and w.minute%1440 in range(480,1080))
 		if h.id=="B-051":
-			public_hour = life.shop_open()
+			public_hour = life.shop_open() and not area.away.has(Life.LENZ)
 		var zone: String = w.book.rooms[c.to].zone if c.to else c.zone
 		c.allowed = public_hour and zone=="public" and (c.inside or c.door.ends_with(".front"))
 		c.allowed = watch.allowed(c) or day.access(c)
+		if not c.inside and c.door and not c.home and not c.door.ends_with(".front"):
+			c.allowed = false
 		if c.door:
 			var p := w.threshold()
 			var back := w.room==p.b
@@ -112,6 +121,8 @@ func context(risk := true) -> Dictionary:
 
 func cycle() -> String:
 	var c := context(false)
+	if w.layer!=Atlas.GROUND:
+		return "Auf dieser Höhe ist niemand in Reichweite."
 	var ids: Array[String] = []
 	for id: String in c.people:
 		if c.people[id]<=3.8:
@@ -169,10 +180,14 @@ func _update() -> void:
 	var c := context(false)
 	# Bei einer Sperrung um 10:45 muss schon die Versorgung um 10:45 umplanen.
 	_consequence(watch.advance(c))
+	# Neue Botengänge und Ausfälle gelten bereits für diese Minute.
+	_assign()
 	if c.room!=w.room:
 		c = context(false)
+	else:
+		c.away = area.away
 	_consequence(day.advance(c))
-	_assign()
+	_sync_items()
 
 
 func elapse(minutes: int) -> void:
@@ -185,6 +200,8 @@ func elapse(minutes: int) -> void:
 		life.jump(1)
 		_update()
 		if arrested!=day.data.jail or str(watch.data.warning)!=warning and not watch.data.warning.is_empty():
+			if int(day.data.sleep_until)>w.minute:
+				day.data.sleep_until = w.minute
 			break
 
 
@@ -245,7 +262,16 @@ func act(id: String) -> bool:
 
 
 func _barrier(start: Vector2) -> void:
-	if w.room or w.layer!=Atlas.GROUND:
+	if w.room:
+		# Bei bereits belegtem Boden (etwa nach Laden) bleibt der Weg hinaus frei.
+		var row: Dictionary = area.book.mats.get(w.room,{})
+		for id: String in row:
+			var mat := Rect2(Vector2(row[id])-Vector2(1.07,0.39),Vector2(2.14,0.78))
+			if mat.has_point(w.local) and not mat.has_point(start) and area.asleep(id):
+				w.local = start
+				return
+		return
+	if w.layer!=Atlas.GROUND:
 		return
 	for key: String in ["61","72","03"]:
 		var g := w.map.gates["west" if key=="03" else key]

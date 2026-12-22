@@ -73,6 +73,20 @@ func _estate() -> void:
 	check(rooms.sites.size()==252 and rooms.entries.size()==atlas.doors.size(),"Häuser und Eingänge")
 	check(rooms.beds.size()==421 and rooms.places.size()==421,"Schlafplätze")
 	for person in week.people.values():
+		var bed := rooms.places[person.id]
+		var row: Dictionary = rooms.mats.get(bed,{})
+		check(row.has(person.id),"Schlafstelle im Raum · "+person.id)
+		if row.has(person.id):
+			var p: Vector2 = row[person.id]
+			var mat := Rect2(p-Vector2(1.09,0.38),Vector2(2.18,0.76))
+			var clear := rooms.clear(bed,p) and not rooms.bounds[bed].intersects(mat)
+			for other: String in row:
+				if other!=person.id:
+					var v: Vector2 = (p-Vector2(row[other])).abs()
+					clear = clear and (v.x>=2.18 or v.y>=0.76)
+			for k in rooms.rooms[bed].passages:
+				clear = clear and not mat.grow(0.39).has_point(rooms.point(rooms.passages[k],bed))
+			check(clear,"Möbel, Nachbarn und Durchgänge am Schlafplatz · "+person.id)
 		check(rooms.houses[rooms.beds[person.bed]]==person.home,"Bett "+person.id)
 		check(rooms.register.ties.has(person.id),"Bindung "+person.id)
 	var detailed := 0
@@ -320,9 +334,64 @@ func _setback() -> void:
 	at("B-051.side")
 	check(not g.act("a.cross") and not w.room and g.context().latched,"Nachtversuch scheitert am Riegel")
 	at("B-003.front")
+	check("a.sleep" not in ids() and "a.rest" not in ids(),"Keine Betten auf der Straße")
 	act("pass")
+	check("a.sleep" not in ids() and "a.soup" in ids(),"Ausgabe in der Wärmestube")
+	var count_before: int = g.watch.data.files.size()
+	var link := rooms.passages["b003.stube.werk"]
+	w.local = rooms.point(link,w.room)
+	check(g.context().allowed and "a.cross" not in ids(),"Schlafsaal ist auch nachts erlaubt")
+	act("pass")
+	check(w.room=="b003.werk" and "a.rest" in ids(),"Freies Bett im Saal")
 	act("a.sleep")
 	check(w.minute>1440 and g.day.data.cash==0,"Nacht im Obdach")
+	check(g.watch.data.files.size()==count_before,"Keine Meldung für Übernachtung")
+	w.local = rooms.point(rooms.passages["b003.werk.fach"],w.room)
+	check(not g.context().allowed and "pass" not in ids(),"Wäschekammer bleibt gesichert")
+	w.local = rooms.point(link,w.room)
+	act("pass")
+	w.local = rooms.point(rooms.entries["B-003.front"],w.room)
+	act("pass")
+	check(w.room.is_empty(),"Rückweg nach der Nacht")
+
+
+func _services() -> void:
+	start(420,490)
+	for door in atlas.doors:
+		at(door)
+		var options := ids()
+		check("a.sleep" not in options and "a.rest" not in options,"Schlafstelle im Gebäude "+door)
+		if not door.ends_with(".front"):
+			check("a.work" not in options and "a.courier" not in options and "a.rent" not in options,"Kein Schalter am Nebenzugang "+door)
+			if not door.begins_with("B-001."):
+				check("pass" not in options,"Kein allgemeines Wegerecht durch Nebenzugang "+door)
+	room_at("b003.werk")
+	var sleeper := "npc.stadt.009"
+	var position: Vector2 = rooms.mats[w.room][sleeper]
+	check(g.area.asleep(sleeper) and g.context(false).coords[sleeper]==position,"Berta ruht auf ihrem Platz")
+	var side := Vector2.RIGHT if position.x<3.0 else Vector2.LEFT
+	w.local = position+side*1.08
+	var from := w.local
+	w.local -= side*0.06
+	g._barrier(from)
+	check(w.local==from,"Keine Schritte durch die Schlafende")
+	at("B-051.front")
+	check("pass" in ids(),"Lenz öffnet")
+	g.watch.absent(Life.LENZ,w.minute+3)
+	g._assign()
+	check("pass" not in ids(),"Abwesender Lenz bedient keinen Laden")
+	g.elapse(4)
+	check("pass" in ids(),"Nach Rückkehr wieder offen")
+	at("B-005.front")
+	act("a.work")
+	g.elapse(620)
+	check(g.day.weight()==0 and g.day.data.cash==0,"Überfällige Last einmal zurück")
+	at("B-002.front")
+	check("a.deliver" not in ids() and "a.soup" in ids(),"Keine zweite Auszahlung und weiter Essen")
+	at("B-001.front")
+	w.layer = Atlas.WALL
+	check(not g.context().target and g.cycle().contains("Höhe"),"Keine Interaktion vom Wehrgang")
+	w.layer = Atlas.GROUND
 
 
 func _time_routes() -> void:
@@ -351,6 +420,7 @@ func _initialize() -> void:
 	_estate()
 	_court()
 	_setback()
+	_services()
 	_time_routes()
 	_story(10,true)
 	_story(40,false)

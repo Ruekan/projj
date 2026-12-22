@@ -198,13 +198,16 @@ func act(id: String,ctx: Dictionary) -> Dictionary:
 	return _deny("Gelegenheit nicht mehr verfügbar")
 
 
-func _needs() -> void:
+func _needs(ctx: Dictionary) -> void:
 	var now := int(data.time)
 	if data.jail:
+		data.sleep_until = 0
 		data.hunger = mini(35,int(data.hunger))
 		data.thirst = mini(30,int(data.thirst))
 		data.tired = mini(40,int(data.tired))
 		return
+	if now<=int(data.sleep_until) and (not _bed(ctx) or ctx.get("moving",false)):
+		data.sleep_until = 0
 	var sleep := now<=int(data.sleep_until)
 	if now%(22 if sleep else 11)==0:
 		data.hunger = mini(100,int(data.hunger)+1)
@@ -231,8 +234,8 @@ func advance(ctx: Dictionary) -> Dictionary:
 	_external()
 	while int(data.time)<until:
 		data.time += 1
-		_needs()
-		_trade_clock()
+		_needs(ctx)
+		_trade_clock(ctx)
 		_controls(ctx)
 		Supply.advance(data,ctx)
 		if int(data.time)%10==0:
@@ -271,8 +274,19 @@ func status(ctx: Dictionary) -> Array:
 		list.append("Mietstube B-109 bis Tag %d"%(1+floori(float(data.rent)/DAY)))
 	elif not _held("claim").is_empty():
 		list.append("Mietende · Sachen mit Beleg in B-109 abholen")
-	list.append("Taschen %d · Schlösser %d · Schleichen %d · Übung ab drei Zielen"%[
-		data.skills.pocket.size(),data.skills.lock.size(),data.skills.quiet.size()])
+	list.append("Übung ab 3 Zielen · Taschen %d · Schlösser %d · Schleichen %d · Fächer %d"%[
+		data.skills.pocket.size(),data.skills.lock.size(),data.skills.quiet.size(),data.skills.search.size()])
+	if _trained("pocket"): list.append("Taschen · weniger Unruhe beim ersten Griff")
+	if _trained("lock"): list.append("Schlösser · seitliches Nachsetzen gelingt")
+	if _trained("quiet"): list.append("Schleichen · leisere Schritte")
+	if _trained("search"): list.append("Fächer · leiseres Einstecken")
+	var sales := int(data.contacts.get(FENNA,0))
+	if data.introduced:
+		list.append("Mira · Ankauf B-019 · 8–18 Uhr")
+	elif sales>=2:
+		list.append("Fenna in B-017 um eine Vorstellung bei Mira bitten")
+	elif sales>0:
+		list.append("Fenna · 1 von 2 Verkäufen für die Vorstellung bei Mira")
 	list.append("Luz · B-002 Suppe | Annet · B-005 Lasten | Tilo · B-054 Gastbett")
 	list.append("Stroh und Wasser B-001 · Brot B-039 · Werkzeug B-078 · Miete B-109")
 	list.append("Brot %d · Vorrat %d · Schalen %d"%[int(s.fresh)+int(s.old),s.bread_reserve,s.soup])

@@ -142,6 +142,8 @@ func _receipt(reason: String,amount: int,id: String) -> void:
 
 
 func _has_shift(ctx: Dictionary,id: String,place: String) -> bool:
+	if ctx.get("away",{}).has(id):
+		return false
 	var city: Variant = ctx.get("life")
 	if city==null or not city.residents.has(id):
 		# Für verkleinerte Besetzungen bleibt ein vorhandener Partner notwendig.
@@ -150,11 +152,20 @@ func _has_shift(ctx: Dictionary,id: String,place: String) -> bool:
 	return person.inside() and person.at==place and person.mode==0 and person.action()!="Schlaf"
 
 
+func _front(ctx: Dictionary) -> bool:
+	return not ctx.inside and ctx.get("door","") in ["",str(ctx.house)+".front"]
+
+
 func _contact(ctx: Dictionary,id: String,place: String) -> bool:
 	if ctx.get("house","")!=place or not _has_shift(ctx,id,place):
 		return false
-	# Gespräche am Hauseingang erreichen auch Personen am Ladentisch.
-	return not bool(ctx.get("inside",false)) or ctx.get("people",{}).has(id) or bool(ctx.get("desk",false))
+	var city: Variant = ctx.get("life")
+	if city!=null and city.residents.has(id):
+		var worker: Variant = city.residents[id]
+		if worker.person.keys[posmod(worker.day,7)]=="frei":
+			return false
+	# Handel an der Schwelle oder im selben Raum in Gesprächsweite.
+	return _front(ctx) or (ctx.inside and float(ctx.get("people",{}).get(id,INF))<=3.8)
 
 
 func _charge(account: String,price: int,reason: String,id := "") -> void:

@@ -113,6 +113,8 @@ static func _close(d: Dictionary) -> void:
 
 
 static func _present(ctx: Dictionary,id: String,house: String) -> bool:
+	if ctx.get("away",{}).has(id):
+		return false
 	var city: Variant = ctx.get("life")
 	if city==null or not city.residents.has(id):
 		return false
@@ -123,6 +125,8 @@ static func _present(ctx: Dictionary,id: String,house: String) -> bool:
 static func _labour(ctx: Dictionary,e: Dictionary,m: int) -> void:
 	var city: Variant = ctx.get("life")
 	for id: String in JOBS:
+		if ctx.get("away",{}).has(id):
+			continue
 		var work := false
 		if city!=null and city.residents.has(id):
 			if _present(ctx,id,JOBS[id]):
@@ -149,7 +153,7 @@ static func procure(d: Dictionary,buyer: String,planned: int,landed: int) -> voi
 static func _grain(d: Dictionary,ctx: Dictionary,m: int) -> void:
 	var e: Dictionary = d.supply
 	var city: Variant = ctx.get("life")
-	var on_duty: bool = _present(ctx,ANNET,"B-064") or city==null or not city.residents.has(ANNET)
+	var on_duty: bool = not ctx.get("away",{}).has(ANNET) and (_present(ctx,ANNET,"B-064") or city==null or not city.residents.has(ANNET))
 	match m:
 		360:
 			var missing: bool = not bool(e.ship) or (int(e.day)==1 and ctx.get("missing_ship",true))
@@ -162,12 +166,12 @@ static func _grain(d: Dictionary,ctx: Dictionary,m: int) -> void:
 			if missing and on_duty and int(e.stock.reserve)>=10:
 				e.held = 10
 		417:
-			if int(e.held)>0 and goods(e,"reserve",-10,"Ersatz für Annet"):
+			if int(e.held)>0 and not ctx.get("away",{}).has(ANNET) and goods(e,"reserve",-10,"Ersatz für Annet"):
 				goods(e,"annets",10,"Ersatz am Steg")
 				e.transport = "06:57 · Annet trägt Ersatz"
 			e.held = 0
 		455:
-			var reached: bool = _present(ctx,ANNET,"B-229") or city==null or not city.residents.has(ANNET)
+			var reached: bool = not ctx.get("away",{}).has(ANNET) and (_present(ctx,ANNET,"B-229") or city==null or not city.residents.has(ANNET))
 			if reached and goods(e,"annets",-10,"Übergabe in der Mühle"):
 				goods(e,"grain",10,"Annet an Urs")
 				e.transport = "07:35 · Ersatz bei Urs"

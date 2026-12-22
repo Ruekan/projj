@@ -78,6 +78,7 @@ static func _objects(ctx: Dictionary,a: Vector2,b: Vector2) -> bool:
 static func _origins(ctx: Dictionary,posts: Dictionary) -> Dictionary:
 	var life: Life = ctx.life
 	var coords: Dictionary = ctx.get("coords",{})
+	var faces: Dictionary = ctx.get("faces",{})
 	var out := {}
 	for id: String in ctx.people:
 		if posts.has(id) or not life.residents.has(id):
@@ -86,12 +87,24 @@ static func _origins(ctx: Dictionary,posts: Dictionary) -> Dictionary:
 		var at: Vector2 = coords.get(id,Vector2.INF)
 		if not at.is_finite() and not ctx.inside:
 			at = r.position(life.walker.map,life.now())
-		var face := Vector2.RIGHT.rotated(id.hash()%511+float(ctx.time)*0.25)
-		if r.trail:
-			face = r.position(life.walker.map,life.now()-0.15).direction_to(
-				r.position(life.walker.map,life.now()+0.15))
-		out[id] = {"pos":at,"face":face,"distance":float(ctx.people[id]),"range":12.0,
-			"sleep":r.action()=="Schlaf","room":ctx.room}
+		var face: Vector2 = faces.get(id,Vector2.ZERO)
+		var exact := face.is_finite() and not face.is_zero_approx()
+		if not exact:
+			# Beim Zeitsprung existiert kein Animationsbild. Erst die Wegrichtung,
+			# dann der Platz am Tisch bzw. eine feste Blickrichtung am Aufenthaltsort.
+			face = Vector2.ZERO
+			if r.trail:
+				face = r.position(life.walker.map,life.now()-0.15).direction_to(
+					r.position(life.walker.map,life.now()+0.15))
+			elif ctx.inside and at.is_finite() and life.walker.book.bounds.has(ctx.room):
+				face = at.direction_to(life.walker.book.bounds[ctx.room].get_center())
+			elif r.mode==Life.Mode.ENTRY:
+				face = -life.walker.map.doors[Life.Routes.door(r.at)].normal
+			if face.is_zero_approx():
+				face = Vector2.DOWN.rotated(posmod(id.hash(),8)*PI/4)
+		var busy: bool = ctx.get("away",{}).has(id)
+		out[id] = {"pos":at,"face":face.normalized(),"exact":exact,"distance":float(ctx.people[id]),
+			"range":12.0,"sleep":not busy and r.action()=="Schlaf","room":ctx.room}
 	# Schlafende hinter einer Wand hören gedämpft, auch wenn sie unsichtbar sind.
 	if ctx.inside:
 		var rooms: Dictionary = ctx.get("rooms",{})
@@ -114,14 +127,28 @@ static func _origins(ctx: Dictionary,posts: Dictionary) -> Dictionary:
 	else:
 		for id: String in posts:
 			var point: Dictionary = posts[id]
-			var distance: float = point.pos.distance_to(ctx.pos)
+			var at: Vector2 = coords.get(id,point.pos)
+			var face: Vector2 = faces.get(id,point.face)
+			if not face.is_finite() or face.is_zero_approx():
+				face = point.face
+			var distance := at.distance_to(ctx.pos)
 			if distance<=maxf(point.range,20):
-				out[id] = {"pos":point.pos,"face":point.face,"distance":distance,
+				out[id] = {"pos":at,"face":face.normalized(),"exact":true,"distance":distance,
 					"range":point.range,"sleep":false,"room":""}
 	return out
 
 
-static func _visible(ctx: Dictionary,person: Dictionary,others: Dictionary,alert: bool) -> bool:
+static func listen(sound: Dictionary,room: String,at: Vector2,tick: float) -> Vector2:
+	# Erst nach dem Geräusch umschauen, und nur zu dessen altem Ort.
+	if not at.is_finite() or not sound.get("notice",false) or sound.room!=room:
+		return Vector2.ZERO
+	var age := tick-float(sound.tick)
+	if age<=0.0 or age>12.0:
+		return Vector2.ZERO
+	return at.direction_to(Vector2(sound.x,sound.z))
+
+
+static func _visible(ctx: Dictionary,person: Dictionary,others: Dictionary) -> bool:
 	var here: Vector2 = ctx.pos
 	var at: Vector2 = person.pos
 	var distance := float(person.distance)
@@ -136,7 +163,9 @@ static func _visible(ctx: Dictionary,person: Dictionary,others: Dictionary,alert
 		return false
 	if not at.is_finite():
 		return ctx.inside
-	if not alert and distance>1.3 and person.face.dot(at.direction_to(here))<0.44:
+	# Hörkontakt allein macht die Person nicht rundum sehend.
+	var exact: bool = person.get("exact",false)
+	if distance>(0.45 if exact else 1.3) and person.face.dot(at.direction_to(here))<0.44:
 		return false
 	if ctx.inside:
 		if not _objects(ctx,at,here):
@@ -184,7 +213,11 @@ static func observe(ctx: Dictionary,posts: Dictionary,state: Dictionary,extra: f
 			if fatigue>=4.5 or awake:
 				wake = tick+36
 			turn = tick+12
-		var seen := awake and _visible(ctx,eye,others,int(memory.get("turn",-1))>=tick)
+		if awake and not eye.get("exact",false) and turn>=tick and eye.pos.is_finite():
+			var direction := listen(state.sounds.get(id,{}),ctx.room,eye.pos,tick)
+			if not direction.is_zero_approx() and not ctx.life.residents[id].trail:
+				eye.face = direction
+		var seen := awake and _visible(ctx,eye,others)
 		var same: bool = memory.get("seen",false) and memory.get("room") == ctx.room and tick-int(memory.tick)<=4
 		var first := int(memory.first) if same and seen else tick
 		var attention := 0.0
@@ -206,7 +239,8 @@ static func observe(ctx: Dictionary,posts: Dictionary,state: Dictionary,extra: f
 		state.eyes = next
 		for id: String in result.witnesses:
 			if result.witnesses[id].heard:
-				state.sounds[id] = {"room":ctx.room,"time":int(ctx.time),"x":ctx.pos.x,"z":ctx.pos.y}
+				state.sounds[id] = {"room":ctx.room,"time":int(ctx.time),"tick":tick,
+					"x":ctx.pos.x,"z":ctx.pos.y,"notice":extra>=2.0 or noise>=5.0}
 		for id: String in state.sounds.keys():
 			if state.sounds[id].time+12<=ctx.time:
 				state.sounds.erase(id)

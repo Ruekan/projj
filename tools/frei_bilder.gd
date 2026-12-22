@@ -45,6 +45,19 @@ func _go() -> void:
 	s._key(KEY_H)
 	await _pic("hilfe")
 	s._key(KEY_ESCAPE)
+	var home := s.walker.pos
+	var local := s.walker.local
+	s.walker.entry = "B-003.front"
+	s.walker.pos = s.plan.doors[s.walker.entry].landing
+	s.walker.room = "b003.werk"
+	s.walker.local = Vector2(4,6.25)
+	s._refresh_party()
+	await _pic("schlafsaal")
+	s.walker.entry = "B-001.front"
+	s.walker.pos = home
+	s.walker.room = "b001.stube"
+	s.walker.local = local
+	s._refresh_party()
 	s._key(KEY_J)
 	s.game.elapse(225)
 	s.remaining = 0
@@ -68,7 +81,15 @@ func _go() -> void:
 				if s.cast.on_stage.size()>79 or s.life.residents.size()!=420:
 					failed += 1
 			sheet.save_png(dest.path_join(light+str(zoom)+".png"))
+	if not s.cast.layers[3].playing:
+		failed += 1
 	s._key(KEY_J)
+	# Die kurze Ausblendung abschließen, auch bei beschleunigten Bildfolgen.
+	for i in range(35):
+		await physics_frame
+	for channel in s.cast.layers.values():
+		if channel.playing:
+			failed += 1
 	s.board.visible = true
 	s.walker.entry = "B-054.front"
 	s.walker.pos = s.plan.doors[s.walker.entry].landing
@@ -78,5 +99,8 @@ func _go() -> void:
 	s.yaw = 7
 	s._refresh_party()
 	await _pic("schenke")
+	s.queue_free()
+	await process_frame
+	await process_frame
 	print("Stadtbilder Fehler ",failed)
 	quit(1 if failed else 0)

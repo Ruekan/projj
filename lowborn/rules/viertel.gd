@@ -58,6 +58,7 @@ var deposit: Dictionary[String,Dictionary] = {}
 var register: Dictionary
 var beds: Dictionary[String,String] = {}
 var places: Dictionary[String,String] = {}
+var mats: Dictionary[String,Dictionary] = {}
 
 
 func _init(atlas: Atlas) -> void:
@@ -102,12 +103,38 @@ func _init(atlas: Atlas) -> void:
 			"B-158":"b158.rat","B-003":"b003.werk"}.get(h.id,bedroom)
 		places[allocation[1]] = beds[key]
 	validate()
+	for key in beds:
+		var id := beds[key]
+		if id!="b001.boden" and rooms.has(id):
+			_mat(id,register.beds[key][1])
 	for key in plan.doors:
 		if not entries.has(key):
 			errors.append("Zugang "+key)
 	for key in beds:
 		if not rooms.has(beds[key]):
 			errors.append("Schlafplatz "+key)
+
+
+func _mat(id: String,person: String) -> void:
+	# Feste Seitenreihen. Schrank, Durchgänge und mittlerer Gang bleiben frei.
+	var size := Vector2(rooms[id].size)/16.0
+	if not mats.has(id):
+		mats[id] = {}
+	var row: Dictionary = mats[id]
+	for z: float in [0.76,size.y-0.76,1.56,size.y-1.56,2.4,size.y-2.4,size.y*0.5]:
+		for x: float in [size.x-1.62,1.62]:
+			var p := Vector2(x,z)
+			var mat := Rect2(p-Vector2(1.09,0.38),Vector2(2.18,0.76))
+			if bounds[id].intersects(mat) or row.values().has(p):
+				continue
+			var open := true
+			for key in rooms[id].passages:
+				if mat.grow(0.39).has_point(point(passages[key],id)):
+					open = false
+			if open:
+				row[person] = p
+				return
+	errors.append("Keine freie Schlafmatte für "+person+" in "+id)
 
 
 func _build(h: Atlas.Building) -> void:
@@ -122,7 +149,9 @@ func _build(h: Atlas.Building) -> void:
 	var deep := bool(register.houses[h.id].deep)
 	var seats := int(register.houses[h.id].beds)
 	_room("stube",info[0],0,width,depth,zone,"Auslage" if shared else "Tisch")
-	_room("werk",info[1],0,width-1,depth,"work" if shared or deep else zone,info[3])
+	# Die Wärmestube und der Schlafsaal teilen das öffentliche Hausrecht.
+	var use := "work" if shared or deep else zone
+	_room("werk",info[1],0,width-1,depth,"public" if n==3 else use,info[3])
 	_entrance("front","stube","s")
 	_link("stube","n","werk","s","open" if n in [2,3,17,21,30,110,111] else "door")
 	if entries_for(h,"back"):
@@ -142,6 +171,7 @@ func _build(h: Atlas.Building) -> void:
 			title = "Schlafkammer"
 		if n==109 and index==1:
 			title = "Mietzimmer"
+			bed = true
 		if h.district=="burg" and not bed:
 			title = ["","Galerie","Dienerstube","Obergemach"][index]
 		_room(FLOORS[index],title,index,width-1,depth,"private","Bett" if bed else "Fach")
