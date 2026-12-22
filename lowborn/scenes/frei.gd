@@ -6,6 +6,14 @@ const FreeHud := preload("res://scenes/frei_hud.gd")
 const Crowd := preload("res://scenes/stadtvolk.gd")
 const StreetView := preload("res://scenes/viertelbild.gd")
 const Furniture := preload("res://scenes/hausrat.gd")
+const Streets := preload("res://scenes/stadttag.gd")
+var town := Streets.new()
+const Dress := preload("res://scenes/ausstaffierung.gd")
+var outfit := Dress.new()
+const Book := preload("res://scenes/abendbuch.gd")
+var book := Book.new()
+var release_game := false
+var auto_day := -1
 var game: Game
 var board: FreeHud
 var stamp := 0.0
@@ -30,6 +38,7 @@ func _scenery() -> Scenery:
 	walker.room = "b001.stube"
 	walker.local = Vector2(4,4)
 	street = StreetView.new(layout)
+	(street as StreetView).restore_static(plan,shapes)
 	exterior.shader = TourShader
 	return street
 
@@ -52,12 +61,18 @@ func _overlay() -> TourHud:
 
 func _attach(value: Game) -> void:
 	game = value
+	book.game = game
+	auto_day = game.w.minute/1440
 	game.animated = true
 	game.area.layout = street.layout
+	game.city.arrange()
 	game.area.lamps = street.lamps
 	(cast as Crowd).area = game.area
 	(storage as Save).active = game
 	_bind(game.life,Life.LENZ)
+	if not town.get_parent():
+		add_child(town)
+	town.bind(game.city)
 	board.walker = walker
 	board.pin = ""
 	assignment = ""
@@ -72,16 +87,41 @@ func _ready() -> void:
 		push_error("Raumbuch unvollständig")
 		set_physics_process(false)
 		return
+	add_child(outfit)
+	_prepare_outside()
 	var initial := Game.new(life)
 	initial.start()
 	_attach(initial)
 	get_window().title = "LOWBORN   ·   Aschenfurt   /   Freies Leben"
 	game.message = ""
+	board.get_parent().add_child(book)
+	book.dispatch.connect(_book_action)
+	release_game = name=="AschenfurtRPG"
+	if release_game:
+		book.read_profile()
+		board.quick = true
+		board.shortcuts = book.bindings
+		activity.enabled = book.ambience
+		board.visible = false
+		book.menu(true)
 	_notice("Du bist 18 und hast kein Kupfer.   ·   H   Erste Schritte   ·   M   Orte und Ziele")
 
 
+func _prepare_outside() -> void:
+	# Dasselbe Straßenmaterial schon beim Laden im ersten Bild unter dem
+	# Stubenboden rendern. Die erste Haustür bleibt dadurch reaktionsfähig.
+	var shape := Streets.Batch.new()
+	shape.box(Vector3(walker.local.x,walker.level()-0.12,walker.local.y),0.14,0.14,0.05,Streets.OAK)
+	var sample := MeshInstance3D.new()
+	sample.mesh = shape.mesh()
+	sample.material_override = exterior
+	sample.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	add_child(sample)
+	RenderingServer.frame_post_draw.connect(sample.queue_free,CONNECT_ONE_SHOT)
+
+
 func _refresh_party() -> void:
-	hero.reset_motion(walker.facing,walker.loaded)
+	hero.reset_motion(walker.facing,game.day._carried(Game.Alltag.IRON) or game.day._carried(Game.Alltag.CARGO))
 	shown = ""
 	cast.advance(0.01,walker,false)
 	refresh()
@@ -102,6 +142,9 @@ func _resume() -> void:
 
 func refresh() -> void:
 	super.refresh()
+	if game and outfit.is_inside_tree():
+		outfit.refresh(game,hero,material,exterior)
+		town.show_day(activity.enabled)
 	if cast:
 		# Innen- und Außensimulation bleiben unabhängig vom Bildausschnitt.
 		# Vorlauf für die halbe Bilddiagonale, Höhenunterschiede und Ankunft.
@@ -193,8 +236,12 @@ func _guidance(c: Dictionary) -> void:
 		var gap := ("%.2f"%(ceilf(float(c.distance)*100.0-0.00001)/100.0)).replace(".",",")
 		var title: String = life.residents[c.target].person.title
 		board.blocked = not reason.is_empty()
-		var prompt := "Leertaste   Taschendiebstahl · Beute wählen" if not reason else "Taschendiebstahl · "+reason
+		var prompt := "Leertaste   Reden oder Griff · Beute wählen" if not reason else "Taschendiebstahl · "+reason
 		board.guidance = title+"    /    "+gap+" m    ·    "+prompt
+		return
+	var city_note := game.city.hint(c)
+	if city_note and not board.need:
+		board.guidance = city_note
 		return
 	if c.room=="b001.stube" and not c.door:
 		board.guidance = "Geh zur grünen Tür und drücke E    ·    Leertaste   Wasser trinken    ·    H   Erste Schritte"
@@ -217,7 +264,7 @@ func _decision() -> void:
 	board.shortcut = ""
 	if board.menu!="Handeln" or j.is_empty() or game.day.data.jail:
 		return
-	var piece := "2 Kupfer"
+	var piece := "%d Kupfer"%game.day.data.purses.get(j.get("target",""),0)
 	if j.item and j.item!="cash":
 		piece = game.day.data.items[j.item].name
 	match j.type:
@@ -302,7 +349,7 @@ func _facts() -> void:
 	board.pending = not game.day.data.job.is_empty()
 	_guidance(c)
 	board.subject = ""
-	board.activity = "Auf der Straße   ·   nähere dich einer Person oder einer Tür"
+	board.activity = town.heard if town.heard else "Auf der Straße   ·   nähere dich einer Person oder einer Tür"
 	board.marker = Vector2.INF
 	if c.target:
 		var r := life.residents[c.target]
@@ -339,7 +386,7 @@ func _facts() -> void:
 	elif game.denied:
 		board.hint = game.denied
 	elif not walker.ramp_near():
-		board.hint = ""
+		board.hint = game.city.hint(c)
 	if game.day.data.jail:
 		board.hint = "Leertaste    ·    Verfahren und Haft"
 	board.queue_redraw()
@@ -359,7 +406,7 @@ func _message() -> void:
 
 
 func _physics_process(dt: float) -> void:
-	if not game or board.show_plan or board.help or board.menu:
+	if not game or book.visible or board.show_plan or board.help or board.menu:
 		return
 	if remaining>0:
 		remaining -= dt
@@ -386,15 +433,18 @@ func _physics_process(dt: float) -> void:
 			board.warning = false
 			board.queue_redraw()
 		return
+	if release_game and walker.minute/1440>auto_day and not board.urgent and not board.pending:
+		auto_day = walker.minute/1440
+		_save_slot(4)
 	var old := walker.current()
 	var room := walker.room
 	var tick := life.tick
 	game.step(_direction(),dt,Input.is_key_pressed(KEY_CTRL),Input.is_key_pressed(KEY_SHIFT))
 	var area := game.area
 	if room!=walker.room:
-		hero.reset_motion(walker.facing,walker.loaded)
+		hero.reset_motion(walker.facing,game.day._carried(Game.Alltag.IRON) or game.day._carried(Game.Alltag.CARGO))
 		old = walker.current()
-	hero.advance(dt,walker.current()-old,walker.facing,area.quiet,area.running,walker.loaded)
+	hero.advance(dt,walker.current()-old,walker.facing,area.quiet,area.running,game.day._carried(Game.Alltag.IRON) or game.day._carried(Game.Alltag.CARGO),not game.rpg.state.sitting.is_empty())
 	activity.advance(dt,walker,false)
 	if old!=walker.current() or tick!=life.tick or room!=walker.room:
 		refresh()
@@ -406,7 +456,10 @@ func _physics_process(dt: float) -> void:
 
 
 func _open(action: bool) -> void:
-	board.menu = "Handeln" if action else "Tasche und Chronik"
+	if not action:
+		book.open(game,book.last_tab)
+		return
+	board.menu = "Handeln"
 	board.cursor = 0
 	var c := game.context()
 	board.options = game.actions(c)
@@ -460,6 +513,9 @@ func _choose(i: int) -> void:
 		board.cursor = i
 		board.queue_redraw()
 		return
+	if row.get("confirm",false):
+		book.prompt(row,board.context_name)
+		return
 	_perform(row.id)
 
 
@@ -471,6 +527,9 @@ func _scroll(amount: int) -> void:
 
 
 func _key(k: Key) -> void:
+	if book.visible:
+		book.key(k)
+		return
 	if waiting>0:
 		return
 	if board.help:
@@ -516,6 +575,8 @@ func _key(k: Key) -> void:
 		if k in [KEY_ESCAPE,KEY_M]:
 			board.show_plan = false
 			board.queue_redraw()
+		else:
+			board.map_key(k)
 		return
 	if k==KEY_F4:
 		board.visible = not board.visible
@@ -528,6 +589,9 @@ func _key(k: Key) -> void:
 		KEY_Y: panorama = not panorama
 		KEY_J:
 			activity.enabled = not activity.enabled
+			book.ambience = activity.enabled
+			if release_game:
+				book.apply_settings()
 			_notice("Umgebung an" if activity.enabled else "Umgebung aus")
 		KEY_T: walker.fast = not walker.fast
 		KEY_TAB: _notice(game.cycle())
@@ -537,8 +601,7 @@ func _key(k: Key) -> void:
 			if game.day.data.job:
 				_perform("a.cancel")
 			else:
-				board.topic = _topic()
-				board.help = true
+				book.menu(false)
 		KEY_E:
 			if not game.day.data.jail and not game.day.data.job and walker.enter_ramp():
 				refresh()
@@ -552,9 +615,20 @@ func _key(k: Key) -> void:
 			else:
 				_notice("Leertaste   Verfahren fortsetzen" if game.day.data.jail else "Erst den Versuch beenden · Esc bricht ab")
 		KEY_P:
+			if release_game:
+				if board.urgent or board.pending:
+					book.slots(true)
+					return
+				book.page("Schnellspeicherung","LOWBORN    /    SPEICHERN",[book.command("Jetzt speichern","write/3","Schreibt eine neue Generation. Die letzte gültige Fassung bleibt erhalten.",true,"Speichern"),book.command("Anderen Platz wählen","save","Drei eigene Plätze sind verfügbar.")])
+				book.mode = "menu"
+				return
 			life.sync()
 			_notice("Aschenfurt gespeichert." if storage.write(walker,yaw,zoom) else storage.problem.replace("Prüfstand","Spielstand"))
-		KEY_O: _resume()
+		KEY_O:
+			if release_game:
+				book.slots(false)
+				return
+			_resume()
 		_: return
 	refresh()
 	_facts()
@@ -563,8 +637,17 @@ func _key(k: Key) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not game or waiting>0:
 		return
+	if book.visible:
+		if event is InputEventKey and event.pressed and not event.echo:
+			if book.change>=0:
+				book.remap(event.keycode)
+			else:
+				book.key(event.keycode,event.unicode)
+		elif event is InputEventMouseButton and event.pressed:
+			book.mouse(event)
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		_key(event.keycode)
+		_key(book.input_key(event.keycode) if release_game and not board.menu and not board.help else event.keycode)
 	elif event is InputEventMouseMotion:
 		board.over(event.position)
 	elif event is InputEventMouseButton and event.pressed:
@@ -575,12 +658,19 @@ func _unhandled_input(event: InputEvent) -> void:
 				board.guide_click(event.position)
 			elif board.show_plan:
 				board.over(event.position)
-				board.pin = "" if board.pin==board.hovered else board.hovered
+				if event.position.x<255 and event.position.y>=102 and event.position.y<131:
+					board.map_key(KEY_RIGHT)
+				else:
+					board.pin = "" if board.pin==board.hovered else board.hovered
 				board.queue_redraw()
 			elif board.menu=="Handeln":
 				if board.decision and (event.double_click or Time.get_ticks_msec()-decision_opened<320):
 					return
 				_choose(board.choice(event.position))
+			else:
+				var button := board.quick_key(event.position)
+				if button!=KEY_NONE:
+					_key(button)
 		elif event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			var diff := 1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1
 			if board.help:
@@ -591,3 +681,115 @@ func _unhandled_input(event: InputEvent) -> void:
 				zoom = clampf(zoom+2*diff,12,38)
 				refresh()
 				_facts()
+
+
+func _direction() -> Vector2:
+	if not release_game:
+		return super._direction()
+	var horizontal := int(book.mapped(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-int(book.mapped(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+	var vertical := int(book.mapped(KEY_S) or Input.is_key_pressed(KEY_DOWN))-int(book.mapped(KEY_W) or Input.is_key_pressed(KEY_UP))
+	return Vector2(horizontal,vertical).rotated(-yaw*PI/4)
+
+
+func _save_slot(index: int) -> bool:
+	life.sync()
+	var store := book.store_at(index)
+	if not store.write(walker,yaw,zoom):
+		book.notice = store.problem.replace("Prüfstand","Spielstand")
+		book.waiting = false
+		book.queue_redraw()
+		_notice(book.notice)
+		return false
+	book.last_slot = index
+	book.apply_settings()
+	_notice("Gespeichert   ·   "+Book.NAMES[index])
+	return true
+
+
+func _load_slot(index: int) -> void:
+	var store := book.store_at(index)
+	var value := store.read(walker)
+	if not value:
+		book.notice = store.problem.replace("Prüfstand","Spielstand")
+		book.waiting = false
+		book.queue_redraw()
+		return
+	if index<5:
+		book.last_slot = index
+		book.apply_settings()
+	walker = value.walker
+	yaw = value.turn
+	zoom = value.zoom
+	_attach(store.candidates[value])
+	book.visible = false
+	book.boot = false
+	board.visible = true
+	_notice("Reserve geladen." if store.recovered else "Aschenfurt geladen.")
+
+
+func _book_action(id: String,amount: int) -> void:
+	if id=="cancel":
+		book.visible = false
+		return
+	if id=="back":
+		if book.mode!="menu":
+			book.menu(book.boot)
+		elif not book.boot:
+			book.visible = false
+		return
+	if not id.begins_with("sys."):
+		book.visible = false
+		if book.focus_only:
+			_perform(id)
+			return
+		var page := book.tab
+		var old_cursor := book.cursor
+		game.use_item(id,amount)
+		waiting = game.pending_minutes
+		game.pending_minutes = 0
+		_refresh_party()
+		if waiting==0 and not board.urgent and not board.pending:
+			book.open(game,page)
+			book.select(old_cursor)
+			book.notice = game.message
+		_message()
+		return
+	var option := id.trim_prefix("sys.").get_slice("/",0)
+	var i := int(id.get_slice("/",1))
+	match option:
+		"quit":
+			get_tree().quit()
+		"new","close":
+			book.visible = false
+			book.boot = false
+			board.visible = true
+		"title":
+			get_tree().reload_current_scene()
+		"list":
+			book.slots(false)
+		"save":
+			book.slots(true)
+		"load":
+			_load_slot(i)
+		"write":
+			if _save_slot(i):
+				book.visible = false
+		"settings":
+			book.settings()
+		"bind":
+			book.change = i
+			book.notice = "Freien Buchstaben drücken   ·   Esc behält die bisherige Taste"
+		"reset","scale","screen","volume","sound":
+			if option=="scale":
+				book.size_index = (book.size_index+1)%3
+			if option=="screen":
+				get_window().mode = Window.MODE_WINDOWED if get_window().mode==Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
+			if option=="sound":
+				activity.enabled = not activity.enabled
+				book.ambience = activity.enabled
+			if option=="volume":
+				book.sound = book.sound+10 if book.sound<90 else (100 if book.sound<100 else 0)
+			if option=="reset":
+				book.bindings.clear()
+			book.apply_settings()
+			book.settings(book.cursor)

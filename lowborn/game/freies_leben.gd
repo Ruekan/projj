@@ -6,7 +6,11 @@ const Wache := preload("res://game/wache/wache.gd")
 const Life := Area.Life
 const Atlas := Area.Atlas
 var day := Alltag.new()
+const RPG := preload("res://game/rpg.gd")
+var rpg := RPG.new(day)
 var watch := Wache.new()
+const Town := preload("res://game/stadttag.gd")
+var city: Town
 var area: Area
 var life: Life
 var w: Life.Walk
@@ -22,17 +26,20 @@ func _init(sim: Life) -> void:
 	life = sim
 	w = life.walker
 	area = Area.new(sim)
+	city = Town.new(area)
 
 
 func start() -> void:
 	day.start(area.context({}, {},false))
+	rpg.attach()
 	watch.start(area.context(day.data,{},false))
 	_assign()
+	city.advance(area.context(day.data,watch.data,false))
 	_record("18 Jahre · Aschenwinkel · Annet, Luz und Tilo kennen dich.")
 
 
 func save() -> Dictionary:
-	return {"daily":day.data,"watch":watch.data,"journal":logbook,"target":area.target}
+	return {"city":city.data,"daily":day.data,"watch":watch.data,"journal":logbook,"target":area.target}
 
 
 func restore(raw: Dictionary) -> bool:
@@ -48,8 +55,19 @@ func restore(raw: Dictionary) -> bool:
 		logbook.append(line)
 	if w.inspection_key or not day.restore(raw.daily,area.context({}, {},false)):
 		return false
+	if not rpg.attach():
+		return false
+	for key: String in rpg.state.opened.keys():
+		if key.get_slice("/",0)!=w.room:
+			rpg.state.opened.erase(key)
 	if not watch.restore(raw.watch,area.context(day.data,{},false)):
 		return false
+	if not raw.get("city",{}) is Dictionary or not city.restore(raw.get("city",{})):
+		return false
+	for who: String in rpg.state.contacts:
+		if not life.residents.has(who):
+			return false
+	city.advance(area.context(day.data,watch.data,false))
 	area.target = raw.target
 	_assign()
 	return true
@@ -114,6 +132,7 @@ func context(risk := true) -> Dictionary:
 				c.latched = false
 			if w.latched.has(p.id):
 				w.latched[p.id] = state.latched if p.entrance else (c.locked or c.latched)
+	rpg.prepare(c)
 	if risk:
 		c.risk = watch.risk(c)
 	return c
@@ -148,6 +167,9 @@ func actions(c: Dictionary) -> Array:
 			continue
 		result.append(option)
 	if day.data.job.is_empty():
+		if watch.data.warning.is_empty():
+			result.append_array(rpg.actions(c))
+			result.append_array(city.actions(c))
 		result.append({"id":"wait","label":"Eine halbe Stunde warten","hint":"Die Stadt läuft weiter"})
 	return result
 
@@ -187,6 +209,10 @@ func _update() -> void:
 	else:
 		c.away = area.away
 	_consequence(day.advance(c))
+	if not day.data.jail and rpg.state.gear and day.data.items.get(rpg.state.gear.get("Schmuck",""),{}).get("holder","")=="evidence":
+		rpg.sync()
+	city.advance(c)
+	rpg.advance(c,city.rain())
 	_sync_items()
 
 
@@ -247,7 +273,18 @@ func act(id: String) -> bool:
 		if id=="wait":
 			_spend(30)
 			return true
-		var out := watch.act(id,c) if id.begins_with("watch.") else day.act(id,c)
+		var out: Dictionary
+		if id.begins_with("watch."):
+			out = watch.act(id,c)
+		elif id.begins_with("city."):
+			out = city.act(id,c)
+		elif id.begins_with("rpg."):
+			out = rpg.act(id,c)
+			rpg.record(out.get("msg",""))
+		else:
+			out = day.act(id,c)
+		if not out.get("blocked",false):
+			rpg.completed(id,c)
 		_consequence(out)
 		if out.has("crime"):
 			_consequence(watch.crime(out.crime,c))
@@ -262,6 +299,22 @@ func act(id: String) -> bool:
 		return not out.get("blocked",false)
 	_record("Diese Gelegenheit ist vorbei.",true)
 	return false
+
+
+func use_item(id: String,amount := 1) -> bool:
+	if day.data.jail or day.data.job or watch.data.warning or pending_minutes:
+		_record("Erst die laufende Entscheidung abschließen.",true)
+		return false
+	var c := context()
+	var out := rpg.use(id,c,amount)
+	_consequence(out)
+	if out.get("blocked",false):
+		return false
+	rpg.completed(id,c)
+	rpg.record(out.msg)
+	_spend(int(out.get("minutes",0)))
+	_assign()
+	return true
 
 
 func _barrier(start: Vector2) -> void:
@@ -302,6 +355,9 @@ func step(direction: Vector2,dt: float,quiet: bool,run: bool) -> void:
 		w.walk(direction,dt,quiet,area.running)
 		_barrier(old)
 	area.moving = old!=w.current()
+	if area.moving:
+		rpg.state.hidden = ""
+		rpg.state.sitting = ""
 	w.advance(dt)
 	life.sync()
 	if w.minute!=minute:

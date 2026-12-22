@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled, ambient_light_disabled;
 uniform vec3 focus;
+uniform float hand_light = 0.0;
 uniform vec3 eye_axis;
 uniform sampler2D ground_mask : filter_linear, repeat_disable;
 uniform float night = 0.0;
@@ -56,6 +57,8 @@ void fragment() {
 	}
 	float cut=length((eye.xy-vec2(0.0,0.72))*vec2(1.22,0.85));
 	if(id>0.5 && !slice && eye.z>2.65){cut*=0.34;}
+	// Die Krone vor der Figur weiträumig öffnen, damit der Boden sichtbar bleibt.
+	if(COLOR.a>0.825 && COLOR.a<0.875 && eye.z>1.05){cut*=0.28;}
 	if (eye.z>1.05 && cut<1.02 && world.y>focus.y+0.12) {
 		if (cut<0.80 || hash(floor(FRAGCOORD.xy))>smoothstep(0.80,1.02,cut)) { discard; }
 	}
@@ -115,7 +118,7 @@ void fragment() {
 			tint*=bond(f,0.13)*(0.58+0.21*grain+0.16*cloud);
 		}
 	}
-	float warmth=0.0;
+	float warmth=hand_light*(1.0-smoothstep(0.15,4.0,length(world-focus-vec3(0,0.9,0))));
 	if (night+sunset>0.02) {
 		for(int j=0;j<12;j++){
 			vec3 delta=lanterns[j]-world;

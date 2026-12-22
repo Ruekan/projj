@@ -1,5 +1,18 @@
 # LOWBORN · Qualität
 
+## Aschenfurt als RPG · P39.0 bis P50c
+
+[Prüfstand und Grenzen](P39-P50.md) · [Sollfälle](RPG-Pruefung.md) · [Wirtschaft](RPG-Wirtschaft.md) · [Stadt](RPG-Stadt.md)
+
+Jeweils nur einen Godot-Lauf starten. Die Skripte kopieren das Projekt in einen privaten Prüfordner. Persönliche Speicherplätze bleiben unberührt.
+
+- `python tools/rpg_stadt.py --rows --belege` prüft die örtlichen Zuordnungen. `python tools/viertel_export.py` vergleicht den Bestand. Die Nachweisliste ersetzt keine Bewegung durch die Stadt.
+- `python tools/rpg_qa.py --game` startet Alltag, Wache, freie Stadt, Häuser, Kassen, Kurzverläufe, RPG und die beiden Zugänge an jedem der sechs Einbruchsziele. `--long` prüft zusätzlich Kontakte, Unterricht, Kleidung und vier Vorhaben über je zwei Wochen und führt drei Stadtpartien bis Tag 100 aus. `--year` ergänzt die zehn Wirtschaftsprofile mit je zwei festen Ausgangslagen bis Tag 365.
+- `python tools/rpg_qa.py --visual --views` prüft das Viertel bei Regen, die vorhandenen Stadtbilder, Menüs, Maus, Tasten, Laden im Folgeprozess und 128 Außenansichten. Bilder in `local-backup/qa/rpg` persönlich sichten.
+- `python tools/rpg_qa.py --build NEUER_ORDNER --previous PFAD_ZUR_P38_PCK --views --walk` erzeugt einen Windows-Kandidaten. Für den Wiederholungslauf an den gelieferten Dateien anstelle von `--build NEUER_ORDNER` die Option `--pack PFAD_ZUR_NEUEN_PCK` verwenden. Im temporären Export erstellt `tools/rpg_kulisse.gd` die festen Außenflächen und vergleicht jeden Sektor mit dem Original. Die Spielprobe startet die EXE zweimal. Eingabe- und Übernahmeproben laufen mit demselben Datenpaket unter Godot. Die externen Hilfsskripte gehören nicht zum Spiel.
+- `python tools/rpg_rundgang.py PFAD_ZUR_NEUEN_PCK --warm` misst das Speicherwachstum nach sechs Wiederaufnahmen auf einer Kopie des Windows-Pakets. Ohne `--warm` erfolgen zwei kurze und drei zehnminütige Starts bei 1080p. `--probe 5` prüft nur den Beginn. `--starts` misst fünf kurze Prozesse. `--last` fährt die zehn Spielstunden aus R04 mit dem angegebenen Windows-Paket. Die Kopie erhält für die Messung eine lokale Godot-Konfiguration. Der Spielordner und das darin liegende Paket bleiben unverändert. Kein automatischer Rechnerneustart.
+- `python tools/frei_last.py --starts 5` misst den gesonderten instrumentierten Release. Die ersten vier Prozesse durchlaufen die Kurzprobe. Der fünfte fährt zehn Spielstunden bei 12×. Der Rechner wird dabei nicht neu gestartet. Das Ergebnis, beide Programmkennungen und fehlende Messungen einzeln dokumentieren. Eine bestandene Zustandsprüfung allein sagt nichts über die Bildzeiten aus.
+
 ## Stadtleben · P23
 
 - `python tools/validate.py --planning` gleicht den Wochenplan samt Schichten, Ausnahmen und Betten mit den 420 K04-Einträgen ab. Nur bei absichtlicher Änderung der Quelle mit `python tools/p23_export.py --write` neu ableiten und den Unterschied prüfen.
@@ -51,7 +64,7 @@ Die zehn projektbezogenen Anleitungen und ihre [Einsatzgebiete](K04-Pruefung.md)
 
 ## Diebesfassung
 
-Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). M40 ist im [Konzept ab P39](RPG-Roadmap.md) der interne Stadtvergleich. Die persönliche Beurteilung der kleinen Besetzungen und der ganzen Stadt ist zusammen mit dem fertigen Spiel in P50d vorgesehen. [G01–G16 und die Arbeitsübergabe](RPG-Pruefung.md) ergänzen die bisherigen Proben.
+Die [Sollfälle T01 bis T16](K03-Pruefung.md) folgen der [Paketzuordnung](K04-Roadmap.md). M40 ist im [Auftrag ab P39](RPG-Roadmap.md) der interne Stadtvergleich. Die persönliche Beurteilung der kleinen Besetzungen und der ganzen Stadt ist zusammen mit dem fertigen Spiel in P50d vorgesehen. [G01–G16 und die Arbeitsübergabe](RPG-Pruefung.md) ergänzen die bisherigen Proben.
 
 ## Spätere Testbereiche
 

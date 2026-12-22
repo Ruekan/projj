@@ -82,7 +82,7 @@ class Memory(ctypes.Structure):
         (n, ctypes.c_size_t) for n in "peak rss a b c d page peak_page private".split()]
 
 
-def execute(binary, folder, env, seconds, fast, resume):
+def execute(binary, folder, env, seconds, fast, resume, *, rpg=False):
     folder.mkdir()
     if resume:
         (folder/"saves").mkdir()
@@ -108,7 +108,7 @@ def execute(binary, folder, env, seconds, fast, resume):
         try:
             while p.poll() is None:
                 elapsed = time.perf_counter()-t0
-                if elapsed > seconds+75:
+                if elapsed > (1500 if rpg and fast else seconds+75):
                     raise RuntimeError("Timeout "+str(folder))
                 if wall is None and ready.is_file():
                     wall = round(1000*elapsed,2)

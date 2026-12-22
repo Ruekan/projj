@@ -2,7 +2,7 @@
 
 [Zielbild](K04.md) · [Technik und Messgrenzen](K04-Technik.md) · [Gegenproben](K03-Pruefung.md) · [Papierfälle](K04-Spiel.md) · [genaue Baulose](K04-Register.md)
 
-**Freigabegrenze.** K04.1–15 ist als Konzept abgenommen. [P20](P20.md), [P21a bis P22b](P21-P22.md), [P23a und P23b](P23.md) und [P24 bis P38](P24-P38.md) haben einen dokumentierten Stand. Für die Fortsetzung gilt der neue [Entwurf P39.0 bis 1.0](RPG-Roadmap.md). Nur die Planung ist beauftragt. Die technische Umsetzung ab P39, neue Grafikserien und die Veröffentlichung sind offen.
+**Freigabegrenze.** K04.1–15 ist als Konzept abgenommen. [P20](P20.md), [P21a bis P22b](P21-P22.md), [P23a und P23b](P23.md) und [P24 bis P38](P24-P38.md) haben einen dokumentierten Stand. Für die Fortsetzung gilt der neue [Entwurf P39.0 bis 1.0](RPG-Roadmap.md). Die Umsetzung bis einschließlich P50c ist als Gesamtpaket freigegeben. Neue Grafikserien und Veröffentlichung bleiben eigene Entscheidungen.
 
 **Leseregel pro Zeile.** ID und Ziel, Voraussetzung, zuständiges System und Schritte, Ausschluss, Ergebnis mit automatischer Probe A und persönlicher Probe M. A umfasst die betroffene Regression und ab erster Speicheränderung T15. Der Zeitpunkt aller M-Proben ist auf den abschließenden Spieltest P50d verschoben. Der Hauptagent spielt die Wege vorab selbst durch und trennt seine Belege vom persönlichen Urteil. Tage, Risiken H und X sowie Bündel der letzten Spalte dokumentieren die ursprüngliche K04-Schätzung. Sie enthalten keine RPG-Erweiterungen und schreiben keine Chatgrenzen vor.
 

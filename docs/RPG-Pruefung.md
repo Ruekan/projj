@@ -2,11 +2,11 @@
 
 [Reihenfolge und Aufträge](RPG-Roadmap.md) · [Spielregeln](RPG-Spiel.md) · [Bisherige Tests](QUALITY.md) · [Ausgangsstand](P24-P38.md)
 
-**Plan, kein Ergebnisprotokoll.** Noch kein Auftrag ab P39 ist zur Umsetzung freigegeben. Diese Arbeitsweise ist für den später ausdrücklich freigegebenen Umfang vorgesehen.
+**Plan, kein Ergebnisprotokoll.** Die Gesamtfreigabe umfasst P39.0 bis P50c. Nur ein belegter Prüfstand weist den tatsächlichen Fortschritt aus.
 
 ## Arbeitskarte
 
-### Erste Sitzung nach einer späteren Freigabe
+### Erste Sitzung nach der Freigabe
 
 1. Auftrag und Obergrenze aus der tatsächlichen Freigabe übernehmen. AGENTS, [STATE](STATE.md), die aktuelle Zeile der Roadmap, zugehörige G-Fälle und nur die benötigten Projektabschnitte lesen. Die freigegebene Obergrenze und noch offene Freigaben festhalten. Kein künstlicher Halt an einer Chatgrenze.
 2. Aktiven Projektpfad und Git-Arbeitskopie unterscheiden. Lokale Änderungen, Branch, Remote, gemeinsame Basis und letzte geprüfte Version vergleichen. Bei leerer Git-Historie im Hauptverzeichnis die bestehende Kopie gemäß STATE abgleichen. Keine parallele Historie. Änderungen anderer erhalten. Keine Umgebungs- oder Rechteänderungen.
@@ -125,9 +125,10 @@ Jeweils vom selben gesicherten Anfang abzweigen. Die folgenden Merkmale helfen, 
 | `python tools/validate.py --godot --visual` und bei Grafik `python tools/validate.py --assets` | Alte Spielwege, Bilder und Herkunft. Bilder selbst ansehen. Keine automatische Übernahme neuer Referenzen. |
 | `python tools/viertel_export.py` und `python tools/frei_qa.py` | Stadtzuschnitt, Regeln, Bewohner, Räume, neue und alte Weltstände nach verfügbarer Abdeckung. Der Lauf mit `--headless` lässt die Bildprobe aus. |
 | `python tools/frei_wege.py --pack <Pfad-zur-Aschenfurt.pck>` | Beide vorhandenen Tastaturwege mit isoliertem Profil am angegebenen Paket. Kennung vergleichen. Für neue Handlungen zusätzliche Wege anlegen. |
+| `python tools/rpg_rundgang.py <Pfad-zur-neuen-PCK>` | Drei zehnminütige P21-Runden in der vollständigen Stadt am Windows-Paket. Dieselben Daten mit `--warm` für die gesonderte Messung des Speicherwachstums. |
 | `python tools/frei_last.py` | Zehn Spielstunden als Ausgangsmessung. Ein separat gebauter Messstand ist kein Beleg für die Identität des Übergabepakets. |
 
-Die G-Fälle, neue Eingabefolgen, Bilanzvergleiche und fehlende Messungen gehören **zur späteren Umsetzung**. Im jeweiligen Auftrag zuerst den fehlenden Nachweis ergänzen. Für Teilumfänge wie P39b die bereits ausführbaren Schritte belegen und die übrigen dem nächsten zuständigen Auftrag zuordnen. In P50 darf kein technischer Pflichtfall mehr ausstehen. Ein erfolgreiches vorhandenes Prüfprogramm bescheinigt keinen ungeprüften Fall. Nur eine Godot-Instanz gleichzeitig. Vergleiche mit eigenen, leeren Profilen, ohne das private Profil des Spielers zu öffnen.
+Die tatsächlich ausgeführten Teilfälle, Eingabefolgen und Bilanzvergleiche stehen im [Prüfstand](P39-P50.md). Im jeweiligen Auftrag zuerst den fehlenden Nachweis ergänzen. Für Teilumfänge wie P39b die bereits ausführbaren Schritte belegen und die übrigen dem nächsten zuständigen Auftrag zuordnen. In P50 darf kein technischer Pflichtfall mehr ausstehen. Ein erfolgreiches vorhandenes Prüfprogramm bescheinigt keinen ungeprüften Fall. Nur eine Godot-Instanz gleichzeitig. Vergleiche mit eigenen, leeren Profilen, ohne das private Profil des Spielers zu öffnen.
 
 ## Übergabe und Fehlerbehandlung
 

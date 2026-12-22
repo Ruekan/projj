@@ -14,4 +14,4 @@
 
 Ich kann ein gestohlenes Stück tragen, verstecken, verkaufen oder zurückgeben. Dieselbe Herkunft folgt ihm bis zur Kontrolle. Meine Schuhe ändern, wer mich hört. Mein Ranzen verändert, was ich mitnehmen kann. Wer mir hilft, hängt davon ab, wie ich mit dieser Person umgegangen bin. Nach einem Verlust bleiben Können, Ortskenntnis und einzelne Kontakte.
 
-[Spielregeln und Beispiele](RPG-Spiel.md) beschreiben diese Entscheidungen. Die [Roadmap bis 1.0](RPG-Roadmap.md) verbindet sie mit den bisherigen Spielwegen. Die Erweiterungen sind geplant.
+[Spielregeln und Beispiele](RPG-Spiel.md) beschreiben diese Entscheidungen. Die [Roadmap bis 1.0](RPG-Roadmap.md) verbindet sie mit den bisherigen Spielwegen. Den umgesetzten Umfang und die offenen Prüfungen beschreibt der [RPG-Prüfstand](P39-P50.md).

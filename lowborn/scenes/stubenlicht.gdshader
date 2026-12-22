@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 uniform vec3 focus;
+uniform float hand_light = 0.0;
+uniform float table_light = 0.0;
 uniform vec2 size_m;
 uniform vec2 table;
 uniform float night = 0.0;
@@ -66,6 +68,7 @@ void fragment() {
 		light *= 0.44+0.56*smoothstep(0.15,0.70,length(foot));
 		light *= 0.49+0.51*smoothstep(0.0,0.65,length(max(abs(p-table)-vec2(0.64,0.4),vec2(0.0))));
 	}
+	light += vec3(1.0,0.64,0.25)*flicker*(hand_light*(1.0-smoothstep(0.1,4.0,length(p-focus.xz)))+table_light*(1.0-smoothstep(0.2,3.8,length(p-table))));
 	tint *= light;
 	if (COLOR.a<0.89) tint = mix(tint,vec3(1.0,0.72,0.33),0.84);
 	ALBEDO = OUTPUT_IS_SRGB ? tint : pow(tint,vec3(2.2));

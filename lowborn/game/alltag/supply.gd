@@ -1,4 +1,4 @@
-extends RefCounted
+extends "res://game/alltag/kassen.gd"
 ## Gekochtes und gebackenes Essen kommt aus dem Warenbuch. Jede Buchung
 ## verändert ein bestimmtes Konto bzw. Los, niemals den gesamten Tagesvorrat.
 const DAY := 1440
@@ -34,6 +34,10 @@ static func _open(d: Dictionary) -> void:
 	e.stock_open = e.stock.duplicate()
 	e.money_open = d.accounts.duplicate()
 	e.money_open.player = d.cash
+	for id: String in d.purses:
+		e.money_open[POCKET+id] = d.purses[id]
+	if e.has("finance"):
+		e.finance.shift.clear()
 	e.changes = {}
 	e.debits = {}
 	e.minutes = {}
@@ -45,13 +49,6 @@ static func _open(d: Dictionary) -> void:
 	e.transport = ""
 	e.diversion = false
 	e.short = false
-
-
-static func _record(e: Dictionary,why: String,source: String,to: String,n: int) -> void:
-	e.order += 1
-	e.log.append([e.order,why,source,to,n])
-	if e.log.size()>40:
-		e.log.pop_front()
 
 
 static func note(e: Dictionary,s: String) -> void:
@@ -69,19 +66,11 @@ static func goods(e: Dictionary,key: String,n: int,why: String) -> bool:
 	return true
 
 
-static func movement(e: Dictionary,source: String,to: String,n: int,why: String) -> void:
-	e.debits[source] = int(e.debits.get(source,0))-n
-	e.debits[to] = int(e.debits.get(to,0))+n
-	_record(e,why,source,to,n)
-
-
-static func pay(d: Dictionary,source: String,to: String,n: int,why: String) -> bool:
-	if n<0 or int(d.accounts[source])<n:
+static func take_loaf(d: Dictionary,why: String) -> bool:
+	var e: Dictionary = d.supply
+	if int(e.stock.old)+int(e.stock.fresh)<=0:
 		return false
-	d.accounts[source] -= n
-	d.accounts[to] += n
-	movement(d.supply,source,to,n,why)
-	return true
+	return goods(e,"old" if int(e.stock.old)>0 else "fresh",-1,why)
 
 
 static func _close(d: Dictionary) -> void:
@@ -99,13 +88,21 @@ static func _close(d: Dictionary) -> void:
 		if count!=0 or int(d.accounts[k])<0:
 			gap[k] = count
 			money += absi(count)+1
+	for id: String in d.purses:
+		var k := POCKET+id
+		var diff_cash := int(d.purses[id])-int(e.money_open.get(k,0))-int(e.debits.get(k,0))
+		if diff_cash!=0 or int(d.purses[id])<0:
+			gap[k] = diff_cash
+			money += absi(diff_cash)+1
 	var player := int(d.cash)-int(e.money_open.player)-int(e.debits.get("player",0))
 	if player!=0:
 		gap.player = player
 		money += absi(player)
 	e.close.append({"day":e.day,"goods":diff,"money":money,"gap":gap,"baked":e.baked,
 		"imported":e.imported,"hours":e.minutes.duplicate(),"sold":e.sold,"table":e.table,
-		"transport":e.transport,"diversion":e.diversion,"reserve":e.stock.bread_reserve})
+		"transport":e.transport,"diversion":e.diversion,"reserve":e.stock.bread_reserve,
+		"freight":d.accounts.freight,"court":d.accounts.court,"relief":e.relief,
+		"debt":e.debts,"exports":e.finance.exports,"support":e.finance.support})
 	if e.close.size()>7:
 		e.close.pop_front()
 	e.day += 1
@@ -251,11 +248,15 @@ static func _bake(d: Dictionary) -> void:
 	if int(s.fresh)<421:
 		e.short = true
 		note(e,"Weniger Brot · %d Reserveportionen"%s.bread_reserve)
-	if pay(d,"kitchen","outside",75,"Bohnen vom Südtor"):
-		goods(e,"beans",300,"Südtor")
+	var sacks := 76 if int(s.beans)<604 else 75
+	if pay(d,"kitchen","outside",sacks,"Bohnen vom Südtor"):
+		goods(e,"beans",4*sacks,"Südtor")
 	if int(labour.get("npc.stadt.040",0))>=120 and pay(d,"kitchen","outside",40,"Fisch B-065"):
 		goods(e,"fish",121,"Fischkai")
-	var pots := mini(300,int(s.beans))
+	elif int(s.fish)<242 and pay(d,"kitchen","outside",51,"Ersatz am Südtor"):
+		goods(e,"fish",121,"Salzfisch vom Südtor")
+		note(e,"16:40 · Fischkai unbesetzt · Salzfisch vom Südtor für 51 K")
+	var pots := mini(300+clampi(5-int(s.soup),0,4),int(s.beans))
 	var fish := mini(121,int(s.fish))
 	goods(e,"beans",-pots,"Suppenhaus")
 	goods(e,"fish",-fish,"Suppenhaus")
@@ -263,9 +264,23 @@ static func _bake(d: Dictionary) -> void:
 	if int(s.court)<5 and int(s.soup)>1 and pay(d,"council","kitchen",3,"Hoflieferung"):
 		goods(e,"soup",-1,"Hoflieferung")
 		goods(e,"court",1,"Hofvorrat")
+		# Ein frischer Küchenbedarf begründet höchstens eine Botengebühr.
+		if int(e.finance.settled)!=int(e.day) and int(d.accounts.court)+int(d.accounts.courier)<60:
+			if pay(d,"council","court",3,"Hofetat · Botengeld für die Küchenlieferung"):
+				e.finance.demand += 1
+				e.finance.settled = e.day
+			else:
+				note(e,"B-184 · Küchenlieferung ohne Botengeld · Ratsetat erschöpft")
 	if int(s.loads)<2 and int(s.beans)>0:
 		goods(e,"beans",-1,"Lastenhof")
 		goods(e,"loads",1,"Lastenhof")
+	# Die quittierte Last verrechnet genau einen der bereits bezahlten
+	# Trägeranteile. Freigabe und Fristablauf erzeugen keine Forderung.
+	if int(e.finance.loads)>int(e.finance.transport) and int(e.baked)>0:
+		if pay(d,"porters","freight",3,"B-002 · quittierte Last aus Trägeranteil"):
+			e.finance.transport += 1
+		else:
+			note(e,"B-005 · Trägeranteil nicht gedeckt")
 
 
 static func _bread(e: Dictionary,n: int) -> int:
@@ -284,9 +299,10 @@ static func distribute(d: Dictionary,baker: String,quantity: int,lots: int) -> i
 	var self_use := mini(2*lots,served)
 	var fund := mini(4*lots,served-self_use)
 	var sales := served-self_use-fund
-	if not pay(d,"households",baker,sales*2,"Brotstand"):
-		if not pay(d,"council",baker,sales*2,"Stiftung · Ratshilfe"):
-			e.debts += sales*2
+	var unpaid := bread_sales(d,baker,sales) if baker=="bakery" else sales
+	if not pay(d,"households",baker,unpaid*2,"Gemeinschaftseinkauf"):
+		if not pay(d,"council",baker,unpaid*2,"Stiftung · Ratshilfe"):
+			e.debts += unpaid*2
 	if not pay(d,"fund",baker,fund,"Ausgabe"):
 		e.debts += fund
 	pay(d,"council","fund",fund,"Stiftungszuschuss")
@@ -300,7 +316,10 @@ static func _feed(d: Dictionary) -> void:
 	var meals := mini(int(e.stock.soup),420)
 	goods(e,"soup",-meals,"Zweite Mahlzeit")
 	goods(e,"meal",meals+served,"Verzehr der Haushalte")
-	pay(d,"households","kitchen",meals,"Zweite Mahlzeit")
+	var open_meals := household_meals(d,meals)
+	if not pay(d,"households","kitchen",open_meals,"Zweite Mahlzeit"):
+		if not pay(d,"council","kitchen",open_meals,"Mahlzeiten auf Ratskosten"):
+			e.debts += open_meals
 	if int(e.stock.bread_reserve)<421:
 		if pay(d,"council","outside",421,"Südtor · Ersatzauftrag"):
 			goods(e,"bread_reserve",421,"Südtor · Ersatzwagen")
@@ -308,6 +327,13 @@ static func _feed(d: Dictionary) -> void:
 	if served+meals<840:
 		_relief(d,840-served-meals)
 		goods(e,"soup",-(840-served-meals),"Notausgabe")
+		goods(e,"meal",840-served-meals,"Verzehr der Nothilfe")
+	# Die zweite Schale ist ab 15 Uhr fällig, der Abendtopf erst um 16:40.
+	# Die Ausgabe kocht den kleinen Restbedarf mit Bohnen vom Vortag.
+	var extra := mini(int(e.stock.beans),maxi(0,2-int(e.stock.soup)))
+	if extra>0:
+		goods(e,"beans",-extra,"Mittagstopf B-002")
+		goods(e,"soup",extra,"Zweite Ausgabe vor dem Abend")
 
 
 static func _relief(d: Dictionary,n: int) -> void:
@@ -331,6 +357,36 @@ static func aid(d: Dictionary) -> String:
 	return "Schale gegessen · die Stiftung zahlt"
 
 
+static func _exports(d: Dictionary) -> void:
+	# Auswärtige Händler kaufen Handwerkslose mit ihren Erlösen aus Einfuhren.
+	# Material, anwesende Gesellen, Werkzeug und Käufergeld begrenzen den Umsatz.
+	var e: Dictionary = d.supply
+	var hands := 0
+	for id: String in e.finance.shift:
+		if id.begins_with("npc.handwerk."):
+			hands += 1
+	if int(e.stock.tool)==0 or hands==0:
+		return
+	var capacity := mini(hands, floori(float(d.accounts.households)/4.0))
+	var orders := mini(capacity,floori(maxi(0,int(d.accounts.outside)-8000)/16.0))
+	if orders<=0:
+		return
+	pay(d,"households","outside",4*orders,"Rohstoff für Handwerkslose")
+	goods(e,"raw",orders,"Rohstoff vom Westtor")
+	goods(e,"raw",-orders,"Handwerksviertel")
+	goods(e,"craft",orders,"Fertige Handwerkslose")
+	goods(e,"craft",-orders,"Ausfuhr am Westtor")
+	pay(d,"outside","households",20*orders,"Abnahme der Handwerkslose")
+	var iron: Dictionary = d.items["iron.01"]
+	if iron.get("pending_wage",false):
+		pay(d,"households","npc.smith.hanno",4,"Tragearbeit für abgenommene Handwerkslose")
+		iron.pending_wage = false
+	var levy := mini(7*orders,maxi(0,3400-int(d.accounts.council)))
+	pay(d,"households","customs",levy,"Ausfuhrzoll bis zur Deckung des Ratsetats")
+	e.finance.tax += levy
+	e.finance.exports += orders
+
+
 static func _industry(d: Dictionary) -> void:
 	var e: Dictionary = d.supply
 	var s: Dictionary = e.stock
@@ -350,6 +406,14 @@ static func _industry(d: Dictionary) -> void:
 		goods(e,"cloth",-1,"B-053 an B-080")
 		goods(e,"scraps",1,"Flickstube")
 		goods(e,"export",1,"Gewand zum Hof")
+	_exports(d)
+	pay(d,"customs","council",int(d.accounts.customs),"Zollabrechnung")
+	if int(d.accounts[IDA])>20:
+		pay(d,IDA,"bakery",int(d.accounts[IDA])-20,"B-050 · Standabrechnung")
+	if int(d.accounts.fund)<850:
+		pay(d,"council","fund",850-int(d.accounts.fund),"Quittierte Schalen")
+	if int(d.accounts.workshop)>500:
+		pay(d,"workshop","households",int(d.accounts.workshop)-500,"Gesellenanteil")
 	if int(s.old)>0:
 		goods(e,"waste",int(s.old),"Verderb")
 		goods(e,"old",-int(s.old),"Verderb")
@@ -377,8 +441,14 @@ static func advance(d: Dictionary,ctx: Dictionary) -> void:
 	if m in [645,660,670,680,710,715,720]:
 		_kitchen(d,ctx,m)
 	match m:
+		540,855: attendance(d,ctx)
 		750: _feed(d)
-		1000: _bake(d)
+		1000:
+			_bake(d)
+			payroll(d,false)
+		1320:
+			payroll(d,true)
+			save_at_home(d,ctx)
 		1439:
 			_industry(d)
 			_close(d)

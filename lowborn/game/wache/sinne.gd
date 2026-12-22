@@ -20,7 +20,16 @@ static func steps(ctx: Dictionary) -> float:
 		noise += 1.5
 	if daily.get("soft",false):
 		noise *= 0.68
-	noise += minf(6,float(daily.get("load",0))*0.32)
+	var carried := float(daily.get("load",0))
+	if ctx.get("lined",false) and carried>0:
+		noise -= 0.18
+	noise += minf(6,carried*(0.26 if ctx.get("strong",false) else 0.32))
+	if carried>=10:
+		noise += 1.0
+	if ctx.get("wet",false):
+		noise += 0.45
+	if ctx.get("steady",false) and ctx.get("quiet",false):
+		noise *= 0.92
 	if daily.get("exhausted",false):
 		noise += 1.3
 	return noise
@@ -223,6 +232,8 @@ static func observe(ctx: Dictionary,posts: Dictionary,state: Dictionary,extra: f
 		var attention := 0.0
 		if seen:
 			var need := (8.0 if dark else 2.5)+distance*0.34
+			if ctx.get("hood",false):
+				need += 1.4
 			attention = 1.0 if distance<=1.35 else minf(1,(tick-first+1)/need)
 			if distance>(4.5 if dark else 12.0):
 				attention = minf(0.75,attention)

@@ -28,6 +28,7 @@ func _initial() -> Dictionary:
 func start(ctx: Dictionary) -> void:
 	data = _initial()
 	Supply.start(data)
+	Supply.enrol(data)
 	# Die erste Ladung vor Spielbeginn berücksichtigen. Keine rückwirkenden
 	# Schlafdefizite, Diebstähle oder Zeugen beim Anlegen eines Spielstandes.
 	var first := int(ctx.get("time",0))
@@ -59,6 +60,18 @@ func _valid(value: Variant,pattern: Variant) -> bool:
 		for key: String in pattern:
 			if not value.has(key) or not _valid(value[key],pattern[key]):
 				return false
+	return true
+
+
+func _replacement(id: String,item: Dictionary,source: Dictionary) -> bool:
+	if not id.begins_with("brooch.") or not id.get_slice(".",1).is_valid_int():
+		return false
+	var serial := int(id.get_slice(".",1))
+	if serial<2 or id!="brooch.%02d"%serial:
+		return false
+	for key: String in ["origin","name","value","weight","group"]:
+		if item[key]!=source[key]:
+			return false
 	return true
 
 
@@ -101,8 +114,9 @@ func restore(raw: Dictionary,ctx: Dictionary) -> bool:
 		var obj: Variant = raw.items[key]
 		if not _valid(obj,_piece("","","",0,0)) or obj.holder.is_empty() or obj.owner.is_empty():
 			return false
-		if not defaults.items.has(key) and not key.begins_with("find.B-"):
-			return false
+		if not defaults.items.has(key) and not key.begins_with("find.B-") and not _extra_item(key,obj):
+			if not _replacement(key,obj,defaults.items["brooch.01"]) or not raw.items.has("brooch.%02d"%(int(key.get_slice(".",1))-1)):
+				return false
 		if int(obj.weight)<0 or int(obj.weight)>LIMIT or int(obj.value)<0:
 			return false
 		if defaults.items.has(key):
@@ -113,14 +127,17 @@ func restore(raw: Dictionary,ctx: Dictionary) -> bool:
 			total += int(obj.weight)
 		if int(obj.reserved)!=0 and (job.get("item","")!=key or job.serial!=obj.reserved):
 			return false
-	if total>LIMIT:
+	if total>_load_limit(raw):
 		return false
 	for state: Variant in raw.doors.values():
 		if not _valid(state,_door_default(false,false)):
 			return false
 		if state.open and (state.locked or state.latched):
 			return false
-	data = raw.duplicate(true)
+	var candidate := raw.duplicate(true)
+	if not Supply.finances_valid(candidate):
+		return false
+	data = candidate
 	if data.jail and not data.job.is_empty():
 		_release()
 	_sync()
@@ -141,6 +158,8 @@ func _jobs(list: Array) -> void:
 		"probe":
 			if int(j.stage)==1:
 				_option(list,"hold","Werkzeug halten","2/3 · 1 Min · hörbar · danach die Kerbe wählen")
+				if int(data.uses)>0:
+					_option(list,"rush","Schnell aufdrücken","1 Min · noch ein Versuch · deutlich lauter")
 			else:
 				_option(list,"align","Kerbe bestätigen","3/3 · 1 Min · öffnet das Schloss, die Tür bleibt zu")
 				_option(list,"adjust","Seitlich nachsetzen","3/3 · geübt" if _trained("lock") else "3/3 · ungeübt · Werkzeug verkantet laut")
@@ -256,8 +275,8 @@ func advance(ctx: Dictionary) -> Dictionary:
 
 
 func summary(_ctx: Dictionary) -> String:
-	return "%d K · Last %d/9 · Hunger %d · Durst %d · Müdigkeit %d"%[
-		data.cash,data.load,data.hunger,data.thirst,data.tired]
+	return "%d K · Last %d/%d · Hunger %d · Durst %d · Müdigkeit %d"%[
+		data.cash,data.load,_load_limit(data),data.hunger,data.thirst,data.tired]
 
 
 func status(ctx: Dictionary) -> Array:
@@ -295,6 +314,19 @@ func status(ctx: Dictionary) -> Array:
 	list.append("Luz · B-002 Suppe | Annet · B-005 Lasten | Tilo · B-054 Gastbett")
 	list.append("Stroh und Wasser B-001 · Brot B-039 · Werkzeug B-078 · Miete B-109")
 	list.append("Brot %d · Vorrat %d · Schalen %d"%[int(s.fresh)+int(s.old),s.bread_reserve,s.soup])
+	match ctx.get("house",""):
+		"B-005","B-064":
+			list.append("%d Lasten · Lastenkasse %d K · Botengeld %d K"%[s.loads,data.accounts.freight,data.accounts.court])
+		"B-050","B-049","B-229","B-066":
+			list.append("Korn %d · Reserve %d · heute %d Brote gebacken"%[s.grain,s.reserve,data.supply.baked])
+		"B-078","B-080":
+			list.append("Werkstatt · Eisen %d · Kohle %d · Werkzeug %d · Tuch %d"%[s.iron,s.coal,s.tool,s.cloth])
+		"B-184","B-185","B-173":
+			list.append("Hofküche · %d Portionen · %s"%[s.court,data.supply.table])
+		"B-002","B-003":
+			list.append("Suppenhaus · %d Bohnen · %d Fisch · %d Schalen"%[s.beans,s.fish,s.soup])
+	if not data.supply.transport.is_empty():
+		list.append(data.supply.transport)
 	if not data.supply.history.is_empty():
 		list.append(data.supply.history[-1])
 	for i in range(data.receipts.size()-1,maxi(-1,data.receipts.size()-4),-1):

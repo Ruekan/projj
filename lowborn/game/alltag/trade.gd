@@ -22,6 +22,37 @@ func _knows(person: String,id: String) -> bool:
 	return int(data.notices.get(person,{}).get(id,2147483647))<=int(data.time)
 
 
+func _demand(person: String,id: String) -> int:
+	var item := _item(id)
+	for other: String in _held(person):
+		if other!=id and _item(other).name==item.name:
+			return -1
+	if int(data.supply.stock.tool)==0 and int(item.value)>=9:
+		return 1
+	return 0
+
+
+func _ordinary(person: String,id: String) -> int:
+	var item := _item(id)
+	if not id.begins_with("find.") or person not in [FENNA,OTTO,MIRA]:
+		return 0
+	if person==OTTO and item.stolen:
+		return 0
+	if person==MIRA and int(item.value)<8:
+		return 0
+	var condition := clampi(int(item.get("condition",100)),0,100)
+	var basis := int(item.value)*condition
+	var percent := 70+10*_demand(person,id)
+	if item.stolen:
+		percent -= 20
+	if person==MIRA:
+		percent += 5
+	if int(data.contacts.get(person,0))>=2:
+		percent += 5
+	var offer := floori(basis*percent/10000.0)
+	return mini(offer,int(data.accounts[person]))
+
+
 func _quote(person: String,id: String) -> int:
 	if person==MIRA and not data.introduced:
 		return 0
@@ -29,9 +60,17 @@ func _quote(person: String,id: String) -> int:
 		return 0
 	if _knows(person,id):
 		return 0
+	if id.begins_with("find."):
+		return _ordinary(person,id)
+	if id.begins_with("brooch.") and id!="brooch.01":
+		if person==FENNA:
+			return mini(4,int(data.accounts[person]))
+		if person==MIRA:
+			return mini(2,int(data.accounts[person]))
+		return 0
 	match person:
 		FENNA:
-			return int(SALES.get(id,2 if id.begins_with("find.") else 0))
+			return int(SALES.get(id,0))
 		MIRA:
 			if id==SEAL:
 				return 12
@@ -51,6 +90,8 @@ func _quote(person: String,id: String) -> int:
 func _offer(person: String,id: String) -> Dictionary:
 	var price := _quote(person,id)
 	var trader: String = BUYERS[person][0]
+	if int(data.accounts[person])==0 and not _knows(person,id):
+		return _deny(trader+" hat kein Bargeld. Die Ware bleibt bei dir.")
 	if price<=0:
 		if _knows(person,id) or (person==OSWIN and id==SEAL):
 			data.contacts[person] = -1
@@ -63,7 +104,13 @@ func _offer(person: String,id: String) -> Dictionary:
 	if int(data.accounts[person])<price:
 		return _deny("%s hat nur %d K · du behältst das Stück"%[trader,data.accounts[person]])
 	_reserve(id,{"type":"sale","trader":person,"price":price})
-	return _result("%s bietet %d K · Übergabe bestätigen?"%[trader,price])
+	var detail := ""
+	if id.begins_with("find."):
+		var item := _item(id)
+		var demand: String = ["gering","mittel","hoch"][_demand(person,id)+1]
+		detail = "Grundwert %d · %d %% · Bedarf %s · %s · Kasse %d K · "%[
+			item.value,item.get("condition",100),demand,"fremd" if item.stolen else "eigen",data.accounts[person]]
+	return _result("%s bietet %d K · "%[trader,price]+detail+"Übergabe bestätigen?")
 
 
 func _sale(ctx: Dictionary) -> Dictionary:
@@ -161,7 +208,12 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 		_option(list,"drink","Wasser trinken","Kostenlos · 1 Min")
 	if _free_food(house) and counter:
 		var reason := "Nächste Schale in %d Min"%(int(data.next_meal)-int(data.time)) if int(data.next_meal)>int(data.time) else ""
-		_option(list,"soup","Schale vom Ausgabetisch nehmen","Stiftung · hier essen · 12 Min",reason)
+		var serving := "Stiftung · hier essen · 12 Min"
+		if _substitute(ctx):
+			serving = "Luz fehlt · Vertretung in B-002 · 18 Min oder B-003"
+		if int(data.supply.stock.soup)==0:
+			serving = "Vorrat leer · Westtor auf Ratsschuld · vor Ort essen"
+		_option(list,"soup","Schale vom Ausgabetisch nehmen",serving,reason)
 	if _bed(ctx):
 		_option(list,"rest","Zwei Stunden ausruhen","Deine Sachen bleiben bei dir",_bed_limit(ctx,120))
 		_option(list,"sleep","Acht Stunden schlafen","Hunger und Durst bleiben bestehen",_bed_limit(ctx,480))
@@ -170,22 +222,26 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 	if house==ROOMS and counter:
 		_option(list,"rent","Stube für sieben Tage · 12 K","Eigenes Fach · Beleg bei Auszug",_check_funds(12))
 		for id: String in _held("claim"):
-			_option(list,"claim/"+id,"Gegen Beleg abholen · "+_item(id).name,"Aus deiner früheren Mietstube",_capacity(id))
+			if _can_store(id):
+				_option(list,"claim/"+id,"Gegen Beleg abholen · "+_item(id).name,"Aus deiner früheren Mietstube",_capacity(id))
 	var stash := _stash(ctx)
 	if not stash.is_empty():
 		for id: String in carrying:
-			if not _item(id).loan and id!="pass.court":
+			if _can_store(id):
 				_option(list,"store/"+id,"Verstecken · "+_item(id).name,"1 Min · Herkunft bleibt erhalten")
 		for id: String in _held(stash):
-			_option(list,"fetch/"+id,"Herausnehmen · "+_item(id).name,"1 Min · %d Last"%_item(id).weight,_capacity(id))
+			if _can_store(id):
+				_option(list,"fetch/"+id,"Herausnehmen · "+_item(id).name,"1 Min · %d Last"%_item(id).weight,_capacity(id))
 	if front and house in ["B-005","B-064"] and _item(CARGO).holder=="B-005" and int(data.workday)!=floori(float(data.time)/DAY):
 		var work_reason := _capacity(CARGO)
 		if exhausted():
 			work_reason = "Erschöpft · erst essen, trinken oder ruhen"
 		elif hour<360 or hour>=960:
 			work_reason = "Aufträge von 6 bis 16 Uhr"
-		elif int(data.accounts.freight)<3 or int(data.supply.stock.loads)<1:
-			work_reason = "Keine bezahlbare Last"
+		elif int(data.accounts.freight)<3:
+			work_reason = "Lastenkasse leer · Abrechnung um 16:40 · Ausgabe B-002"
+		elif int(data.supply.stock.loads)<1:
+			work_reason = "Kein Sack · Lieferung ab 16:40 · Ausgabe B-002"
 		_option(list,"work","Lastenzettel · nach B-002","3 Min · vor 18 Uhr am Eingang abgeben · 3 K · beide Hände voll",work_reason)
 	if _carried(CARGO) and (front or (ctx.room=="b002.stube" and ctx.desk)) and house in ["B-002","B-005","B-064"]:
 		if house=="B-002":
@@ -194,13 +250,16 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			_option(list,"unload","Auftrag zurückgeben","Ohne Lohn · 2 Min")
 	if house=="B-064" and front and hour>=450 and hour<630 and int(data.court_until)<=int(data.time):
 		if int(data.court_day)!=floori(float(data.time)/DAY):
-			_option(list,"courier","Lieferbrief zur Hofküche","Vor 12 Uhr in B-184 abgeben · 3 K · Brief gilt am Hoftor",_check_funds(0) if int(data.accounts.court)>=3 else "Hofkasse leer")
+			var reason := "" if int(data.accounts.court)>=3 else "Botengeld fehlt · Küchenetat ab 16:40 · Lasten in B-005"
+			if int(data.supply.stock.court)==0:
+				reason = "Hofvorrat leer · nächste Lieferung ab 16:40"
+			_option(list,"courier","Lieferbrief zur Hofküche","Vor 12 Uhr in B-184 abgeben · 3 K · Brief gilt am Hoftor",reason)
 	if house=="B-184" and inside and ctx.room=="b184.stube" and _carried("pass.court") and int(data.time)<int(data.court_until):
 		_option(list,"report","Lieferbrief abgeben","3 K · Recht auf Rückweg")
-	if opened and ((house in BAKERIES and counter) or ctx.get("stall",false)) and _item(BREAD).holder in ["stand","eaten"]:
+	if opened and ((house in BAKERIES and counter) or ctx.get("stall",false)):
 		var reason := _check_funds(2)
 		if int(data.supply.stock.fresh)+int(data.supply.stock.old)==0:
-			reason = "Stand leer · nächste Lieferung abwarten"
+			reason = "Stand leer · Lieferung ab 16:40 · Suppe in B-002"
 		elif reason.is_empty():
 			reason = _capacity(BREAD)
 		_option(list,"bread","Brot kaufen · 2 K","Eine Portion · 1 Last · danach mit Leertaste essen",reason)
@@ -232,7 +291,7 @@ func _shop_actions(ctx: Dictionary,list: Array) -> void:
 			continue
 		for id: String in carrying:
 			var obj := _item(id)
-			if not obj.loan and obj.group.is_empty() and id not in [BREAD,SOLES,KIT,"pass.court"]:
+			if not id.begins_with("extra.") and not obj.loan and obj.group.is_empty() and id not in [BREAD,SOLES,KIT,"pass.court"]:
 				_option(list,"offer/"+person+"/"+id,"%s · %s anbieten"%[BUYERS[person][0],obj.name],
 					"1/2 · Erst Preis erfragen · auffällige Ware kann gemeldet werden")
 		if person==FENNA and int(data.contacts.get(FENNA,0))>=2 and not data.introduced:
@@ -248,6 +307,13 @@ func _purchase(id: String,account: String,amount: int) -> Dictionary:
 	_charge(account,amount,obj.name,id)
 	var next := " · Leertaste zum Essen" if id==BREAD else ""
 	return _result("%s · −%d K"%[obj.name,amount]+next,1)
+
+
+func _substitute(ctx: Dictionary) -> bool:
+	if ctx.house!="B-002":
+		return false
+	var city: Variant = ctx.get("life")
+	return ctx.get("away",{}).has(LUZ) or (city!=null and city.residents.has(LUZ) and not _has_shift(ctx,LUZ,"B-002"))
 
 
 func _trade(action: String,ctx: Dictionary) -> Dictionary:
@@ -266,7 +332,7 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 			data.next_meal = int(data.time)+480
 			data.hunger = maxi(0,int(data.hunger)-70)
 			data.thirst = maxi(0,int(data.thirst)-35)
-			return _result(aid,12)
+			return _result("Vertretung für Luz · "+aid,18) if _substitute(ctx) else _result(aid,12)
 		"sleep","rest":
 			var duration := 480 if action=="sleep" else 120
 			data.sleep_until = int(data.time)+duration
@@ -299,6 +365,7 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 			_item(CARGO).loan = false
 			_goods("soup",1,"Lieferplatz B-002")
 			_charge("wages",-3,"Lastenzettel · B-002",CARGO)
+			data.supply.finance.loads += 1
 			return _result("Last abgelegt · 3 K aus dem Lohnbeutel",5)
 		"courier":
 			_move("pass.court","player")
@@ -309,11 +376,13 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 		"report":
 			_move("pass.court","B-064")
 			_charge("courier",-3,"Hofküche")
+			data.supply.finance.letters += 1
 			data.court_until = 0
 			return _result("Küche quittiert · 3 K · über den Lieferweg zurück",3)
 		"bread":
-			_goods("old" if int(data.supply.stock.old)>0 else "fresh",-1,"Standverkauf")
-			return _purchase(BREAD,IDA,2)
+			if not Supply.take_loaf(data,"Standverkauf"):
+				return _deny("Stand leer · Suppe in B-002")
+			return _purchase(_loaf_id(),IDA,2)
 		"shoes":
 			data.wearing = true
 			return _purchase(SOLES,"tailor",6)
@@ -343,6 +412,7 @@ func _trade(action: String,ctx: Dictionary) -> Dictionary:
 			_move(IRON,"anvil" if action=="forge" else "B-078")
 			if action=="forge":
 				_item(IRON).delivered = data.time
+				_item(IRON).pending_wage = true
 				_charge(HANNO,-4,"Amboss",IRON)
 				return _result("Barren am Amboss · +4 K",1)
 			_receipt("Rückgabe",0,IRON)
@@ -367,6 +437,32 @@ func _cancel_work() -> void:
 	_goods("loads",1,"Last zurück")
 
 
+func _replace_brooch(ctx: Dictionary) -> void:
+	var original := _item("brooch.01")
+	var latest := int(original.taken)
+	var serial := 1
+	for key: String in data.items:
+		if not key.begins_with("brooch."):
+			continue
+		var jewel := _item(key)
+		if jewel.holder==original.origin or int(jewel.taken)<0:
+			return
+		latest = maxi(latest,int(jewel.taken))
+		serial = maxi(serial,int(key.get_slice(".",1)))
+	if latest+DAY>int(data.time) or ctx.get("away",{}).has(OSWIN):
+		return
+	var e: Dictionary = data.supply
+	if not e.finance.shift.has(OSWIN) or int(e.stock.tool)<1 or int(e.stock.worn)<1:
+		return
+	if not Supply._wallet(data,original.owner,"workshop",-3,"Ersatzbrosche bei Oswin"):
+		return
+	var id := "brooch.%02d"%(serial+1)
+	Supply.goods(e,"worn",-1,"Oswin · Altmetall für "+id)
+	Supply.pay(data,"workshop","staff",2,"Oswin · Arbeitslohn "+id)
+	data.items[id] = _piece("Brosche",original.owner,original.origin,original.weight,original.value)
+	Supply.note(e,"B-108 · Oswin liefert eine Ersatzbrosche")
+
+
 func _trade_clock(ctx: Dictionary) -> void:
 	var now := int(data.time)
 	var bar := _item(IRON)
@@ -385,6 +481,9 @@ func _trade_clock(ctx: Dictionary) -> void:
 		Supply.pay(data,"courier","court",int(data.accounts.courier),"Lohn freigegeben")
 	if now%DAY==360:
 		_collect()
+	# Bevor Elin das übrige Schichtgeld zu Hause hinterlegt.
+	if now%DAY==1050 and _item("brooch.01").holder!="B-108":
+		_replace_brooch(ctx)
 
 
 func _goods(key: String,amount: int,reason: String) -> void:

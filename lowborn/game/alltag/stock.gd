@@ -32,6 +32,63 @@ const Supply := preload("res://game/alltag/supply.gd")
 var data: Dictionary
 
 
+const EXTRAS := {
+	"extra.coat":["Geflickter Rock",0,1,"Brust"], "extra.shoes":["Alte Schuhe",0,1,"Füße"],
+	"extra.trousers":["Leinenhose",0,1,"Beine"], "extra.belt":["Ledergürtel",0,2,"Gürtel"],
+	"extra.hood":["Wollgugel",1,5,"Kopf"], "extra.pack":["Lederranzen",1,9,"Rücken"],
+	"extra.lamp":["Öllaterne",2,4,"Linke Hand"], "extra.fuel":["Lampenöl",1,2,""],
+	"extra.leather":["Lederrest",1,2,""], "extra.thread":["Nähgarn",0,1,""],
+	"extra.cloak":["Wollmantel",2,7,"Überwurf"], "extra.bottle":["Tonflasche",1,2,""],
+	"extra.cap":["Leinenkappe",0,2,"Kopf"], "extra.smock":["Sauberer Kittel",0,6,"Brust"]
+}
+const SLOTS := {SOLES:"Füße",KIT:"Rechte Hand",SEAL:"Schmuck",RING:"Schmuck",
+	IRON:"Beide Hände",CARGO:"Beide Hände",PACK:"Gürtel","key.shop":"Gürtel","key.court":"Gürtel","key.cellar":"Gürtel"}
+
+
+func _loaf_id() -> String:
+	for key: String in data.items:
+		if (key==BREAD or key.begins_with("extra.bread.")) and _item(key).holder in ["stand","eaten"]:
+			return key
+	var id := "extra.bread.%d"%data.items.size()
+	data.items[id] = _piece("Brot",IDA,"stand",1,2)
+	return id
+
+
+func _extra_item(id: String,item: Dictionary) -> bool:
+	if id.begins_with("extra.bread."):
+		return id.trim_prefix("extra.bread.").is_valid_int() and item.name=="Brot" and item.weight==1 and item.value==2 and item.origin=="stand"
+	if not EXTRAS.has(id):
+		return false
+	var template: Array = EXTRAS[id]
+	return item.name==template[0] and item.weight==template[1] and item.value==template[2] and item.origin in ["player","shop"]
+
+
+func _load_limit(state: Dictionary) -> int:
+	if not state.get("rpg",{}) is Dictionary or not state.get("rpg",{}).get("gear",{}) is Dictionary:
+		return 0
+	var worn: Dictionary = state.get("rpg",{}).get("gear",{})
+	if worn.get("Rücken")!="extra.pack" or state.items.get("extra.pack",{}).get("holder")!="player":
+		return LIMIT
+	return 13
+
+
+func _can_store(id: String) -> bool:
+	if _item(id).loan or id in ["pass.court",CARGO]:
+		return false
+	if id=="extra.pack" and weight()-1>LIMIT:
+		return false
+	return id!="extra.lamp" or not data.get("rpg",{}).get("lit",false)
+
+
+func _slot(id: String) -> String:
+	return EXTRAS[id][3] if EXTRAS.has(id) else SLOTS.get(id,"")
+
+
+func equipped(slot: String) -> String:
+	var id: String = data.get("rpg",{}).get("gear",{}).get(slot,"")
+	return id if _carried(id) else ""
+
+
 func _piece(title: String,owner: String,holder: String,mass: int,value: int,group := "") -> Dictionary:
 	return {"name":title,"owner":owner,"holder":holder,"origin":holder,"weight":mass,
 		"value":value,"group":group,"stolen":false,"loan":false,"taken":-1,"reserved":0}
@@ -84,11 +141,11 @@ func weight() -> int:
 
 
 func _hands() -> bool:
-	return not _carried(IRON) and not _carried(CARGO)
+	return not _carried(IRON) and not _carried(CARGO) and not (equipped("Linke Hand") and equipped("Rechte Hand"))
 
 
 func soft() -> bool:
-	return _carried(SOLES) and bool(data.wearing)
+	return _carried(SOLES) and bool(data.wearing) and int(_item(SOLES).get("condition",100))>0
 
 
 func exhausted() -> bool:
@@ -121,8 +178,12 @@ func _crime(kind: String,id: String,owner: String,noise: int,value := 0) -> Dict
 
 
 func _capacity(id: String) -> String:
-	if weight()+int(_item(id).weight)>LIMIT:
+	if weight()+int(_item(id).weight)>LIMIT and _item("extra.pack").get("condition",100)==0:
+		return "Ranzen verschlissen · Lederrest oder Schneider nötig"
+	if weight()+int(_item(id).weight)>_load_limit(data):
 		return "Zu schwer · lege erst etwas ab"
+	if id in [IRON,CARGO] and (equipped("Linke Hand") or equipped("Rechte Hand")):
+		return "Beide Hände nötig · erst Ausrüstung verstauen"
 	if not _hands():
 		return "Beide Hände voll · erst Last ablegen"
 	return ""
@@ -130,6 +191,15 @@ func _capacity(id: String) -> String:
 
 func _move(id: String,to: String) -> void:
 	var obj := _item(id)
+	if to!="player" and data.has("rpg"):
+		var gear: Dictionary = data.rpg.gear
+		for slot: String in gear.keys():
+			if gear[slot]==id:
+				gear.erase(slot)
+		if id=="extra.lamp":
+			data.rpg.lit = false
+		if id==SOLES:
+			data.wearing = false
 	obj.holder = to
 	obj.reserved = 0
 

@@ -23,6 +23,8 @@ var coats := {}
 var boots := {}
 var sleeves := {}
 var pattern: Actor
+var spread_work := false
+var waiting: Array[Outfit] = []
 
 
 func _cut(person: Life.Book.Person,rng: RandomNumberGenerator) -> Outfit:
@@ -117,7 +119,10 @@ func prepare(owner: Node,sim: Life) -> void:
 		while used.has(str(o.look.parts)) and id not in Life.Book.FIRST:
 			o = _cut(sim.book.people[id],rng)
 		used[str(o.look.parts)] = true
-		_sew(o)
+		if spread_work:
+			waiting.append(o)
+		else:
+			_sew(o)
 		outfits[id] = o
 
 
@@ -150,6 +155,8 @@ func fit(actor: Actor,id: String) -> void:
 	if not actor.rig:
 		_rig(actor,pattern)
 	var o := outfits[id]
+	if not o.head:
+		_sew(o)
 	actor.appearance.parts.assign(o.look.parts)
 	actor.rig.scale = o.scale
 	actor.clock = o.rhythm

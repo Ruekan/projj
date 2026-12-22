@@ -1,6 +1,6 @@
 # LOWBORN · Vom freien Stadtleben zum fertigen Diebes-RPG
 
-**Entwurf ab P39 · Stand 22.12.2026 · Nur Konzept.** Die letzte spielbare Grundlage ist [P38](P24-P38.md) mit den Bedienhilfen aus `45f22d7`. Alle Arbeitsschritte auf dieser Seite sind offen. Aus dem Plan folgt keine Erlaubnis zur Umsetzung, zur Grafikserie oder zur Veröffentlichung.
+**Umsetzungsauftrag bis P50c.** Die Arbeitsfolge ab P39.0 ist als Gesamtpaket freigegeben. [P38](P24-P38.md) mit den Bedienhilfen aus `45f22d7` ist der Vergleich. Tatsächlicher Stand und offene Nachweise stehen im [Prüfbericht](P39-P50.md) und in [STATE](STATE.md). Die folgenden Zeilen beschreiben das Soll. P50d ist die persönliche Spielprobe. Weitere Grafikserien, Änderungen nach P50c und Veröffentlichung bleiben eigene Entscheidungen.
 
 **Woran ich 1.0 erkenne.** Ich gehe mit leerer Tasche aus dem Haus. Eine Woche später kenne ich die Menschen am Kai, besitze Werkzeug und weiß, wann Lenz sein Lager kontrolliert. Ich kann die Gelegenheit nutzen, verraten oder verstreichen lassen. Nach einem Fehler ist mein Geld vielleicht weg, doch ich behalte mein Wissen, meine Übung und einzelne Freunde. Auch im zweiten Monat finde ich noch einen eigenen Grund, morgen wiederzukommen.
 
@@ -23,9 +23,9 @@
 
 [Spielregeln und Beispiele](RPG-Spiel.md) · [Prüfplan und Arbeitsübergabe](RPG-Pruefung.md) · [K04-Nachweise](K04-Roadmap.md) · [Aktueller Stand](STATE.md)
 
-### Wie der Auftrag später selbstständig läuft
+### Wie der Auftrag selbstständig läuft
 
-- **Eine spätere Gesamtfreigabe kann den gesamten Weg bis zum Testkandidaten umfassen.** Dann arbeitet der Hauptagent die Zeilen von oben nach unten ab. Jeder Auftrag baut auf dem Ergebnis seines Vorgängers auf. Die letzte Spalte nennt die Gegenprobe und die nötigen Belege. Ein Abschnitt endet mit Korrektur, Wiederholung, Dokumentation und gesichertem Stand. Keine routinemäßige Rückfrage zwischen Zeilen, Vierteln oder Meilensteinen.
+- **Die Gesamtfreigabe reicht bis zum Testkandidaten P50c.** Der Hauptagent die Zeilen von oben nach unten ab. Jeder Auftrag baut auf dem Ergebnis seines Vorgängers auf. Die letzte Spalte nennt die Gegenprobe und die nötigen Belege. Ein Abschnitt endet mit Korrektur, Wiederholung, Dokumentation und gesichertem Stand. Keine routinemäßige Rückfrage zwischen Zeilen, Vierteln oder Meilensteinen.
 - **Der einzige geplante persönliche Termin liegt nach P50c.** Die früheren persönlichen Proben von Grafik, P37, P38 und M40 werden im Abschlussangebot einzeln nachvollziehbar. Der Agent prüft inzwischen selbst mit produktiven Regeln, echten Eingaben, Bildern und Gegenläufen. Er bescheinigt niemandem ein Spielerlebnis. Der Nutzer bekommt eine startfähige Fassung und darf unvoreingenommen spielen.
 - **Eigene Entscheidungen.** Innerhalb der späteren Freigabe darf der Agent Anordnung, Texte, Zahlen, Reihenfolge innerhalb einer Zeile, lokale Werkzeuge und technische Aufteilung bestimmen. Bei mehreren guten Lösungen zählt zuerst ein verständlicher Unterschied im Spiel, dann die kleinere Änderung am bestehenden System. Die Beispiele im [Spielentwurf](RPG-Spiel.md) sind die Voreinstellungen. Jede Abweichung erhält einen Grund und einen Gegenversuch.
 - **Grenzen.** Vorhandene Originale, Katalog und erlaubte Varianten zuerst nutzen. Später ausdrücklich mitbeauftragte Grafiklose können im vereinbarten Rahmen mitlaufen. Ohne passende Freigabe vorhandene Teile einsetzen und konkrete Lücken gebündelt benennen. Neue Grafikserien, Kosten, externe Testeinladungen, Sicherheitsänderungen und Veröffentlichung erfordern eigene Zustimmung. Keine Veränderung persönlicher Spielstände. Bei einem echten Hindernis unabhängige Aufgaben weiterführen und alle verbleibenden Entscheidungen gesammelt vorlegen. Ein kritischer Fehler bleibt offen, bis der ursprüngliche Fall bestanden ist.

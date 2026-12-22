@@ -7,9 +7,9 @@ from validate import ROOT, isolated
 from p20_measure import prepare, execute, write
 
 
-def warm(binary, output, env):
+def warm(binary, output, env, *, rpg=False):
     folder = output/"warm"
-    row = execute(binary,folder,env,0,True,False)
+    row = execute(binary,folder,env,0,True,False,rpg=rpg)
     raw = json.loads((folder/"run.json").read_text("utf8"))
     samples = json.loads((folder/"memory.json").read_text("utf8"))
     visits = raw["returns"]

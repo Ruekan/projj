@@ -12,12 +12,14 @@ from p20_measure import SHA, TEMPLATE, ROOT, execute, isolated, run_game, stats,
 OUT = ROOT / "local-backup/qa/p23"
 
 
-def export(exe, game, env, measure=True, *, free=False):
+def export(exe, game, env, measure=True, *, free=False, rpg=False):
     with TEMPLATE.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
             raise RuntimeError("Exportvorlage passt nicht zur geprüften Version")
     name = "Aschenfurt" if free else "Stadtleben"
-    scene = "frei" if free else "stadtleben"
+    if rpg and (measure or not free):
+        raise ValueError("Das RPG muss ohne Messzugänge als freies Spiel starten")
+    scene = "abend" if rpg else ("frei" if free else "stadtleben")
     binary = game.parent / (name + ".exe")
     with zipfile.ZipFile(TEMPLATE) as z:
         binary.write_bytes(z.read("templates/windows_release_x86_64.exe"))
@@ -32,7 +34,6 @@ def export(exe, game, env, measure=True, *, free=False):
         if free:
             script = "frei_last"
             shutil.copyfile(ROOT/"tools/frei_last.gd",game/"frei_last.gd")
-        config = config.replace("[autoload]", f'[autoload]\nMessung="*res://{script}.gd"')
     cfg.write_text(config, "utf8")
     (game/"export_presets.cfg").write_text('''[preset.0]
 name="P23"
@@ -51,6 +52,16 @@ binary_format/architecture="x86_64"
 ''', "utf8")
     head = [exe, "--headless", "--path", game]
     run_game([*head, "--import"], game, env)
+    if free:
+        log = run_game([exe, "--path", game, "--position", "-32000,-32000", "--audio-driver", "Dummy",
+                        "--script", ROOT / "tools/rpg_kulisse.gd", "--", "--exportkopie"], game, env)
+        if "Stadtbild geprüft" not in log or not (game / "stadtbild.res").is_file():
+            raise RuntimeError(log[-660:])
+        print(log.splitlines()[-1], flush=True)
+    if measure:
+        # Der Straßenexport ist noch keine Messfahrt und hat eigene Argumente.
+        config = config.replace("[autoload]", f'[autoload]\nMessung="*res://{script}.gd"')
+        cfg.write_text(config, "utf8")
     run_game([*head, "--export-pack", "P23", binary.with_suffix(".pck")], game, env)
     return binary
 

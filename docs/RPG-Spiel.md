@@ -1,6 +1,6 @@
 # LOWBORN · Spielentwurf für 1.0
 
-[Roadmap](RPG-Roadmap.md) · [Prüfplan](RPG-Pruefung.md) · [Heutige Fassung](P24-P38.md)
+[Roadmap](RPG-Roadmap.md) · [Prüfplan](RPG-Pruefung.md) · [Ausgangsfassung](P24-P38.md) · [Prüfstand](P39-P50.md)
 
 **Konzept.** Die folgenden Situationen und Werte beschreiben die gewünschte Fassung. Der anklickbare Inventarentwurf aus dem Gespräch ist eine Anschauung. Für die spätere Arbeit genügt diese Beschreibung. Die Regeln gelten im gemeinsamen freien Spiel. Die alten Proben bleiben Vergleichsmaterial.
 

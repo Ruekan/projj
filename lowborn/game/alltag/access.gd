@@ -171,7 +171,7 @@ func _door_action(action: String,ctx: Dictionary) -> Dictionary:
 		"probe":
 			_reserve("",{"type":"probe","door":ctx.door,"stage":1,"owner":owner,"room":ctx.room})
 			data.uses -= 1
-			r.msg = "Abgetastet · jetzt halten oder abbrechen"
+			r.msg = "Abgetastet · langsam halten, laut aufdrücken oder abbrechen"
 			r.crime = _crime("attempt","",owner,4)
 		_:
 			var id := action.get_slice("/",1)
@@ -218,20 +218,22 @@ func pocket_reason(ctx: Dictionary,id: String) -> String:
 		return "Zu aufgebracht · Abstand halten und warten"
 	if not _hands():
 		return "Beide Hände voll · erst Last ablegen"
-	if int(data.purses.get(id,2))<=0 and _held(id).is_empty():
+	if int(data.purses.get(id,0))<=0 and _held(id).is_empty():
 		return "Tasche leer"
 	return ""
 
 
 func _grip_alert() -> int:
-	return 15 if _trained("pocket") else 30
+	var base := 15 if _trained("pocket") else 30
+	var stitched: bool = data.get("rpg",{}).get("pocket",false) and equipped("Brust")=="extra.coat"
+	return base-5 if stitched else base
 
 
 func _pocket_actions(ctx: Dictionary,list: Array) -> void:
 	var target := _pocket(ctx)
 	if target.is_empty():
 		return
-	var cash := int(data.purses.get(target,2))
+	var cash := int(data.purses.get(target,0))
 	var reason := pocket_reason(ctx,target)
 	var hint := "1/2 · Unerlaubter Griff · 1 Min · Unruhe %d/100 (+%d)"%[_alert(target),_grip_alert()]
 	if cash>0:
@@ -257,7 +259,8 @@ func _search_actions(ctx: Dictionary,list: Array) -> void:
 		if obj.origin!=ctx.house or id in [CARGO,"pass.court"] or id.begins_with("find."):
 			continue
 		fixed = true
-		if obj.holder!=ctx.house or (LOCATIONS.has(id) and not ctx.room in LOCATIONS[id]):
+		var location := "brooch.01" if id.begins_with("brooch.") else id
+		if obj.holder!=ctx.house or (LOCATIONS.has(location) and not ctx.room in LOCATIONS[location]):
 			continue
 		count += 1
 		_option(list,"search/"+id,"Fach durchsuchen · "+obj.name,"1/2 · Unerlaubt · 1 Min suchen, 1 Min einstecken · %d Last"%obj.weight,_capacity(id))
@@ -331,7 +334,7 @@ func _job_error(ctx: Dictionary) -> String:
 	elif not ctx.desk:
 		return "Fach außer Reichweite"
 	if j.item=="cash":
-		if int(data.purses.get(j.target,2))<=0 or int(data.accounts.households)<2:
+		if int(data.purses.get(j.target,0))<=0:
 			return "Leerer Beutel"
 		return ""
 	var item := _item(j.item)
@@ -350,9 +353,17 @@ func _finish(action: String,ctx: Dictionary) -> Dictionary:
 	if job.type=="sale":
 		return _sale(ctx)
 	if job.type=="probe":
+		if action=="rush" and int(job.stage)==1 and int(data.uses)>0:
+			data.uses -= 1
+			var speed := _result("Schloss aufgedrückt · Tür noch zu",1)
+			speed.crime = _crime("attempt","",job.owner,7 if _trained("lock") else 11)
+			_change(door_state(ctx),"player",false,false,false)
+			_skill("lock",ctx.door)
+			_release()
+			return speed
 		var right := action=="align" or (_trained("lock") and action=="adjust")
 		var r := _result("Gehalten · Kerbe bestätigen",1)
-		r.crime = _crime("attempt","",job.owner,4)
+		r.crime = _crime("attempt","",job.owner,2 if action=="align" else 4)
 		if action=="hold":
 			job.stage = 2
 			job.since = data.time
@@ -376,9 +387,11 @@ func _finish(action: String,ctx: Dictionary) -> Dictionary:
 	var owner := who
 	var noise := 2 if pocket else (3 if _trained("search") else 4)
 	if id=="cash":
-		data.purses[who] = 0
-		data.loot[who] = int(data.loot.get(who,0))+2
-		_charge("households",-2,"Fremde Kupfer",who)
+		value = Supply.take_purse(data,who)
+		if value<=0:
+			return _stop("Der Beutel ist leer.")
+		title = "%d K"%value
+		_receipt("Fremde Kupfer",value,who)
 	else:
 		var obj := _item(id)
 		owner = obj.owner

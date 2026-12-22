@@ -54,14 +54,35 @@ class Detail extends Footwork:
 
 
 func prepare(sim: Life) -> void:
+	# Die persönlichen Schnitte stehen sofort fest. Sichtbare Personen haben
+	# immer Vorrang vor den Figuren der anderen sieben Viertel.
+	wardrobe.spread_work = true
 	super.prepare(sim)
-	# Die Gelenke der Nahgruppe vor dem ersten Sichtwechsel anlegen.
-	for i in range(VISIBLE):
-		var actor := Actor.new()
-		actor.visible = false
-		add_child(actor)
-		wardrobe.fit(actor,Life.LENZ)
-		pool.append(actor)
+	for i in range(8):
+		_reserve()
+	set_process(true)
+
+
+func _reserve() -> void:
+	var actor := Actor.new()
+	actor.visible = false
+	add_child(actor)
+	wardrobe.fit(actor,Life.LENZ)
+	pool.append(actor)
+
+
+func _process(_delta: float) -> void:
+	var until := Time.get_ticks_usec()+1900
+	while Time.get_ticks_usec()<until:
+		if pool.size()+on_stage.size()<VISIBLE:
+			_reserve()
+		elif not wardrobe.waiting.is_empty():
+			var next: Wardrobe.Outfit = wardrobe.waiting.pop_back()
+			if not next.head:
+				wardrobe._sew(next)
+		else:
+			set_process(false)
+			break
 
 
 func _init() -> void:

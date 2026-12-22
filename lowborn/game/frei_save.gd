@@ -1,7 +1,8 @@
 extends "res://game/life_save.gd"
 ## Erst eine vollständig geprüfte Generation übernimmt die laufende Partie.
 const Game := preload("res://game/freies_leben.gd")
-const EDITION := "aschenfurt.frei.1"
+const LEGACY := "aschenfurt.frei.1"
+const EDITION := "aschenfurt.frei.2"
 var active: Game
 var candidates: Dictionary = {}
 var validated: Dictionary[String,int] = {}
@@ -20,7 +21,7 @@ func _state(w: Walk,turn: int,zoom: float) -> Dictionary:
 
 
 func _compatible(row: Dictionary,w: Walk) -> bool:
-	return super._compatible(row,w) and row.get("edition")==EDITION
+	return super._compatible(row,w) and row.get("edition") in [EDITION,LEGACY]
 
 
 func read(w: Walk) -> Result:
@@ -60,6 +61,8 @@ func _read(path: String,w: Walk) -> Result:
 func _decode(row: Dictionary,w: Walk) -> Result:
 	var result := super._decode(row,w)
 	if not result or not row.get("play") is Dictionary:
+		return null
+	if row.edition==EDITION and (not row.play.get("daily") is Dictionary or not row.play.daily.has("rpg")):
 		return null
 	var game := Game.new(result.simulation as Life)
 	if not game.restore(row.play):

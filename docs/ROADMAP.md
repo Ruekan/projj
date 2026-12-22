@@ -1,6 +1,6 @@
 # Reihenfolge und Abnahme
 
-**Jetzt spielbar** ist [P38 mit den nachgebesserten Spielhilfen](P24-P38.md). **Ab P39 gilt der [Konzeptentwurf für das vollständige Diebes-RPG](RPG-Roadmap.md)**. Die Umsetzung ist offen. Der einzige geplante persönliche Spieltest liegt nach dem fertigen Windows-Kandidaten in P50c.
+[P38 mit den nachgebesserten Spielhilfen](P24-P38.md) bleibt die Vergleichsfassung. **Der [RPG-Ausbau von P39.0 bis P50c](RPG-Roadmap.md) ist als Gesamtpaket freigegeben.** Der einzige geplante persönliche Spieltest liegt nach dem fertigen Windows-Kandidaten in P50c.
 
 [Spielregeln](RPG-Spiel.md) · [Prüfplan](RPG-Pruefung.md) · [Abnahmekarte](RPG-Spieltest.md) · [Arbeitsstand](STATE.md)
 
@@ -53,4 +53,4 @@ Die [K04-Matrix](K04-Roadmap.md) hält die früheren Paketpflichten, T01–T16, 
 | [P50a–c](RPG-Roadmap.md#p50) | Vollständigen Kandidaten eigenständig prüfen, nacharbeiten und lokal startbereit übergeben. |
 | P50d–e | Persönliches freies Spiel, Rückmeldung und gegebenenfalls Korrekturen. Nur die ausdrücklich angenommene Version wird lokal 1.0. |
 
-Bei einer späteren Gesamtfreigabe bis P50c kann der Hauptagent den freigegebenen Umfang ohne regelmäßige Teilabnahmen abarbeiten. Die Umsetzung ab P39 und eine etwaige Veröffentlichung bleiben eigene Entscheidungen.
+Die technische Prüfung erfolgt eigenständig. Der Stand in STATE dokumentiert fehlende Nachweise und die tatsächliche Übergabefähigkeit. Eine Veröffentlichung ist separat zu entscheiden.

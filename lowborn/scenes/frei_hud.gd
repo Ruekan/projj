@@ -4,6 +4,50 @@ const RED := Color("ff947d")
 const PAGE := 8
 const LINES := 15
 const SITES := ["B-001","B-002","B-003","B-005","B-006","B-017","B-019","B-039","B-051","B-054","B-064","B-078","B-109","B-138","B-158","B-161","B-173","B-184"]
+const FILTER := ["Alle","Versorgung","Arbeit","Kontakte","Hof und Rat"]
+const GROUP := [SITES,["B-001","B-002","B-003","B-039","B-054","B-109"],["B-005","B-006","B-039","B-051","B-064","B-078"],["B-017","B-019","B-051","B-054","B-138"],["B-158","B-161","B-173","B-184"]]
+var category := 0
+const QUICK_KEYS := [KEY_SPACE,KEY_TAB,KEY_I,KEY_M,KEY_H,KEY_P,KEY_O,KEY_ESCAPE]
+const QUICK_LABELS := ["Handeln","Ziel","Tasche","Karte","Hilfe","Sichern","Laden","Pause"]
+var shortcuts: Dictionary = {}
+var quick := false
+
+
+func quick_key(at: Vector2) -> Key:
+	if not quick or menu or show_plan or help or not visible:
+		return KEY_NONE
+	for i in QUICK_KEYS.size():
+		if Rect2(31+i*116,615,114,34).has_point(at):
+			return QUICK_KEYS[i]
+	return KEY_NONE
+
+
+func _quick() -> void:
+	for i in QUICK_KEYS.size():
+		var key: int = shortcuts.get(QUICK_KEYS[i],QUICK_KEYS[i])
+		var letter: String = {KEY_ESCAPE:"Esc",KEY_TAB:"Tab"}.get(key,OS.get_keycode_string(key))
+		if key==KEY_SPACE:
+			letter = "Leert."
+		var x := 31+i*116
+		draw_rect(Rect2(x,618,112,29),Color("332e33"))
+		_line(letter+"  "+("Abbruch" if i==7 and pending else QUICK_LABELS[i]),x+6,638,101,GOLD,14)
+
+var map_cursor := -1
+
+
+func map_key(k: Key) -> void:
+	if k in [KEY_LEFT,KEY_RIGHT,KEY_TAB] or (k>=KEY_1 and k<=KEY_5):
+		category = k-KEY_1 if k>=KEY_1 and k<=KEY_5 else posmod(category+(1 if k!=KEY_LEFT else -1),GROUP.size())
+		map_cursor = -1
+		hovered = ""
+	elif k in [KEY_UP,KEY_DOWN]:
+		map_cursor = posmod(map_cursor+(1 if k==KEY_DOWN else -1),GROUP[category].size())
+		hovered = GROUP[category][map_cursor]
+	elif k==KEY_ENTER and hovered:
+		pin = "" if pin==hovered else hovered
+	queue_redraw()
+
+
 const SERVICES := {
 	"B-001":"Zu Hause   ·   Kostenlos trinken, auf dem Schlafboden schlafen und Sachen verstecken",
 	"B-002":"Kostenlose Suppe und Wasser   ·   Last am Eingang vor 18 Uhr abgeben",
@@ -60,7 +104,7 @@ const GUIDE := [
 		["2   Einstecken oder abbrechen","F steckt die Beute ein. Esc bricht ab. Die Unruhe bleibt.","Bei 100 endet der Versuch. Warte, bis die Person ruhiger ist."]],
 	["Türen und Fächer",
 		["Durchgang prüfen","E nutzt einen freien Durchgang. Die Leertaste zeigt Alternativen.","Ein offenes Schloss gibt dir noch kein Recht, hineinzugehen."],
-		["Schloss und Riegel","Nutze den passenden Schlüssel oder Werkzeug aus B-078.","Abtasten kostet einen Versuch. Halten, dann Kerbe wählen.","Ein Innenriegel bleibt. Prüfe dunkle Fenster vor dem Klettern."],
+		["Schloss und Riegel","Nutze den passenden Schlüssel oder Werkzeug aus B-078.","Langsam halten oder laut für zwei Versuche öffnen.","Ein Innenriegel bleibt. Prüfe dunkle Fenster vor dem Klettern."],
 		["Fach durchsuchen","Tritt ans Möbel und drücke die Leertaste. Wähle ein Stück.","F nimmt es, Esc lässt es liegen. Auch die Suche ist hörbar."]],
 	["Arbeit und Lohn",
 		["Lastenhof B-005 oder Landesteg B-064","6–16 Uhr draußen am Zettel die Leertaste drücken. Vor 18 Uhr","am Eingang von B-002 abgeben. Lohn 3 K. Rückgabe ohne Lohn."],
@@ -79,13 +123,13 @@ const GUIDE := [
 		["Schritte und Deckung","„Schritt“ zeigt die geschätzte Hörweite deiner Schritte.","Strg macht dich leiser. Last und Rennen machen dich lauter.","Gebäude versperren die Sicht. Die Kamera ändert daran nichts."],
 		["Wenn dich die Wache anhält","Über die Leertaste kannst du dich stellen. Du kannst auch fliehen.","Bei einem Urteil stehen Zahlung oder Haft im Menü. I zeigt Belege."]],
 	["Tasche und Übung",
-		["Was trägst du?","I zeigt Gegenstände, Aufträge und Belege. K bedeutet Kupfer.","Du trägst bis zu 9 Last. Traglast und Barren belegen beide Hände."],
+		["Was trägst du?","I öffnet das Buch. Q und R blättern. Eingabe wählt.","9 Last, mit Ranzen 13. Ein Barren braucht beide Hände."],
 		["Schuhe und Werkzeug","Weiche Sohlen gibt es für 6 K in B-006 oder B-080.","Bei Hanno in B-078 kosten zwölf Werkzeugversuche 8 K."],
 		["Übung sammeln","Drei verschiedene Ziele machen dich geübter. I zeigt den Stand.","Beim Taschendiebstahl erzeugt der erste Griff dann weniger Unruhe."]],
 	["Steuerung",
 		["Unterwegs","WASD oder Pfeile gehen. Strg schleicht. Umschalt rennt.","Q und R drehen, Y ändert die Blickhöhe. Das Mausrad zoomt.","E nutzt freie Türen. Leertaste öffnet Handlungen. Tab wechselt Ziele."],
 		["Zeit und Anzeigen","T wechselt das Tempo. N wartet 30 Minuten. Menüs pausieren.","M zeigt die Karte, I die Tasche. J schaltet die Umgebungstöne um.","F4 blendet Anzeigen aus. H öffnet die Hilfe zur aktuellen Situation."],
-		["Speichern und laden","P speichert. O lädt und ersetzt den aktuellen Fortschritt.","Beim Start beginnt ein neuer Morgen. Lade mit O zum Weiterspielen."]]
+		["Speichern und laden","P öffnet die Plätze. O lädt eine frühere Partie.","Im Hauptmenü kannst du die letzte Partie fortsetzen."]]
 ]
 var topic := 0
 var guidance := ""
@@ -105,8 +149,8 @@ func over(point: Vector2) -> void:
 			if Geometry2D.is_point_in_polygon(point-Vector2(277,90),h.shape):
 				hovered = h.id
 				break
-		if point.x<252 and point.y>=130 and point.y<130+23*SITES.size():
-			hovered = SITES[int((point.y-130)/23)]
+		if point.x<252 and point.y>=130 and point.y<130+23*GROUP[category].size():
+			hovered = GROUP[category][int((point.y-130)/23)]
 		queue_redraw()
 	elif menu=="Handeln":
 		var i := choice(point)
@@ -125,9 +169,9 @@ func choice(point: Vector2) -> int:
 
 func _places(_used: Array[Vector2]) -> void:
 	draw_rect(Rect2(24,104,235,505),Color("171c2a"))
-	_label("WEGWEISER",37,125,MINT,14)
-	for i in range(SITES.size()):
-		var h := walker.map.houses[SITES[i]]
+	_line("‹   "+FILTER[category]+"   ›     1–5",37,125,208,MINT,14)
+	for i in range(GROUP[category].size()):
+		var h := walker.map.houses[GROUP[category][i]]
 		_line(h.id+"   "+h.title,37,148+23*i,211,GOLD if h.id in [hovered,pin] else IVORY,14)
 		draw_circle(h.centre+Vector2(277,90),3,GOLD)
 	if pin:
@@ -135,7 +179,7 @@ func _places(_used: Array[Vector2]) -> void:
 		draw_line(walker.pos+Vector2(277,90),goal,Color("d9b46983"),1.5,true)
 		draw_arc(goal,12,0,TAU,32,MINT,2.4,true)
 		_line("Ziel    "+walker.map.houses[pin].title,38,558,212,MINT)
-	_label("Klick    Ziel setzen / lösen",38,588,GOLD,14)
+	_label("Klick / Eingabe    Ziel",38,588,GOLD,14)
 	var key := hovered if hovered else pin
 	if key:
 		var h := walker.map.houses[key]
@@ -314,7 +358,10 @@ func _draw() -> void:
 		_line(hint if hint else (subject if subject else activity),35,581,914,MINT,17)
 		_line(guidance if guidance else "Leertaste   Handeln        Tab   Person        I   Tasche        M   Stadtplan        H   Hilfe",
 			35,609,914,RED if blocked else IVORY,16)
-		_line("Leertaste   Entscheidung öffnen     ·     Esc   Versuch abbrechen     ·     H   Hilfe" if pending else
+		if quick:
+			_quick()
+		else:
+			_line("Leertaste   Entscheidung öffnen     ·     Esc   Versuch abbrechen     ·     H   Hilfe" if pending else
 			"WASD   Gehen     Strg   Schleichen     Tab   Ziel     I   Tasche     M   Karte     H   Hilfe     P / O   Speichern / Laden",35,636,914,GOLD,14)
 	if menu:
 		_sheet()

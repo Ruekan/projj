@@ -277,11 +277,15 @@ func work() -> bool:
 func pocket() -> bool:
 	var lenz := GameScene.Game.Life.LENZ
 	var action := "a.pocket/cash/"+lenz
+	# P38 beginnt mit 2 K, P39a zahlt Lenz die 4 K des Krämerhaushalts aus.
+	var purse := 4 if s.game.day.data.has("rpg") else 2
+	if purse==4:
+		expect(s.game.day.data.purses[lenz]==4 and s.game.day.data.supply.finance.events[lenz][0][-1]==4,"Lenz · vier Kupfer mit Gegenbuchung")
 	var before := s.walker.minute
 	if s.game.context().target!=lenz or not "m" in s.board.guidance:
 		return false
 	if not await take(action,"tasche-wahl"): return false
-	expect(s.board.menu=="Handeln" and "Taschendiebstahl" in s.board.decision and "2 Kupfer" in s.board.detail,"Griff mit Ziel und Beute")
+	expect(s.board.menu=="Handeln" and "Taschendiebstahl" in s.board.decision and ("%d Kupfer"%purse) in s.board.detail,"Griff mit Ziel und Beute")
 	expect(s.game.day.data.cash==0 and s.walker.minute==before+1,"Vor Bestätigung keine Beute")
 	await snap("tasche-griff")
 	await press(KEY_H)
@@ -295,9 +299,9 @@ func pocket() -> bool:
 	await press(KEY_O)
 	if not await take(action): return false
 	await press(KEY_F)
-	expect(s.game.day.data.cash==2 and s.game.day.data.job.is_empty() and "Eingesteckt" in s.board.message,"F steckt genau einmal ein und meldet das Ergebnis")
+	expect(s.game.day.data.cash==purse and s.game.day.data.purses[lenz]==0 and s.game.day.data.job.is_empty() and "Eingesteckt" in s.board.message,"F steckt genau einmal ein und meldet das Ergebnis")
 	await press(KEY_F)
-	expect(s.game.day.data.cash==2,"Keine zweite Buchung")
+	expect(s.game.day.data.cash==purse and s.game.day.data.purses[lenz]==0,"Keine zweite Buchung")
 	await snap("tasche-erfolg")
 	await press(KEY_O)
 	return s.game.day.data.cash==0 and s.walker.minute==before

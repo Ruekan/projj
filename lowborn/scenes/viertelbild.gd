@@ -4,6 +4,44 @@ const PALETTES := {"arm":"776043","markt":"a05338","handel":"704039","handwerk":
 	"burger":"855242","reich":"39495a","amt":"46555b","burg":"39394b"}
 
 
+# Nur für den Export. Das Bild der unveränderlichen Häuser entsteht einmal
+# in derselben temporären Kopie wie das Paket. Keine Spielstände im Vorrat.
+const SHELL := "res://stadtbild.res"
+var ready_meshes := false
+
+
+func restore_static(atlas: Atlas,shapes: Dictionary[Vector2i,ArrayMesh]) -> bool:
+	if not ResourceLoader.exists(SHELL):
+		return false
+	var archive := ResourceLoader.load(SHELL,"Resource",ResourceLoader.CACHE_MODE_IGNORE)
+	if not archive or archive.get_meta("catalog","")!=atlas.source.catalog:
+		return false
+	var tiles: Dictionary = archive.get_meta("tiles",{})
+	var pixels: PackedByteArray = archive.get_meta("mask",PackedByteArray())
+	if tiles.is_empty() or pixels.size()!=1280*1088*3:
+		return false
+	for id: Vector2i in tiles:
+		if not tiles[id] is ArrayMesh or tiles[id].get_surface_count()!=1:
+			return false
+	map = atlas
+	lamps = archive.get_meta("lamps")
+	hearths = archive.get_meta("hearths")
+	ground_mask = Image.create_from_data(1280,1088,false,Image.FORMAT_RGB8,pixels)
+	for h: Atlas.Building in atlas.houses.values():
+		for key in Atlas.cells(h.shape,42):
+			if not nearby.has(key):
+				nearby[key] = []
+			nearby[key].append(h)
+	shapes.assign(tiles)
+	ready_meshes = true
+	return true
+
+
+func build(atlas: Atlas) -> void:
+	if not ready_meshes:
+		super.build(atlas)
+
+
 func _roof(h: Atlas.Building,eaves: PackedVector3Array,tint: Color,slate: Color,num: int,stone: bool) -> void:
 	var local := slate.lerp(Color(PALETTES[h.district]),0.59)
 	local.a = slate.a
