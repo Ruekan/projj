@@ -32,6 +32,7 @@ var market := Squares.new()
 var local: Dictionary[String,Pedestrian] = {}
 var actors: Array[Pedestrian] = []
 var bins: Dictionary[Vector2i,Array] = {}
+var neighbours: Dictionary[Pedestrian,Array] = {}
 var last_clock := -1000.0
 var last_room := "-"
 var last_walker: Walk
@@ -152,18 +153,15 @@ func _propose(x: Pedestrian,dt: float) -> void:
 	if x.pos.distance_squared_to(hero)<14.0:
 		push = _approach(x,hero,drift,true)
 	if not x.move.is_zero_approx() or (through and not x.travelling):
-		var at := _bin(x.pos)
-		for a in range(-1,2):
-			for b in range(-1,2):
-				for y: Pedestrian in bins.get(at+Vector2i(a,b),[]):
-					if y!=x and x.pos.distance_squared_to(y.pos)<REACH*REACH:
-						if not x.travelling and y.travelling:
-							var part := _approach(x,y.pos,y.move,false)
-							if not part.is_zero_approx():
-								x.yield_time = 0.55
-								push += part*1.6
-						elif not x.move.is_zero_approx():
-							push += _approach(x,y.pos,y.move,false)*(0.35 if x.travelling and not y.travelling else 1.0)
+		for y: Pedestrian in neighbours[x]:
+			if y!=x and x.pos.distance_squared_to(y.pos)<REACH*REACH:
+				if not x.travelling and y.travelling:
+					var part := _approach(x,y.pos,y.move,false)
+					if not part.is_zero_approx():
+						x.yield_time = 0.55
+						push += part*1.6
+				elif not x.move.is_zero_approx():
+					push += _approach(x,y.pos,y.move,false)*(0.35 if x.travelling and not y.travelling else 1.0)
 	var wish := x.move if x.yield_time<=0.0 or x.travelling else Vector2.ZERO
 	x.step = (wish+push).limit_length(maxf(2.4,x.speed))*dt
 	x.yield_time = maxf(0,x.yield_time-dt)
@@ -184,28 +182,22 @@ func _separate() -> void:
 			x.step += _keep_clear(x,hero,HERO,1.0)
 		if x.step.is_zero_approx():
 			continue
-		var at := _bin(x.pos)
-		for a in range(-1,2):
-			for b in range(-1,2):
-				for y: Pedestrian in bins.get(at+Vector2i(a,b),[]):
-					if y==x or x.pos.distance_squared_to(y.pos)>9:
-						continue
-					var share := 0.5 if not y.step.is_zero_approx() else 1.0
-					if x.travelling!=y.travelling:
-						share = 0.18 if x.travelling else 0.82
-					var shift := _keep_clear(x,y.pos+y.step,GAP,1.0)
-					x.step += shift*share
-					y.step -= shift*(1.0-share)
+		for y: Pedestrian in neighbours[x]:
+			if y==x or x.pos.distance_squared_to(y.pos)>9:
+				continue
+			var share := 0.5 if not y.step.is_zero_approx() else 1.0
+			if x.travelling!=y.travelling:
+				share = 0.18 if x.travelling else 0.82
+			var shift := _keep_clear(x,y.pos+y.step,GAP,1.0)
+			x.step += shift*share
+			y.step -= shift*(1.0-share)
 
 
 func _fits(x: Pedestrian,step: Vector2) -> bool:
 	var p := x.pos+step
-	var at := _bin(x.pos)
-	for a in range(-1,2):
-		for b in range(-1,2):
-			for y: Pedestrian in bins.get(at+Vector2i(a,b),[]):
-				if y!=x and p.distance_squared_to(y.pos)<0.92*0.92:
-					return false
+	for y: Pedestrian in neighbours[x]:
+		if y!=x and p.distance_squared_to(y.pos)<0.92*0.92:
+			return false
 	if p.distance_squared_to(hero)<0.98*0.98 and p.distance_squared_to(hero)<x.pos.distance_squared_to(hero):
 		return false
 	return _line(x.pos,p)
@@ -328,6 +320,20 @@ func _step(delta: float) -> void:
 		x.move = ((x.course-x.pos)/delta).limit_length(x.speed)
 		if x.move.length_squared()<0.0004:
 			x.move = Vector2.ZERO
+	# Innerhalb desselben Schritts dieselben Nachbarn in derselben Reihenfolge
+	# verwenden, auch beim zweiten Trennen und allen Versuchen auszuweichen.
+	neighbours.clear()
+	for x in actors:
+		var close: Array[Pedestrian] = []
+		var at := _bin(x.pos)
+		for a in range(-1,2):
+			for b in range(-1,2):
+				var cell := at+Vector2i(a,b)
+				if bins.has(cell):
+					for y: Pedestrian in bins[cell]:
+						if x!=y and x.pos.distance_squared_to(y.pos)<=REACH*REACH:
+							close.append(y)
+		neighbours[x] = close
 	for x in actors:
 		_propose(x,delta)
 	_separate()

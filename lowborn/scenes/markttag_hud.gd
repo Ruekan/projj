@@ -214,6 +214,7 @@ func _help() -> void:
 	_line(205,467,"Markt von 8 bis 18 Uhr. Tagelohn am Brett beim Brunnen.")
 	_line(205,497,"Brot am Stand im Westen, freies Strohlager im Osten.")
 	_line(205,527,"Rathaus im Westen, Handel im Osten. Folge der Straße zu Fuß.")
+	_line(205,552,"F2     Freies Leben in Aschenfurt starten    ·    eigener Spielstand",GOLD,14)
 
 
 func _book() -> void:

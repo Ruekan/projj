@@ -1,6 +1,8 @@
-# LOWBORN · 20.12.2026
+# LOWBORN · 22.12.2026
 
-**[P23a und P23b · Stadtleben](P23.md)** Eigene F6-Szene scenes/stadtleben.tscn. 420 Wochenpläne, 9.530 Wege in sieben Tagen. Überarbeitetes Ausweichen, Treffpunkte und individuelle Kleidung in acht Vierteln geprüft. B Lenz, C Rika, G Veit, F hinreisen, T Zeitraffer, U belegte Ladentür. Eigener Speicher. 100 Tage, Neustart, Überholen, Rückweg und R04 im Windows-Release geprüft. Persönliche Probe offen. Freigabe endet mit P23b. Keine Serie.
+**[P24 bis P38 · Freies Leben](P24-P38.md)** als gemeinsames Paket freigegeben. F6 mit `scenes/frei.tscn`, aus der Markttag-Pause mit F2. Eigener Speicher. 420 Wochenpläne, 252 Gebäude, 944 Innenräume, 358 Außenübergänge und beide Hofzugänge. Lieferung, Arbeit, Essen, Schlaf, Diebstahl, Verkauf, Zeugenaussage und Haft im selben Stadtlauf. Automatische Prüfungen und Sichtproben im Bericht. Die persönlichen Abnahmen einschließlich der kurzen Probe und der ganzen Stadt wurden auf nach P38 verschoben. P39 ist gesperrt.
+
+**[P23a und P23b · Stadtleben](P23.md)** Eigene F6-Szene scenes/stadtleben.tscn. 420 Wochenpläne, 9.530 Wege in sieben Tagen. Überarbeitetes Ausweichen, Treffpunkte und individuelle Kleidung in acht Vierteln geprüft. B Lenz, C Rika, G Veit, F hinreisen, T Zeitraffer, U belegte Ladentür. Eigener Speicher. 100 Tage, Neustart, Überholen, Rückweg und R04 im Windows-Release geprüft. Die Beobachtungsszene bleibt zum Vergleich erhalten.
 
 **[Stadtspaziergang](Stadtspaziergang.md)** als eigene Atmosphärenprobe. F6 bei scenes/stadtspaziergang.tscn. 1–8 für Viertel, M für Karte, N für Licht und J für den anfangs ausgeschalteten Umgebungston. Eigener Speicher. 501 Wege, 358 Zugangspunkte, sechs Kontrollorte und Windows-Start geprüft. Statisten ohne Alltag, acht Häuser mit Innenräumen. Persönliche Sichtung offen.
 

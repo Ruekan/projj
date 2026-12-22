@@ -45,7 +45,7 @@ static func prop(m: Batch,p: Vector3,title: String) -> void:
 		m.box(p+Vector3(0.3,0.78,0),0.4,0.3,0.05,Color("ddc48e"))
 
 
-static func make(w: Walk) -> ArrayMesh:
+static func make(w: Walk,decorate := Callable()) -> ArrayMesh:
 	var m := Batch.new()
 	var id := w.room
 	var r := w.book.rooms[id]
@@ -103,4 +103,6 @@ static func make(w: Walk) -> ArrayMesh:
 			if w.latched.get(key,false):
 				var bolt := door-out*0.2+Vector3.UP*1.1
 				m.rail(bolt-across*0.9,bolt+across*0.9,0.15,0.21,METAL)
+	if decorate.is_valid():
+		decorate.call(m,w)
 	return m.mesh()

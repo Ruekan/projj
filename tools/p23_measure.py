@@ -12,21 +12,27 @@ from p20_measure import SHA, TEMPLATE, ROOT, execute, isolated, run_game, stats,
 OUT = ROOT / "local-backup/qa/p23"
 
 
-def export(exe, game, env, measure=True):
+def export(exe, game, env, measure=True, *, free=False):
     with TEMPLATE.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
             raise RuntimeError("Exportvorlage passt nicht zur geprüften Version")
-    binary = game.parent / "Stadtleben.exe"
+    name = "Aschenfurt" if free else "Stadtleben"
+    scene = "frei" if free else "stadtleben"
+    binary = game.parent / (name + ".exe")
     with zipfile.ZipFile(TEMPLATE) as z:
         binary.write_bytes(z.read("templates/windows_release_x86_64.exe"))
     cfg = game / "project.godot"
-    config = cfg.read_text("utf8").replace('config/name="Lowborn"', 'config/name="LOWBORN Stadtleben"')
-    config = config.replace("res://scenes/markttag.tscn","res://scenes/stadtleben.tscn")
-    if 'run/main_scene="res://scenes/stadtleben.tscn"' not in config or "MCPRuntimeServer" in config:
+    config = cfg.read_text("utf8").replace('config/name="Lowborn"', f'config/name="LOWBORN {name}"')
+    config = config.replace("res://scenes/markttag.tscn",f"res://scenes/{scene}.tscn")
+    if f'run/main_scene="res://scenes/{scene}.tscn"' not in config or "MCPRuntimeServer" in config:
         raise RuntimeError("Isolierter Stadtstart fehlt")
     if measure:
         shutil.copyfile(ROOT/"tools/p23_load.gd",game/"p23_load.gd")
-        config = config.replace("[autoload]", '[autoload]\nMessung="*res://p23_load.gd"')
+        script = "p23_load"
+        if free:
+            script = "frei_last"
+            shutil.copyfile(ROOT/"tools/frei_last.gd",game/"frei_last.gd")
+        config = config.replace("[autoload]", f'[autoload]\nMessung="*res://{script}.gd"')
     cfg.write_text(config, "utf8")
     (game/"export_presets.cfg").write_text('''[preset.0]
 name="P23"

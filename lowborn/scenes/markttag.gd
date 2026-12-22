@@ -287,6 +287,11 @@ func _key(k: Key) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F2:
+		if get_tree().current_scene==self and menu in ["Pause",START] and not dressing.visible:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file("res://scenes/frei.tscn")
+			return
 	if storage and not dressing.visible and event is InputEventMouseButton and event.pressed:
 		if event.button_index==MOUSE_BUTTON_RIGHT and menu in [BOOK,START,CONFIRM]:
 			_key(KEY_ESCAPE)

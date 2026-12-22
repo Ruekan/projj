@@ -125,6 +125,10 @@ func _process(_dt: float) -> void:
 		peak_sector_us = maxi(peak_sector_us,Time.get_ticks_usec()-start)
 
 
+func _interior() -> ArrayMesh:
+	return Interior.make(walker)
+
+
 func _room() -> void:
 	var indoors := not walker.room.is_empty()
 	if room_view.visible!=indoors:
@@ -134,7 +138,7 @@ func _room() -> void:
 			sectors[id].visible = false
 		focus_cell = Vector2i(-200,-200)
 	if indoors and shown!=walker.room:
-		room_view.mesh = Interior.make(walker)
+		room_view.mesh = _interior()
 		shown = walker.room
 	elif not indoors:
 		shown = ""

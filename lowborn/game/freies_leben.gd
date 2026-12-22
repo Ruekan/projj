@@ -1,0 +1,284 @@
+extends RefCounted
+## Eine Zeitleiste und ein Entscheidungspunkt für Eingaben, Warten und Schlaf.
+const Area := preload("res://game/umfeld.gd")
+const Alltag := preload("res://game/alltag/alltag.gd")
+const Wache := preload("res://game/wache/wache.gd")
+const Life := Area.Life
+const Atlas := Area.Atlas
+var day := Alltag.new()
+var watch := Wache.new()
+var area: Area
+var life: Life
+var w: Life.Walk
+var message := ""
+var error := false
+var logbook: Array[String] = []
+var denied := ""
+var pending_minutes := 0
+var animated := false
+
+
+func _init(sim: Life) -> void:
+	life = sim
+	w = life.walker
+	area = Area.new(sim)
+
+
+func start() -> void:
+	day.start(area.context({}, {},false))
+	watch.start(area.context(day.data,{},false))
+	_assign()
+	_record("18 Jahre · Aschenwinkel · Annet, Luz und Tilo kennen dich.")
+
+
+func save() -> Dictionary:
+	return {"daily":day.data,"watch":watch.data,"journal":logbook,"target":area.target}
+
+
+func restore(raw: Dictionary) -> bool:
+	if not raw.get("daily") is Dictionary or not raw.get("watch") is Dictionary:
+		return false
+	if not raw.get("journal") is Array or raw.journal.size()>18 or not raw.get("target") is String:
+		return false
+	if raw.target and not life.residents.has(raw.target):
+		return false
+	for line in raw.journal:
+		if not line is String or line.length()>640:
+			return false
+		logbook.append(line)
+	if w.inspection_key or not day.restore(raw.daily,area.context({}, {},false)):
+		return false
+	if not watch.restore(raw.watch,area.context(day.data,{},false)):
+		return false
+	area.target = raw.target
+	_assign()
+	return true
+
+
+func _assign() -> void:
+	var stamp := {"time":w.minute,"tick":life.now(),"life":life,"daily":day.data}
+	area.posts = watch.posts(stamp)
+	area.posts.merge(watch.couriers(stamp))
+	area.absent = watch.data.absent
+	area.yard_delay = int(day.data.yard.delay)
+	for key: String in ["B-051.side","B-052.back","B-052.side","B-078.side","B-108.side","B-184.side"]:
+		if day.data.doors.has(key):
+			w.latched[w.book.entries[key].id] = day.data.doors[key].latched
+	w.loaded = day.weight()>=5
+
+
+func _record(line: String,red := false) -> void:
+	if line.is_empty():
+		return
+	message = line
+	error = red
+	logbook.push_front("%d · %s    %s" % [1+w.minute/1440,Life.Clock.display(w.minute),line])
+	if logbook.size()>18:
+		logbook.pop_back()
+
+
+func context(risk := true) -> Dictionary:
+	var c := area.context(day.data,watch.data)
+	if c.house:
+		var h := w.map.houses[c.house]
+		var public_hour := h.access=="Vorraum ganztags" or (
+			(h.access.begins_with("Kunden") or h.id=="B-108") and w.minute%1440 in range(480,1080))
+		if h.id=="B-051":
+			public_hour = life.shop_open()
+		var zone: String = w.book.rooms[c.to].zone if c.to else c.zone
+		c.allowed = public_hour and zone=="public" and (c.inside or c.door.ends_with(".front"))
+		c.allowed = watch.allowed(c) or day.access(c)
+		if c.door:
+			var p := w.threshold()
+			var back := w.room==p.b
+			var state := day.door_state(c)
+			c.locked = state.locked
+			c.latched = state.latched
+			c.shut = not state.open
+			if back and p.kind=="door" and p.free_from_b:
+				c.allowed = true
+			if back and p.kind in ["stairs","open"]:
+				c.allowed = true
+			if c.allowed and (back or not state.touched and c.kind=="door"):
+				c.locked = false
+			if back and c.kind=="door":
+				c.latched = false
+			if w.latched.has(p.id):
+				w.latched[p.id] = state.latched if p.entrance else (c.locked or c.latched)
+	if risk:
+		c.risk = watch.risk(c)
+	return c
+
+
+func cycle() -> String:
+	var c := context(false)
+	var ids: Array[String] = []
+	for id: String in c.people:
+		if c.people[id]<=3.8:
+			ids.append(id)
+	ids.sort()
+	if ids.is_empty():
+		area.target = ""
+		return "Niemand in Reichweite."
+	area.target = ids[(ids.find(c.target)+1)%ids.size()]
+	return life.residents[area.target].person.title
+
+
+func actions(c: Dictionary) -> Array:
+	var result := watch.actions(c)
+	if day.data.jail:
+		return result
+	if day.data.job.is_empty() and c.door and c.allowed and not c.blocked and not c.latched and not c.locked and c.kind not in ["window","balcony","cellar"]:
+		result.append({"id":"pass","label":w.target(w.threshold()),"hint":"Durchgang · frei"})
+	for option: Dictionary in day.actions(c):
+		if c.blocked and option.id=="a.cross":
+			option.disabled = "Durchgang belegt"
+		if option.id=="a.cross" and c.kind=="door" and c.allowed and not c.locked and not c.latched:
+			continue
+		result.append(option)
+	if day.data.job.is_empty():
+		result.append({"id":"wait","label":"Eine halbe Stunde warten","hint":"Die Stadt läuft weiter"})
+	return result
+
+
+func _teleport(out: Dictionary) -> void:
+	var key: String = out.teleport+".front"
+	w.pos = w.map.doors[key].landing
+	w.layer = Atlas.GROUND
+	w.room = out.get("room","")
+	w.entry = key if w.room else ""
+	w.local = Vector2(4,4) if w.room else Vector2.ZERO
+	area.target = ""
+	area.current_room = "-"
+	area.moving = false
+	w.fast = false
+
+
+func _consequence(out: Dictionary) -> void:
+	if day.data.jail and day.data.job:
+		day.advance(area.context(day.data,watch.data,false))
+	if out.get("teleport",""):
+		_teleport(out)
+	if out.get("msg",""):
+		_record(out.msg,out.get("blocked",false))
+		w.fast = false
+
+
+func _update() -> void:
+	_assign()
+	var c := context(false)
+	# Bei einer Sperrung um 10:45 muss schon die Versorgung um 10:45 umplanen.
+	_consequence(watch.advance(c))
+	if c.room!=w.room:
+		c = context(false)
+	_consequence(day.advance(c))
+	_assign()
+
+
+func elapse(minutes: int) -> void:
+	w.fast = false
+	area.moving = false
+	area.running = false
+	for i in range(minutes):
+		var arrested: bool = day.data.jail
+		var warning: String = str(watch.data.warning)
+		life.jump(1)
+		_update()
+		if arrested!=day.data.jail or str(watch.data.warning)!=warning and not watch.data.warning.is_empty():
+			break
+
+
+func _pass(c: Dictionary) -> bool:
+	if c.blocked:
+		_record("Durchgang belegt.",true)
+		return false
+	var p := w.threshold()
+	if not p:
+		return false
+	if w.latched.has(p.id):
+		w.latched[p.id] = false
+	if not w.cross():
+		_record("Kein freier Auftritt.",true)
+		return false
+	w.fast = false
+	area.target = ""
+	area.moving = false
+	area.current_room = "-"
+	_update()
+	return true
+
+
+func _spend(minutes: int) -> void:
+	if animated and minutes>6:
+		pending_minutes = minutes
+	else:
+		elapse(minutes)
+
+
+func act(id: String) -> bool:
+	message = ""
+	error = false
+	var c := context()
+	for option: Dictionary in actions(c):
+		if id!=option.id:
+			continue
+		if option.get("disabled",""):
+			_record(option.disabled,true)
+			return false
+		if id=="pass":
+			return _pass(c)
+		if id=="wait":
+			_spend(30)
+			return true
+		var out := watch.act(id,c) if id.begins_with("watch.") else day.act(id,c)
+		_consequence(out)
+		if out.has("crime"):
+			_consequence(watch.crime(out.crime,c))
+		if out.get("enter",false) and not day.data.jail:
+			if not _pass(c):
+				return false
+		_spend(int(out.get("minutes",0)))
+		_assign()
+		return not out.get("blocked",false)
+	_record("Diese Gelegenheit ist vorbei.",true)
+	return false
+
+
+func _barrier(start: Vector2) -> void:
+	if w.room or w.layer!=Atlas.GROUND:
+		return
+	for key: String in ["61","72","03"]:
+		var g := w.map.gates["west" if key=="03" else key]
+		if g.at.distance_squared_to(w.pos)>12.0:
+			continue
+		var was := (start-g.at).dot(g.inside)
+		var now := (w.pos-g.at).dot(g.inside)
+		if was>=0 or now<0:
+			continue
+		if not watch.gate({"gate":key,"daily":day.data,"time":w.minute}):
+			w.pos = start
+			denied = "Tor geschlossen" if not watch.data.gates.get(key,false) else "Hofdienst · Lieferbrief am Kai"
+			return
+
+
+func step(direction: Vector2,dt: float,quiet: bool,run: bool) -> void:
+	var old := w.current()
+	var minute := w.minute
+	var tick := life.tick
+	if not direction.is_zero_approx():
+		denied = ""
+	area.quiet = quiet
+	area.running = run and not quiet and not day.exhausted() and not w.loaded
+	if not day.data.jail:
+		w.walk(direction,dt,quiet,area.running)
+		_barrier(old)
+	area.moving = old!=w.current()
+	w.advance(dt)
+	life.sync()
+	if w.minute!=minute:
+		_update()
+	elif life.tick!=tick:
+		_assign()
+		watch.observe(context(false))
+	elif area.moving and not day.data.job.is_empty():
+		_consequence(day.advance(context(false)))
